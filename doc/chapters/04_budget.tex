@@ -26,6 +26,12 @@ structure of the flow otherwise. The global closure (snapy \#365) removes $R_c$ 
 snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D, Jiachen's agent, checked by Xinyue).
 
 
+\begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_aam_series}
+\caption{Global AAM over the Williamson-2 run at C32, snapy main \texttt{cbf86830} (\texttt{results/snapy/w2/*\_C32.json},
+sampled every 100 steps): relative change $(L(t)-L_0)/L_0$ on a linear scale (a) and its magnitude on a log scale (b)
+for the four modes. \texttt{off} and \texttt{transport} drift monotonically, \texttt{full} oscillates at $10^{-6}$ without a
+trend, and \texttt{full} with the global closure stays at round-off ($5\times10^{-13}$ after 8186 steps).}
+\label{fig:series}\end{figure*}
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_w2_ladder}
 \caption{Williamson-2 flow at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
 panel (\texttt{results/snapy/w2/}). (a) $L^\infty$ error of $\phi$ against the steady state, relative to $\phi_0$;
@@ -78,7 +84,7 @@ The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy
 8\,min\,45\,s) passes with identical figures on every arm except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6; different
 device noise), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
-\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figure~\ref{fig:w2}; \texttt{scripts/snapy/w2\_convergence.py},
+\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}; \texttt{scripts/snapy/w2\_convergence.py},
 \texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$, $\phi_0=2.94\times10^4$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with

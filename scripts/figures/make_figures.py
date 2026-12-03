@@ -86,3 +86,17 @@ ax.set_xlabel('cells per panel edge $N$'); ax.set_ylabel(r'budget term  [$\Omega
 ax.legend(loc='lower left', fontsize=7, ncol=2, columnspacing=0.8)
 save(fig, 'fig_budget')
 print('wrote', OUT, 'and', PNG)
+
+# ---------------------------------------------------------------- fig 4: AAM time series at one resolution
+fig, (b1, b2) = plt.subplots(1, 2, figsize=(7.0, 3.0), constrained_layout=True)
+nx0 = 32
+for i, m in enumerate(modes):
+    if m not in runs or nx0 not in runs[m]: continue
+    se = runs[m][nx0]['series']; t = np.array([r['t_days'] for r in se]); y = np.array([r['dL_over_L'] for r in se])
+    st = dict(ls='none', marker='o', markersize=3, markerfacecolor='white', markeredgecolor=C[i]) if m == 'full+closure' else dict(color=C[i])
+    b1.plot(t, y, label=names[m], **st); b2.plot(t, np.abs(y), label=names[m], **st)
+b1.axhline(0, color=INK2, lw=0.6); b1.set_ylabel(r'$(L(t)-L_0)/L_0$'); b1.set_title('(a) C32, linear scale', loc='left', fontsize=9, color=INK)
+b2.set_yscale('log'); b2.set_ylim(1e-15, 1e-2); b2.set_ylabel(r'$|L(t)-L_0|/|L_0|$'); b2.set_title('(b) C32, log scale', loc='left', fontsize=9, color=INK)
+for ax in (b1, b2): ax.set_xlabel('time [days]'); ax.set_xlim(0, 62)
+b2.legend(loc='center right', fontsize=7.5)
+save(fig, 'fig_aam_series')
