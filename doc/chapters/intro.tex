@@ -17,11 +17,11 @@ chapter~\ref{sec:pinning} its structure: it is confined to the seam rows, it is 
 carries no net force, first moment or (on the polar axis) torque into the seam pair beyond $O(h^2)$. This is why a
 scheme can close its AAM budget while its local force field is wrong by a quarter of its magnitude along every seam.
 
-The second half is about snapy. Chapter~\ref{sec:budget} writes the per-stage AAM change of the three modes
+The second half is about snapy, the GPU rewrite of the SNAP model \citep{LiChen2019SNAP} on the gnomonic cubed sphere \citep{Ronchi1996}. Chapter~\ref{sec:budget} writes the per-stage AAM change of the three modes
 \texttt{off}, \texttt{transport} and \texttt{full} as $R_c-D+T$, $R_c-D$ and $R_c$, with $R_c=\langle\bm m,\bm e\rangle_V$
 the projection of the momentum onto the seam defect, $D$ the planetary AAM carried by the dissipative part of the mass
 flux and $T$ the error of the advective transport form; it reproduces the identities in the numpy testbed with a
-Rusanov flux, checks snapy's \texttt{aam} test on CPU and CUDA at a pinned revision, and runs the Williamson-2 flow to
+Rusanov flux, checks snapy's \texttt{aam} test on CPU and CUDA at a pinned revision, and runs the Williamson-2 flow \citep{Williamson1992} to
 62 days at C16--C64. Chapter~\ref{sec:energy} gives the energy bookkeeping of the global closure. Chapter~\ref{sec:open}
 lists what is not settled, first among them whether a compact flux map with $\bm e=0$ exists at all.
 

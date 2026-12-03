@@ -1,7 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,bm}
-\usepackage{booktabs,graphicx,hyperref,siunitx}
+\usepackage{booktabs,graphicx,siunitx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
 \newcommand{\derived}{\textbf{[derived]}}\newcommand{\measured}{\textbf{[measured]}}
 \newcommand{\hyp}{\textbf{[hypothesis]}}
@@ -19,4 +21,6 @@
 \input{chapters/04_budget}
 \input{chapters/05_energy}
 \input{chapters/06_open}
+\bibliographystyle{plainnat}
+\bibliography{refs}
 \end{document}

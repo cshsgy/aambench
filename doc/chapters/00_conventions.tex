@@ -18,7 +18,7 @@ $\rho_c$ the depth or density, $\bm v_c$ the cell velocity and $\bm m_c=h_c\bm v
 length and unit normal of face $f$ with the fixed orientation L$\to$R; $(d\psi)_f=\psi_R-\psi_L$; $\sigma_{cf}=+1$ for
 the L cell and $-1$ for the R cell. $G$ is the linear map from cell velocities (or momenta) to the central face mass
 flux, $C$ the linear Coriolis operator, $\langle\cdot,\cdot\rangle_V$ the $V$-weighted inner product. Mode names
-follow snapy's \texttt{dynamics/conserve-axial-momentum} key: \texttt{off} (advective transport, cell Coriolis),
+follow snapy's \citep[the cubed-sphere, GPU successor of SNAP,][]{LiChen2019SNAP} \texttt{dynamics/conserve-axial-momentum} key: \texttt{off} (advective transport, cell Coriolis),
 \texttt{transport} (flux-form relative AAM and metric source, cell Coriolis) and \texttt{full} (\texttt{transport}
 plus the local torque of the dissipative mass flux); \texttt{closure} is the global solid-body increment of \#365.
 
