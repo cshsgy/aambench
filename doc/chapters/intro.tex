@@ -14,7 +14,7 @@ consistent discretisation of $-2\bm\Omega\times\bm v$ gives. Chapter~\ref{sec:pi
 so (c) holds only if the defect $\bm e=V^{-1}G^Td\psi-\nabla\psi$ vanishes; on the gnomonic cubed sphere with
 panel-local flux stencils it does not, and does not converge. Chapter~\ref{sec:seam} measures the defect's size and
 chapter~\ref{sec:pinning} its structure: it is confined to the seam rows, it is a couple across each seam, and it
-carries no net force, first moment or (on the polar axis) torque into the seam pair beyond $O(h^2)$. This is why a
+carries into the seam pair only the $O(h^2)$ net force and first moment of such a couple, and on the polar axis no torque. This is why a
 scheme can close its AAM budget while its local force field is wrong by a quarter of its magnitude along every seam.
 
 The second half is about snapy, the GPU rewrite of the SNAP model \citep{LiChen2019SNAP} on the gnomonic cubed sphere \citep{Ronchi1996}. Chapter~\ref{sec:budget} writes the per-stage AAM change of the three modes

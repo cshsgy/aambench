@@ -163,7 +163,7 @@ clearly convergent: $9.8\times10^{-4},2.4\times10^{-5},4.6\times10^{-5},2.0\time
 $1.7\times10^{-3},4.1\times10^{-4},1.2\times10^{-4},3.2\times10^{-5}$ for the six-point flux with linear ghosts (cubic
 ghosts $6$--$13\,\%$ lower), $N=8$--$64$. Xinyue's check on the same operators (review of PR~1; two-point flux, $N=16$ and $64$)
 gave the two-point values above. So the pinned force fails (c) by a seam-local defect of $O(1)$ amplitude, mostly a
-couple across the seam, that injects no net force or first moment into the pair of seam rows beyond $O(h^2)$ and no
+couple across the seam, whose net force and first moment over the pair of seam rows are $O(h^2)$ (the order of an $O(1)$ couple, and dependent on $G$; see the last paragraph of this chapter) and no
 net AAM on the polar axis (on the tilted axis at most $2\times10^{-3}$ in the table's unit, order unresolved); a global
 closure can hide it in a budget while the local field stays wrong.
 
@@ -206,18 +206,31 @@ is the only $\sin2\beta$ in the problem that is reproduced. \hyp\ Their three co
 row-2 shares of a $\sin2\beta$-weighted across-seam moment of a three-layer stencil; with that definition supplied
 (asked for in the thread) they can be checked with the script in one line.
 
-\paragraph{First-moment invariance: the definition used here.} \hyp\ (a definition proposed by this author for open
-item 2 of chapter~\ref{sec:open}; it has not been confirmed by Xinyue, whose review asked for one, and the statement
-below is not yet independently reproduced.) Since $V\bm e=G^Td\psi-V\nabla\psi$ and the second term depends on the grid
-alone, two flux maps $G$, $G'$ give defects whose moments over any footprint differ exactly by the moments of
-$(G-G')^Td\psi$. Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the face measure,
-$\sum_c\bm g_{fc}=\bm n_fl_f$, and (ii) its weighted deposit point is the face midpoint, $\sum_c\bm g_{fc}\otimes
-(\bm x_c-\bm x_f)=0$. \emph{First-moment invariance of $\bm e$} then means: for every seam, the zeroth moment
-$\sum_cV_c\bm e_c$ and the first moment $\sum_cV_c\bm e_c\otimes\bm x_c$ of the defect over the footprint of that seam's
-faces are the same for all admissible $G$ (by the claim above, exactly), and therefore equal to those of the two-point
-flux, which are $O(h^2)$ (table). The two-point flux is admissible exactly; the six-point fluxes satisfy (ii) only to
-$O(h^3)$ because the ghosts are interpolated along a curved edge, which is the $h^3$ difference measured above. What
-the definition leaves open, and what an independent reproduction should decide: whether (ii) should be replaced by the
-weaker ``deposit point on the seam great circle'', which is all that the across-seam couple needs, and whether the
-invariance survives the ghost interpolation of a real solver, where the weights of a seam face are not those of a
-face-local stencil but of the whole reconstruction. Nothing in \texttt{seam\_moments.py} tests either variant.
+\paragraph{First-moment invariance: what holds and what does not.} \derived\ and \measured\ (this paragraph
+replaces an earlier hypothesis of this author; it records the independent checks by Xinyue and by Xi on 2026-12-03,
+thread p1794706777579419, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face stencils of
+their own for $N=8$--$64$ on both axes). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
+face measure, $\sum_c\bm g_{fc}=\bm n_fl_f$, and (ii) its weighted deposit point is the face midpoint,
+$\sum_c\bm g_{fc}\otimes(\bm x_c-\bm x_f)=0$. Three statements, in decreasing strength:
+(1) For the force that the faces of one seam deposit, $\sum_c(G^Td\psi)_c$ and $\sum_c(G^Td\psi)_c\otimes\bm x_c$ over
+that seam's footprint are the same for every admissible $G$, exactly (the claim above; both checks confirm it to
+$10^{-16}$, including a kernel with $O(1)$ random weights). These moments are $O(h)$, not $O(h^2)$: $|\bm M_0|=0.15,
+0.075,0.038,0.019$ per seam. (2) The moments of the full defect $V\bm e$ over a fixed strip of rows around a seam are
+$O(h^2)$, but they are \emph{not} $G$-independent: admissible kernels that agree exactly on (1) differ on the strip
+moments by as much as the moments themselves (at $N=32$, polar, three rows, $|\Delta\bm Z|$ $1.6\times10^{-4}$ to
+$1.3\times10^{-3}$ against $|\bm Z|=1.5\times10^{-3}$), because the footprints of neighbouring seams and of the cube
+corners overlap the strip. The table's $\bm Z$, $\bm F$ and $\tau$ therefore characterise the two-point flux, not a class.
+(3) Neither two-point form is exactly admissible: the ghost form deposits $0.165h^2$ off the face radially and the
+mirror form about $0.2h$ along the seam, so their first moments differ from an exact kernel at $O(h^2)$
+($6.1\times10^{-4},7.8\times10^{-5},9.9\times10^{-6}$ for the ghost two-point and $1.1\times10^{-4},1.3\times10^{-5},
+1.5\times10^{-6}$ for the six-point, $N=8$--$32$); the $h^3$ gap reported above comes mostly from the two-point flux's own
+deviation, not from the six-point ghosts. The reference point of the first moment does not affect (1) (moving it by
+$\bm r$ adds $\bm M_0\otimes\bm r$ for every $G$); measured across the seam great circle the first moment is exactly
+zero for any kernel whose deposit point lies in the seam plane, which the mirror form satisfies.
+What this means for the preceding paragraphs: ``no net force or first moment beyond $O(h^2)$'' is the order of an
+$O(1)$ couple, not a statement that the couple is small or $G$-independent; the normalised strip moment
+$\sum V(\bm e\cdot\bm n_\perp)(\bm x\cdot\bm\nu)/h^2$ over rows $\le3$ stays at $0.135$--$0.103$ for the two-point flux and
+$0.036$--$0.040$ for the six-point flux ($N=8$--$64$, polar), a factor three between the two. The side study's
+$-\tfrac14,-\tfrac18,-\tfrac1{12}\,\sin2\beta$ statement is row-local and cannot be decided by seam integrals; per-row
+$\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$, none near those values,
+and the statement stays not reproduced until the side study's own definition is posted.

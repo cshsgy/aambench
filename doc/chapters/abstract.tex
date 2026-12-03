@@ -5,7 +5,7 @@ particular scheme does. A pinning lemma shows that a work-free Coriolis operator
 against the scheme's own mass flux has its force on solid-body rotation fixed by the grid and the flux alone, and on
 the gnomonic cubed sphere that force is wrong by an $O(1)$, non-convergent defect in the cell row along every panel
 seam: the panel-local flux stencils are not linear-exact across the kinked seam. We measure the defect's structure
-(a couple across each seam, no net force or first moment beyond $O(h^2)$, no net torque on the polar axis) with a
+(a couple across each seam with net force and first moment of the order of such a couple, $O(h^2)$, and no net torque on the polar axis) with a
 standalone numpy testbed. We then write the integrated AAM budget of snapy's three modes as three identities in the
 terms $R_c=\langle\bm m,\bm e\rangle_V$, the dissipative transport $D$ and the advective-form error $T$, reproduce them
 to round-off with a dissipative mass flux, and verify snapy's own closure figures on CPU and CUDA. On the Williamson-2
