@@ -306,6 +306,7 @@ quadratic-exact, three rings & $10^{-13}$ & $3\times10^{-5}$ s & $2\times10^{-4}
 \quad bounded $|w|\le1.5$, no (ii) & $10^{-14}$ & $2\times10^{-4}$ & -- & -- & 1.5e-4 / 8.5e-4 / -- & $\pm1.5$ / $\pm1.2$\\
 \quad bounded $|w|\le1.5$, with (ii) & $10^{-14}$ & $4.7\times10^{-3}$ & $1.6\times10^{-3}$ & $4.1\times10^{-3}$ & 1.5e-4 / 1.9e-3 / 9.0e-4 & $\pm1.5$ / $[-0.9,1.2]$ / $\pm1.2$\\
 grid-line sampling (closed form, linear) & 0.242 & 0.245 & -- & -- & 3.6e-2 / 1.7e-2 & $[0.02,0.48]$\\
+regularised linear-exact, two rings & 0.049 & 0.024 & 0.012 & 0.0061 & 2.1e-2 / 5.8e-3 / 1.7e-3 & $[-0.07,0.59]$ (all $N$)\\
 \bottomrule\end{tabular}\end{table*}
 \begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_seam_G}
 \caption{Row-0 maximum of the tangential defect against $N$ for the two-point flux, the six-point flux, and the re-weighted
@@ -336,9 +337,32 @@ tracking that bound under refinement; the current solves have not produced one, 
 incompatibility nor an asymptotic error floor. The one-dimensional obstruction of the metric-jump model does not
 transfer to this geometry without such a derivation.
 
+\paragraph{A regularised linear-exact seam flux.} \measured\ (section G of the results file; Table~\ref{tab:seamG},
+Figure~\ref{fig:seamG}.) Instead of exact constraints, the weights of the faces touching row 0 are the minimiser of
+$\mu\|A_n\bm w-\bm b_n\|^2+\|\rho(\bm w-\bm w_0)\|^2$ over a two-ring stencil, with $A_n\bm w=\bm b_n$ the row-normalised
+consistency and linear-exactness conditions (i) and (iii), $\bm w_0$ the two-point weights, and $\rho=1,3,10,30$ on the
+adjacent cells and the first, second and third ring: a stated locality penalty, no bound and no quadratic conditions.
+With $\mu=10^3$ for $N\le32$ and $\mu=10^5$ at $N=64$ (the constraint weight has to grow with $N$; at $\mu=10^3$ the
+$N=64$ value is $0.042$, at $10^4$ and $10^5$ it is $0.0068$ and $0.0061$), the row-0 maximum is $0.049,0.024,0.012,
+0.0061$ for $N=8,16,32,64$ on the polar axis (tilted $0.013$ at $N=64$): first order over three doublings, against the
+non-convergent $0.20$--$0.25$ of the two-point flux. Rows $\ge1$ are at the two-point interior level from $N=32$
+($2.2\times10^{-3}$ at $N=32$, $6\times10^{-4}$ at $N=64$), $L^1$ is $2.1\times10^{-2},5.8\times10^{-3},1.7\times10^{-3},
+4.4\times10^{-4}$ (orders $1.9$, $1.8$, $1.9$), the weights stay in $[-0.07,0.59]$ at every $N$, the deposit point of a
+seam face is $0.33$--$0.35$ cells from the face midpoint (two-point: $0.20$--$0.23$), and the spectral proxy, the largest
+singular value of the scaled divergence operator that sets the explicit time step of the wave pair (calibrated against
+Jiheng Hu's eigenvalues to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. Scanning the penalty
+($\rho$ growing by $3\times$ or $10\times$ per ring, $\mu=10^2$--$10^4$) changes the row-0 value by at most a factor two and
+the spectral ratio by at most $0.1$; the quadratic-exact three-ring version with the same penalty is no better
+($0.020,0.020,0.012$) at a larger stencil. What this candidate is: a first-order-convergent seam defect with a flux map
+that stays a near-convex average of nearby cells and costs under $12\,\%$ in time step. What it is not: second-order,
+nor exactly closed; the force on solid-body rotation is wrong by $0.5$--$5\,\%$ of $\Omega a$ on the seam row at these
+resolutions, and the time integration, the stability spectrum beyond the proxy and an implementation in snapy are not
+done.
+
 What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
-lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to $1.6$--$4.7\times10^{-3}$ at $N=16$--$64$ with bounded
-weights, and removed exactly only at $N=8$; from $N=16$ exact removal is inconsistent on three rings, and its least-squares
+lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$, made first-order convergent ($0.049\to0.0061$ for
+$N=8\to64$) by a regularised linear-exact flux with near-convex weights and a $3$--$12\,\%$ time-step cost, lowered to
+$1.6$--$4.7\times10^{-3}$ at $N=16$--$64$ with bounded weights, and removed exactly only at $N=8$; from $N=16$ exact removal is inconsistent on three rings, and its least-squares
 substitutes have sign-alternating weights, a deposit point many cells from the face and a time-step penalty of one to two
 orders of magnitude. For the tested configurations and solver tolerances, these experiments have not demonstrated all three
 requirements together with second-order seam accuracy; neither an asymptotic error floor nor impossibility for the entire

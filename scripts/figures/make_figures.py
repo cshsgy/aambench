@@ -102,11 +102,16 @@ b2.legend(loc='center right', fontsize=7.5)
 save(fig, 'fig_aam_series')
 
 # ---------------------------------------------------------------- fig 5: re-weighted seam fluxes, row-0 tangential defect vs N
-rowsG = {}
+rowsG = {}; reg = {}; sec = ''; cur = ''
 for line in open(os.path.join(ROOT, 'results/geometry/seam_G_candidates.txt')):
+    if line.startswith('# Section'): sec = line[10]
+    if line.startswith('# --- seamG_reg_'): cur = line.strip()
     m = re.match(r'\s*(\d+)\s+(\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\d+\s+\d+\s+\|\s+(\S+)', line)
     if m and line.rstrip().endswith('polar'):
-        rowsG.setdefault(m[2], {})[int(m[1])] = float(m[3])
+        if sec == 'G':
+            if m[2] == 'row0-wide-nf' and (('1-3-10-30_mu1e3.log' in cur) or ('mu1e5_N64' in cur)): reg[int(m[1])] = float(m[3])
+        else:
+            rowsG.setdefault(m[2], {})[int(m[1])] = float(m[3])
 six = {}
 for line in open(os.path.join(ROOT, 'results/geometry/seam_pin_6pt.txt')):
     m = re.match(r'\s*(\d+)\s+6\s+linear\s+([\d.]+)', line)
@@ -119,6 +124,7 @@ ser(six, color=C[0], marker='o', ls='--', markerfacecolor='white', label='six-po
 ser(rowsG['row0-wide-nf'], color=C[1], marker='o', label='linear-exact, two rings')
 ser(rowsG['row0-w3-qall'], color=C[2], marker='o', label='quadratic-exact, three rings')
 if 'row0-w3-qall-fe' in rowsG: ser(rowsG['row0-w3-qall-fe'], color=C[3], marker='o', label=r'bounded $|w|\leq1.5$, with (ii)')
+if reg: ser(reg, color=C[1], marker='s', ls='--', markerfacecolor='white', label='regularised linear-exact')
 ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xticks([8, 16, 32, 64]); ax.set_xticklabels(['8', '16', '32', '64'])
 ax.set_ylim(3e-13, 1); ax.set_xlabel('cells per panel edge $N$'); ax.set_ylabel(r'row-0 max of the tangential defect  [$\Omega a$]')
 ax.text(9, 2e-12, 'exact (solver precision)', color=INK2, fontsize=7.5, va='bottom')
