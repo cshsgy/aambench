@@ -121,6 +121,8 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
         dw = An.T @ lam
     w = w0 + dw
     res = np.linalg.norm(A @ w - b) / max(np.linalg.norm(b), 1e-300)
+    rabs = A @ w - b
+    print(f"#   constraint residual (unnormalised rows): max |A w - b| = {np.abs(rabs).max():.2e}, rms = {np.sqrt(np.mean(rabs**2)):.2e}; normalised rel = {res:.2e}", flush=True)
     out = {k: {c: w[var[(k, c)]] for c in st[k]} for k in face_mod}
     wmin = w.min()
     dep = max(np.linalg.norm(sum(wc * cen[c] for c, wc in out[k].items()) - mid[k]) for k in face_mod) / S['h']
@@ -208,6 +210,8 @@ def evaluate(S, W, axis):
     En = np.array([np.linalg.norm(tangent_basis(cen[c]) @ E[c] @ tangent_basis(cen[c]).T) for c in range(len(V))])
     rows = lambda v: [v[dist == k].max() for k in range(3)] + [v[dist >= 3].max()]
     L1 = np.sum(V * err) / V.sum(); L2 = np.sqrt(np.sum(V * err**2) / V.sum())
+    per_row = [err[dist == k].max() if (dist == k).any() else float('nan') for k in range(6)]
+    print('#   per-row tangential max, rows 0..5: ' + ' '.join(f'{x:.2e}' for x in per_row), flush=True)
     return rows(err), rows(En), rows(errr), (L1, L2)
 
 if __name__ == '__main__':

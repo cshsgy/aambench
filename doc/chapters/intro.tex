@@ -16,6 +16,9 @@ panel-local flux stencils it does not, and does not converge. Chapter~\ref{sec:s
 chapter~\ref{sec:pinning} its structure: it is confined to the seam rows, it is a couple across each seam, and it
 carries into the seam pair only the $O(h^2)$ net force and first moment of such a couple, and on the polar axis no torque. This is why a
 scheme can close its AAM budget while its local force field is wrong by a quarter of its magnitude along every seam.
+The same chapter asks whether a compact re-weighting of the seam-face flux can remove the defect: it can lower it with bounded
+weights, and remove it exactly only at $N=8$; beyond that the exact conditions are inconsistent and their least-squares
+substitutes are unusable as a face velocity.
 
 The second half is about snapy, the GPU rewrite of the SNAP model \citep{LiChen2019SNAP} on the gnomonic cubed sphere \citep{Ronchi1996}. Chapter~\ref{sec:budget} writes the per-stage AAM change of the three modes
 \texttt{off}, \texttt{transport} and \texttt{full} as $R_c-D+T$, $R_c-D$ and $R_c$, with $R_c=\langle\bm m,\bm e\rangle_V$

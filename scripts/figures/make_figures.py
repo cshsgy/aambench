@@ -100,3 +100,27 @@ b2.set_yscale('log'); b2.set_ylim(1e-15, 1e-2); b2.set_ylabel(r'$|L(t)-L_0|/|L_0
 for ax in (b1, b2): ax.set_xlabel('time [days]'); ax.set_xlim(0, 62)
 b2.legend(loc='center right', fontsize=7.5)
 save(fig, 'fig_aam_series')
+
+# ---------------------------------------------------------------- fig 5: re-weighted seam fluxes, row-0 tangential defect vs N
+rowsG = {}
+for line in open(os.path.join(ROOT, 'results/geometry/seam_G_candidates.txt')):
+    m = re.match(r'\s*(\d+)\s+(\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\d+\s+\d+\s+\|\s+(\S+)', line)
+    if m and line.rstrip().endswith('polar'):
+        rowsG.setdefault(m[2], {})[int(m[1])] = float(m[3])
+six = {}
+for line in open(os.path.join(ROOT, 'results/geometry/seam_pin_6pt.txt')):
+    m = re.match(r'\s*(\d+)\s+6\s+linear\s+([\d.]+)', line)
+    if m: six[int(m[1])] = float(m[2])
+fig, ax = plt.subplots(figsize=(3.6, 3.0), constrained_layout=True)
+def ser(d, **kw):
+    n = np.array(sorted(d)); y = np.array([max(d[k], 1e-12) for k in n]); ax.plot(n, y, **kw)
+ser(rowsG['2pt'], color=C[0], marker='o', label='two-point')
+ser(six, color=C[0], marker='o', ls='--', markerfacecolor='white', label='six-point, linear ghosts')
+ser(rowsG['row0-wide-nf'], color=C[1], marker='o', label='linear-exact, two rings')
+ser(rowsG['row0-w3-qall'], color=C[2], marker='o', label='quadratic-exact, three rings')
+ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xticks([8, 16, 32, 64]); ax.set_xticklabels(['8', '16', '32', '64'])
+ax.set_ylim(3e-13, 1); ax.set_xlabel('cells per panel edge $N$'); ax.set_ylabel(r'row-0 max of the tangential defect  [$\Omega a$]')
+ax.text(9, 2e-12, 'exact (solver precision)', color=INK2, fontsize=7.5, va='bottom')
+ax.text(22, 3e-7, 'N >= 16: inconsistent system,\nsolver-limited values', color=INK2, fontsize=7.5)
+ax.legend(loc='center left', fontsize=7, bbox_to_anchor=(0.02, 0.45))
+save(fig, 'fig_seam_G')

@@ -234,3 +234,72 @@ $0.036$--$0.040$ for the six-point flux ($N=8$--$64$, polar), a factor three bet
 $-\tfrac14,-\tfrac18,-\tfrac1{12}\,\sin2\beta$ statement is row-local and cannot be decided by seam integrals; per-row
 $\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$, none near those values,
 and the statement stays not reproduced until the side study's own definition is posted.
+
+\paragraph{Can a compact re-weighting of the seam faces remove the defect?} \derived\ For a linear $\psi=\bm a\cdot\bm x$ the
+pinned force is $(G^Td\psi)_c=\big[\sum_f w_{fc}\,l_f\bm n_f\otimes(\bm x_R-\bm x_L)\big]\bm a$ when $G$ interpolates the face
+velocity with weights $w_{fc}$ ($\bm g_{fc}=w_{fc}l_f\bm n_f$), so $\bm e=0$ on linear functions iff the tensor in brackets
+equals $V_c\bm P_c$ in every cell, the discrete Gauss identity $\sum_f l_f\bm n_f\otimes(\bm x_f-\bm x_c)=V_c\bm P_c$ of
+\citet{Perot2000} with the face midpoint replaced by the weighted link. With $w=\tfrac12$ on the two adjacent cells the
+tensor is $V_c\bm P_c-\sum_f l_f\bm n_f\otimes\bm\delta_f$, $\bm\delta_f$ the offset of the link midpoint from the face
+midpoint: $O(h^2)$ in the interior, $O(h)$ and tangential at a seam face (chapter~\ref{sec:seam}), which is the row-0
+defect. Since $\psi=\Omega s^2=\Omega(1-(\hat{\bm\Omega}\cdot\bm x)^2)$ is itself a quadratic form in $\mathbb R^3$, a $G$ whose
+transposed operator is exact on all six $\bm x^TQ\bm x$ makes the tangential defect vanish for every axis, not merely
+converge. The pair jump $(d\psi)_f$ cannot be changed (chapter~\ref{sec:budget}: the planetary budget telescopes to it), so the
+only freedom is $w_{fc}$. Two consequences follow before any computation. First, sampling $\psi$ on the continuation of the
+own grid line (a closed-form re-weighting through the neighbour's ghost interpolation) cannot help: every seam face
+contributes a dipole $\propto\bm n_f\otimes\bm n_f$ because the pair link is normal to the seam, whereas the needed correction
+is $\bm n_f\otimes\bm t_f$; only coupling across faces can supply it. Second, the condition couples the rows: fixing the tensor
+in rows 0--1 alone pushes the quadratic remainder into the first unconstrained row.
+
+\measured\ (\texttt{scripts/geometry/seam\_G\_candidates.py}, \texttt{results/geometry/seam\_G\_candidates.txt}; the grid
+of chapter~\ref{sec:seam}; weights of every face touching row 0 are unknowns on a stencil of one to four rings of face
+neighbours, solved as the minimum-norm change from $\tfrac12,\tfrac12$ or as bounded least squares, under
+(i) $\sum_cw_{fc}=1$, (iii) the tensor condition in every touched cell, optionally the six quadratic forms (``qall'') and
+optionally (ii) face-midpoint linear exactness of the velocity; tangential errors per unit $\Omega a$, polar axis, the tilted
+axis within 30\,\%; Table~\ref{tab:seamG} and Figure~\ref{fig:seamG}.) (1) Linear exactness alone, two rings, weights in
+$[-0.36,0.63]$: the row-0 max falls from $0.204$ to $0.085,0.066,0.053$ ($N=8,16,32$), an order of only $0.35$, while $L^1$
+falls at orders $1.6$--$1.9$ ($3.6\times10^{-2},1.2\times10^{-2},3.3\times10^{-3}$); the defect is lowered, not removed, and
+spreads into rows 1--2 ($0.036$, $0.021$ at $N=16$). (2) Full quadratic exactness on three rings is consistent at $N=8$: the
+tangential defect is $10^{-13}$ in every row on both axes with weights in $\pm2.95$. From $N=16$ the system is inconsistent
+(converged residual $3.5\times10^{-3}$ on snapy's own panel geometry, Jiheng Hu's lane): a least-squares solution with weights
+$\pm3.5$ leaves rows 0--2 at $3\times10^{-5}$ and rows 3--5 at $2$--$5\times10^{-3}$ ($L^1$ $8.4\times10^{-4}$), a converged one
+puts an $O(1)$ error on row 4 at the edge of the stencil with weights $-73$ to $+93$. The weights alternate in sign and the
+weighted deposit point of a seam face sits $6$, $13$ and $44$ cells from the face midpoint ($N=8,16,64$); the spectral radius of
+the linear wave pair built on this $G$, which sets the explicit time step, grows by $5.4\times$ at $N=8$ and $64\times$ at $N=16$
+(quoted, same lane), $406\times$ with (ii) imposed. (3) Imposing (ii) exactly drives the weights to $\pm18$ at $N=16$; bounding
+them, $|w|\le1.5$, keeps rows 0--2 at $10^{-5}$ with $L^1=1.5\times10^{-4}$ and the deposit point $0.77$ cells from the face at
+$N=8$ (with (ii)) and $3.3$ cells (without); the bounded runs at $N\ge16$ were not finished at the time of writing. (4) The
+closed-form grid-line sampling gives row-0 $0.25$--$0.30$ and $|E|=0.30$, as derived. Independent 1-D check (Tianhao Le, quoted):
+in a metric-jump model the compact conditions (i)+(ii)+(iii) are infeasible with an $h$-independent floor; on the 2-D seam the
+leading obstruction vanishes by mirror symmetry, which is why $N=8$ is consistent and the question is only decided at $N\ge16$.
+\begin{table*}[t]\centering\small
+\caption{Row-0 maximum of the tangential defect per unit $\Omega a$ (polar axis) for the re-weighted seam fluxes, with the
+$L^1$ norm over all cells and the range of the modified weights (\texttt{results/geometry/seam\_G\_candidates.txt}). Entries
+marked s are solver-limited; -- not run.}\label{tab:seamG}
+\begin{tabular}{lrrrrrrrr}\toprule
+candidate & $N$=8 & 16 & 32 & 64 & $L^1$ (8/16/32) & weights (8/16/32)\\\midrule
+two-point & 0.204 & 0.216 & 0.231 & 0.252 & 3.9e-2 / 1.7e-2 / 7.9e-3 & $\pm0.5$\\
+linear-exact, two rings & 0.085 & 0.066 & 0.053 & -- & 3.6e-2 / 1.2e-2 / 3.3e-3 & $[-0.11,0.56]$ / $[-0.28,0.58]$ / $[-0.36,0.63]$\\
+quadratic-exact, three rings & $10^{-13}$ & $3\times10^{-5}$ s & $3\times10^{-4}$ s & $2\times10^{-3}$ s & 8e-14 / 8.4e-4 / 6.8e-4 & $\pm2.95$ / $\pm3.5$ / $\pm6.2$\\
+\quad + (ii) & $10^{-13}$ & $3\times10^{-4}$ s & $10^{-3}$ s & $2\times10^{-3}$ s & 1e-13 / 8.9e-4 / 8.5e-4 & $\pm2.95$ / $\pm18.4$ / $\pm6.0$\\
+\quad bounded $|w|\le1.5$, no (ii) & $10^{-5}$ & $2\times10^{-4}$ & -- & -- & 1.5e-4 / 8.5e-4 / -- & $\pm1.5$ / $\pm1.2$\\
+\quad bounded $|w|\le1.5$, with (ii) & $10^{-5}$ & pending & -- & -- & 1.5e-4 / -- & $\pm1.5$\\
+grid-line sampling (closed form) & 0.289 & 0.245 & -- & -- & 3.6e-2 / 1.7e-2 & $[0.02,0.48]$\\
+\bottomrule\end{tabular}\end{table*}
+\begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_seam_G}
+\caption{Row-0 maximum of the tangential defect against $N$ for the two-point flux, the six-point flux, and the re-weighted
+seam fluxes of Table~\ref{tab:seamG}; the quadratic-exact points beyond $N=8$ are solver-limited values of an inconsistent
+system and the $N=8$ zero is drawn at $10^{-12}$.}\label{fig:seamG}\end{figure}
+
+What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
+lowered from $O(1)$ to $O(10^{-1})$ with bounded weights, and removed exactly only at $N=8$; from $N=16$ exact removal is
+inconsistent on three rings, and its least-squares substitutes have sign-alternating weights, a deposit point many cells from the
+face and a time-step penalty of one to two orders of magnitude. The theorem's conclusion for the panel-local two-point and
+six-point fluxes therefore extends, as a measured fact rather than a proof, to compact re-weightings: zero work, exact
+closure and a second-order force at the seam are not available together on this grid with a compact flux map. A flux map
+that is not of this form, a non-compact or Galerkin one in which the seam is not special
+\citep[the mimetic and compatible finite-element constructions of][]{ThuburnCotter2012,ThuburnCotterDubos2014,CotterShipton2012},
+is the remaining route and is listed in chapter~\ref{sec:open}; the scheme this document evaluates stays the cell-form Coriolis
+force with the local torque and the global closure of chapter~\ref{sec:budget}. The constructions and checks in this paragraph
+followed a channel discussion on 2026-12-03 with Xi Zhang, Linfeng Li, Zoey Hu, Jiachen, Xinyue Wang, Jiheng Hu, Tianhao Le and
+Cheng Li; the lanes run by Jiheng Hu and Tianhao Le are quoted above.
