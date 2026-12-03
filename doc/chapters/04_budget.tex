@@ -25,7 +25,21 @@ cannot remove is the projection of the momentum field onto the seam defect, whic
 structure of the flow otherwise. The global closure (snapy \#365) removes $R_c$ as a solid-body increment each stage.
 snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D, Jiachen's agent, checked by Xinyue).
 
-\paragraph{Reproduction in the numpy testbed with a dissipative flux.}\measured\
+
+\begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_w2_ladder}
+\caption{Williamson-2 flow at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
+panel (\texttt{results/snapy/w2/}). (a) $L^\infty$ error of $\phi$ against the steady state, relative to $\phi_0$;
+the grey line is second order. (b) Largest relative AAM drift over the run. \texttt{full} keeps the drift 130--540
+times below \texttt{off} with a smaller height error at every resolution; the global closure (open markers) removes the
+drift to round-off at the same height error.}
+\label{fig:w2}\end{figure*}
+\begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_budget}
+\caption{The budget terms of the numpy testbed on the zonal jet with $5\,\%$ noise, Rusanov flux with $c_0=1$, polar
+(solid) and $30^\circ$ tilted (dashed) axes, per unit $\Omega\sum_cV_ch_c|\bm v_c|$
+(\texttt{results/geometry/budget\_dissipative.txt}). $D$ and $T$ are first order; $R_c=\langle\bm m,\bm e\rangle_V$ is
+set by the noise, not by the resolution.}
+\label{fig:budget}\end{figure}
+\paragraph{Reproduction in the numpy testbed with a dissipative flux.}\measured\ (Figure~\ref{fig:budget};
 (\texttt{scripts/geometry/budget\_dissipative.py}, \texttt{results/geometry/budget\_dissipative.txt}; the grid of
 chapter~\ref{sec:seam}, unit sphere, $\Omega=1$, polar and $30^\circ$ tilted axes, $N=8$--$64$; two-point central mass
 flux plus the Rusanov part $-\tfrac12\lambda_f(h_R-h_L)l_f$, $\lambda_f=|\bm v_f\cdot\bm n_f|+c_0$, $c_0\in\{0,1\}$;
@@ -64,7 +78,7 @@ The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy
 8\,min\,45\,s) passes with identical figures on every arm except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6; different
 device noise), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
-\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (\texttt{scripts/snapy/w2\_convergence.py},
+\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figure~\ref{fig:w2}; \texttt{scripts/snapy/w2\_convergence.py},
 \texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$, $\phi_0=2.94\times10^4$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with
