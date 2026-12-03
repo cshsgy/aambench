@@ -10,8 +10,8 @@ at once, and what each of snapy's three AAM modes actually does to the budget an
 The three properties are (a) zero work, as the continuous Coriolis force has; (b) exact closure of the AAM budget
 against the scheme's own mass flux; (c) the pointwise cell-form force on solid-body rotation, which is what a
 consistent discretisation of $-2\bm\Omega\times\bm v$ gives. Chapter~\ref{sec:pinning} proves that (a) and (b) together
-\emph{pin} the force on solid-body rotation to $\Omega V^{-1}G^Td\psi$, a quantity set by the grid and the flux map $G$,
-so (c) holds only if the defect $\bm e=\Omega V^{-1}G^Td\psi-\nabla\psi$ vanishes; on the gnomonic cubed sphere with
+\emph{pin} the force on solid-body rotation to $V^{-1}G^Td\psi$, a quantity set by the grid and the flux map $G$,
+so (c) holds only if the defect $\bm e=V^{-1}G^Td\psi-\nabla\psi$ vanishes; on the gnomonic cubed sphere with
 panel-local flux stencils it does not, and does not converge. Chapter~\ref{sec:seam} measures the defect's size and
 chapter~\ref{sec:pinning} its structure: it is confined to the seam rows, it is a couple across each seam, and it
 carries no net force, first moment or (on the polar axis) torque into the seam pair beyond $O(h^2)$. This is why a
