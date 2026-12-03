@@ -578,7 +578,7 @@
  64   row0-wide-nf  4.3e-05   0.59  -0.07      nan  26808  67680 |  0.0128  0.0009  0.0008  0.0006 |  5.7e-04  1.3e-03 |  0.0057  0.0003 |  0.0058  0.0006  tilt30
 
 # ---------------------------------------------------------------------------------------------------------------
-reproduce: cd scripts/geometry && CANDS=<list> [SOLVER=lsqr|direct] [BOUND=1.5] [SVD=0] python seam_G_candidates.py 8 16 32 [64]  (SPEC=1 adds the spectral-proxy lines, off by default; REG/MU select the regularised solve, not used in sections A-F)
+reproduce: cd scripts/geometry && CANDS=<list> [SOLVER=lsqr|direct] [BOUND=1.5] [SVD=0] python seam_G_candidates.py 8 16 32 [64]  (SPEC=1 adds the spectral-proxy lines and SVD=1 the sig_min column, both off by default; REG/MU select the regularised solve, used only in section G)
   (numpy 2.5.5, scipy 1.18.1, python 3.12.16; N = 8/16/32 about 9 min for the five candidates of section A with 8 threads, N = 64 about 15 min);
   the numbers are those of the last commit that modifies this file: git log -1 --format=%H -- results/geometry/seam_G_candidates.txt
 candidates: 2pt = two-point central flux (w = 1/2, 1/2); row0-wide-nf = weights of every face touching row 0 unknown on a two-ring stencil,

@@ -144,7 +144,7 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
     dep = max(np.linalg.norm(sum(wc * cen[c] for c, wc in out[k].items()) - mid[k]) for k in face_mod) / S['h']
     print(f"#   deposit-point offset max over modified faces: {dep:.3f} cells (two-point seam faces: see 2pt row)", flush=True)
     smin = float('nan')
-    if nv <= 20000 and os.environ.get('SVD', '1') == '1':
+    if nv <= 20000 and os.environ.get('SVD', '0') == '1':
         try:
             from scipy.sparse.linalg import svds
             smin = svds(An, k=1, which='SM', return_singular_vectors=False)[0]
