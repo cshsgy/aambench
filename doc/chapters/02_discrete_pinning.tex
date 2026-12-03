@@ -353,10 +353,15 @@ doublings on both axes, against the non-convergent $0.20$--$0.25$ of the two-poi
 4.4\times10^{-4}$ (orders $1.9$, $1.8$, $1.9$), the weights stay in $[-0.07,0.59]$ at every $N$, the deposit point of a
 seam face is $0.33$--$0.35$ cells from the face midpoint (two-point: $0.20$--$0.23$), and the spectral proxy, the largest
 singular value of the scaled divergence operator that sets the explicit time step of the wave pair (calibrated against
-Jiheng Hu's eigenvalues to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. The soft constraints are
-not leaking: the largest residual of the consistency and linear-exactness rows is $1.9\times10^{-2},1.2\times10^{-2},
-3.9\times10^{-3},1.1\times10^{-4}$ (normalised $1.2\times10^{-2},4.2\times10^{-3},1.8\times10^{-3},4.3\times10^{-5}$) at the
-$\mu$ used, i.e.\ it falls at least as fast as the defect, so the first order is the stencil's, not the regulariser's. The result depends on the constraint weight: the
+Jiheng Hu's eigenvalues to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. The constraint residuals
+of these solves, the largest entry of $A\bm w-\bm b$ over the unnormalised consistency and linear-exactness rows, are
+$1.9\times10^{-2},1.2\times10^{-2},3.9\times10^{-3}$ at $\mu=10^3$ ($N=8,16,32$) and $1.1\times10^{-4}$ at $\mu=10^5$
+($N=64$); on the row-normalised system they are $1.2\times10^{-2},4.2\times10^{-3},1.8\times10^{-3},4.3\times10^{-5}$. They
+decrease under refinement (the last step also because $\mu$ grows), but their contribution to the seam defect is not
+isolated by that alone; what bounds it is the paired scan at fixed $N$: raising $\mu$ from $10^3$ to $10^4$ halves the
+residual at $N=32$ ($3.9\to1.9\times10^{-3}$) and leaves row 0 unchanged ($0.0118\to0.0119$), and raising it from $10^4$ to
+$10^5$ at $N=64$ lowers the residual $3.4\times$ ($3.9\to1.1\times10^{-4}$) and row 0 by $10\,\%$ ($0.0068\to0.0061$). The
+tested scheme therefore shows a first-order seam defect whose dependence on the residual is at the ten-percent level. The result depends on the constraint weight: the
 committed scan ($\rho$ growing by $3\times$ or $10\times$ per ring, $\mu=10^2$--$10^4$, $N=8$--$32$) shows first order only
 for $\mu\gtrsim10^3(N/32)^2$ with the $3\times$ penalty, and only from $\mu=10^4$ with the steeper $10\times$ penalty; at
 $\mu=10^2$, or at $\mu=10^3$ with the steeper penalty, the row-0 value does not converge over $N=8$--$32$ ($0.063,0.050,0.050$;

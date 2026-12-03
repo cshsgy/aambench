@@ -168,6 +168,8 @@
 #   N = 32: constraint residual (unnormalised rows): max |A w - b| = 3.93e-03, rms = 6.73e-04; normalised rel = 1.76e-03
 #   N = 64: constraint residual (unnormalised rows): max |A w - b| = 1.13e-04, rms = 1.61e-05; normalised rel = 4.30e-05
 #   (max |A w - b| over the unnormalised rows, which include sum_c w_fc = 1 and the tensor rows of size O(h^2); feas = normalised relative residual)
+#   paired mu test at fixed N (row0-wide-nf, polar): N = 32 mu 1e3 -> 1e4: residual 3.93e-3 -> 1.92e-3, row 0 0.0118 -> 0.0119; N = 64 mu 1e4 -> 1e5:
+#   residual 3.89e-4 -> 1.13e-4, row 0 0.0068 -> 0.0061; N = 8/16 mu 1e3 -> 1e4: residual 1.95e-2 -> 1.14e-2 / 1.15e-2 -> 6.16e-3, row 0 0.0493 -> 0.0581 / 0.0243 -> 0.0287
 # --- seamG_reg_1-3-10-30_mu1e2.log
 #   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
 #   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
