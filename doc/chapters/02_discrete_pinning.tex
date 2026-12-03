@@ -196,17 +196,6 @@ open on this evidence; the moments do not forbid it (the re-weighting experiment
 The measured fact is only that the six-point flux moves part of the defect from row 0 into row 1 (row-1 max
 $0.045$--$0.067$, chapter~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
 
-The side study's statement that the first moment of $\bm e$ in rows 0, 1, 2 is $-\tfrac14,-\tfrac18,-\tfrac1{12}\,
-\sin2\beta$ is \emph{not reproduced} here: the across-seam row-0 amplitude is $0.17$--$0.25$ at the corners in units of
-$\Omega a$ (the "about $1/4$" of earlier drafts came from chapter~\ref{sec:seam}'s former normalisation by the largest
-component of $\nabla\psi$, $0.770\,\Omega a$, which read $0.22$--$0.33$), its profile along the edge on the polar axis is even in $u$, not $\sin2\beta$, and the row-1 and row-2
-amplitudes of the six-point flux are $0.045$--$0.067$ and $0.006$--$0.025$ (chapter~\ref{sec:seam}), not $1/8$ and
-$1/12$; for the two-point flux rows 1 and 2 converge. Part 2 does not state the definition of its first moment, so the
-comparison is with the quantities defined above; the geometric $\tfrac12\sin2\beta$ offset of chapter~\ref{sec:seam}
-is the only $\sin2\beta$ in the problem that is reproduced. \hyp\ Their three coefficients may be the row-0, row-1,
-row-2 shares of a $\sin2\beta$-weighted across-seam moment of a three-layer stencil; with that definition supplied
-(asked for in the thread) they can be checked with the script in one line.
-
 \paragraph{First-moment invariance: what holds and what does not.} \derived\ for the identity, otherwise quoted
 (this paragraph replaces an earlier hypothesis of this author; apart from $|\bm M_0|$, which is in
 \texttt{seam\_moments.txt}, its numbers are quoted from the independent checks by Xinyue Wang and by Xi Zhang on
@@ -242,11 +231,9 @@ $\sum V(\bm e\cdot\bm n_\perp)(\bm x\cdot\bm\nu)/h^2$, with $\bm\nu=\bm m\times\
 normal (so $\bm x\cdot\bm\nu$ is the across-seam lever), summed over rows $\le3$ on both sides and taken as the maximum
 over the 12 seams, $h=\pi/2N$, stays at $0.135,0.122,0.108,0.103$ for the two-point flux and $0.040,0.036,0.037,0.036$
 for the six-point flux ($N=8$--$64$, polar; quoted from Xi's check and reproduced by Xinyue's), a factor three between
-the two. The side study's
-$-\tfrac14,-\tfrac18,-\tfrac1{12}\,\sin2\beta$ statement is row-local and cannot be decided by seam integrals; per-row
+the two. Row-local
 $\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$ (quoted from Xi's check;
-\texttt{seam\_moments.txt} holds only the relative residuals), none near those values, and the statement stays not
-reproduced until the side study's own definition is posted.
+\texttt{seam\_moments.txt} holds only the relative residuals): no row of the defect is a $\sin2\beta$ profile.
 
 \paragraph{Can a compact re-weighting of the seam faces remove the defect?} \derived\ For a linear $\psi=\bm a\cdot\bm x$ the
 pinned force is $(G^Td\psi)_c=\big[\sum_f w_{fc}\,l_f\bm n_f\otimes(\bm x_R-\bm x_L)\big]\bm a$ when $G$ interpolates the face
