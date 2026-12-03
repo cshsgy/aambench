@@ -273,8 +273,9 @@ axis within 30\,\%; Table~\ref{tab:seamG} and Figure~\ref{fig:seamG}.) (1) Linea
 $[-0.36,0.63]$: the row-0 max falls from $0.204$ to $0.085,0.066,0.053$ ($N=8,16,32$), an order of only $0.35$, while $L^1$
 falls at orders $1.6$--$1.9$ ($3.6\times10^{-2},1.2\times10^{-2},3.3\times10^{-3}$); the defect is lowered, not removed, and
 spreads into rows 1--2 ($0.036$, $0.021$ at $N=16$). (2) Full quadratic exactness on three rings is consistent at $N=8$: the
-tangential defect is $10^{-13}$ in every row on both axes with weights in $\pm2.95$. From $N=16$ the system is inconsistent
-(converged residual $3.5\times10^{-3}$ on snapy's own panel geometry, Jiheng Hu's lane): a least-squares solution with weights
+tangential defect is $10^{-13}$ in every row on both axes with weights in $\pm2.95$. From $N=16$ the tested solves leave nonzero constraint residuals
+(converged residual $3.5\times10^{-3}$ on snapy's own panel geometry, Jiheng Hu's lane; incompatibility of the system is not
+proved, see the count below): a least-squares solution with weights
 $\pm3.5$ leaves rows 0--2 at $3\times10^{-5}$ and rows 3--5 at $2$--$5\times10^{-3}$ ($L^1$ $8.4\times10^{-4}$), a converged one
 puts an $O(1)$ error on row 4 at the edge of the stencil with weights $-73$ to $+93$. The weights alternate in sign and the
 weighted deposit point of a seam face sits $6$, $13$ and $44$ cells from the face midpoint ($N=8,16,64$); the spectral radius of
@@ -311,8 +312,8 @@ regularised linear-exact, two rings & 0.049 & 0.024 & 0.012 & 0.0061 & 2.1e-2 / 
 \bottomrule\end{tabular}\end{table*}
 \begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_seam_G}
 \caption{Row-0 maximum of the tangential defect against $N$ for the two-point flux, the six-point flux, and the re-weighted
-seam fluxes of Table~\ref{tab:seamG}; the quadratic-exact points beyond $N=8$ are solver-limited values of an inconsistent
-system and the $N=8$ zero is drawn at $10^{-12}$.}\label{fig:seamG}\end{figure}
+seam fluxes of Table~\ref{tab:seamG}; the quadratic-exact points beyond $N=8$ are values of solves that leave nonzero constraint residuals
+(incompatibility unproved) and the $N=8$ zero is drawn at $10^{-12}$.}\label{fig:seamG}\end{figure}
 
 \paragraph{Why the exact conditions close at $N=8$ and not beyond: a count.} \hyp\ On a stencil of $r$ rings the
 unknowns are the weights of the faces touching row 0, three faces per row-0 cell times a stencil of $s_r$ cells; the
@@ -321,9 +322,9 @@ tangential components of the tensor condition and, for quadratic exactness, twel
 of them), the three-ring system with (ii) has $65.5$, $72.8$, $76.4$ and $78.2$ unknowns (the stencils of neighbouring
 faces overlap more at small $N$) against $38$, $62$, $75$ and $81$ equations for $N=8,16,32,64$ (system sizes $7368/12576$, $23784/27936$, $57384/58656$, $124584/120096$): the equation count grows with
 $N$ because at small $N$ the bands of a panel's four seams overlap and share touched cells, and it crosses the unknown
-count between $N=32$ and $64$. The same system without (ii), which is the one found inconsistent from $N=16$ above, has
+count between $N=32$ and $64$. The same system without (ii), whose solves leave nonzero residuals from $N=16$ above, has
 $6552/12576$, $22008/27936$, $53688/58656$ and $117048/120096$: fewer equations than unknowns at every measured $N$, so
-the count does not explain that inconsistency. The committed least-squares residual of that system at $N=16$ is
+the count does not explain those residuals. The committed least-squares residual of that system at $N=16$ is
 $5.8\times10^{-5}$ on the unnormalised rows; the $3.5\times10^{-3}$ is Jiheng Hu's converged residual on the de-duplicated
 system (quoted). The system is also strongly rank-deficient: beyond the $2$ null directions per touched cell from $\bm x^T\bm x=1$ it has at least 600
 further null directions at $N=16$, and its smallest non-zero singular value falls from $1.60\times10^{-3}$ at $N=8$ to
@@ -351,7 +352,10 @@ non-convergent $0.20$--$0.25$ of the two-point flux. Rows $\ge1$ are at the two-
 4.4\times10^{-4}$ (orders $1.9$, $1.8$, $1.9$), the weights stay in $[-0.07,0.59]$ at every $N$, the deposit point of a
 seam face is $0.33$--$0.35$ cells from the face midpoint (two-point: $0.20$--$0.23$), and the spectral proxy, the largest
 singular value of the scaled divergence operator that sets the explicit time step of the wave pair (calibrated against
-Jiheng Hu's eigenvalues to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. Scanning the penalty
+Jiheng Hu's eigenvalues to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. The soft constraints are
+not leaking: the largest residual of the consistency and linear-exactness rows is $1.9\times10^{-2},1.2\times10^{-2},
+3.9\times10^{-3},1.1\times10^{-4}$ (normalised $1.2\times10^{-2},4.2\times10^{-3},1.8\times10^{-3},4.3\times10^{-5}$) at the
+$\mu$ used, i.e.\ it falls at least as fast as the defect, so the first order is the stencil's, not the regulariser's. Scanning the penalty
 ($\rho$ growing by $3\times$ or $10\times$ per ring, $\mu=10^2$--$10^4$) changes the row-0 value by at most a factor two and
 the spectral ratio by at most $0.1$; the quadratic-exact three-ring version with the same penalty is no better
 ($0.020,0.020,0.012$) at a larger stencil. What this candidate is: a first-order-convergent seam defect with a flux map
@@ -363,7 +367,7 @@ done.
 What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
 lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$, made first-order convergent ($0.049\to0.0061$ for
 $N=8\to64$) by a regularised linear-exact flux with near-convex weights and a $3$--$12\,\%$ time-step cost, lowered to
-$1.6$--$4.7\times10^{-3}$ at $N=16$--$64$ with bounded weights, and removed exactly only at $N=8$; from $N=16$ exact removal is inconsistent on three rings, and its least-squares
+$1.6$--$4.7\times10^{-3}$ at $N=16$--$64$ with bounded weights, and removed exactly only at $N=8$; from $N=16$ the exact solves on three rings leave nonzero residuals (incompatibility unproved), and their least-squares
 substitutes have sign-alternating weights, a deposit point many cells from the face and a time-step penalty of one to two
 orders of magnitude. For the tested configurations and solver tolerances, these experiments have not demonstrated all three
 requirements together with second-order seam accuracy; neither an asymptotic error floor nor impossibility for the entire

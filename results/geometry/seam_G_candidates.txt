@@ -161,6 +161,12 @@
 #   early-stopped bounded iterate). Scan: REG in {1,3,10,30} and {1,10,100,1000}, MU in {1e2,1e3,1e4}, N = 8/16/32; then N = 64 with
 #   REG = 1,3,10,30 and MU = 1e3, 1e4, 1e5 (the constraint weight has to grow with N: at fixed MU = 1e3 the row-0 value rises to 0.042
 #   at N = 64; MU = 1e4 and 1e5 give 0.0068 and 0.0061, i.e. the result is insensitive to MU once MU >~ 10^3 (N/32)^2).
+# constraint residuals of the regularised linear-exact two-ring solve (row0-wide-nf) at the mu used in the text (first solve of each N block):
+#   N = 8: constraint residual (unnormalised rows): max |A w - b| = 1.95e-02, rms = 5.53e-03; normalised rel = 1.21e-02
+#   N = 16: constraint residual (unnormalised rows): max |A w - b| = 1.15e-02, rms = 1.69e-03; normalised rel = 4.20e-03
+#   N = 32: constraint residual (unnormalised rows): max |A w - b| = 3.93e-03, rms = 6.73e-04; normalised rel = 1.76e-03
+#   N = 64: constraint residual (unnormalised rows): max |A w - b| = 1.13e-04, rms = 1.61e-05; normalised rel = 4.30e-05
+#   (max |A w - b| over the unnormalised rows, which include sum_c w_fc = 1 and the tensor rows of size O(h^2); feas = normalised relative residual)
 # --- seamG_reg_1-3-10-30_mu1e2.log
 #   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
 #   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
