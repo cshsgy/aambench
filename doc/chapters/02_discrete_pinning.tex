@@ -267,15 +267,16 @@ puts an $O(1)$ error on row 4 at the edge of the stencil with weights $-73$ to $
 weighted deposit point of a seam face sits $6$, $13$ and $44$ cells from the face midpoint ($N=8,16,64$); the spectral radius of
 the linear wave pair built on this $G$, which sets the explicit time step, grows by $5.4\times$ at $N=8$ and $64\times$ at $N=16$
 (quoted, same lane), $406\times$ with (ii) imposed. (3) Imposing (ii) exactly drives the weights to $\pm18$ at $N=16$; bounding
-them, $|w|\le1.5$, gives the only candidate that meets every practical condition at once: weights within $\pm1.2$ (the bound
-is active), the deposit point $0.2$--$0.5$ cells from the face midpoint, and the row-0 defect at $4.7\times10^{-3}$,
-$1.6\times10^{-3}$, $4.1\times10^{-3}$ for $N=16,32,64$ (tilted axis $3.8$, $3.7$, $5.7\times10^{-3}$), with rows 1--2 at the
-same level and rows $\ge3$ at the two-point interior level. That is a fifty-fold reduction, but it has no order: the
-row-0 value does not fall with $N$ and the rows next to the seam stay $7$--$9\times$ above the interior at $N=64$, which is the
-$h$-independent floor of the 1-D model. Its cost in time step is moderate but growing: the wave-pair spectral radius is
-$1.6\times$ (unconstrained minimiser, $N=16$) and $2.7\times$ (bounded, $N=32$) the two-point value (quoted, Jiheng Hu's
-lane). The solver is a bounded least squares that stops at its first trust-region step for $N\ge16$; a converged ADMM lowers
-the cost by $3$--$7\,\%$ and shifts the rows by about $10\,\%$ (quoted), which does not change the picture. (4) The
+them, $|w|\le1.5$, gives early-stopped least-squares iterates (the trust-region solver stops at its first step for
+$N\ge16$) with weights within $\pm1.2$, the deposit point $0.2$--$0.5$ cells from the face midpoint, and the row-0 defect at
+$4.7\times10^{-3}$, $1.6\times10^{-3}$, $4.1\times10^{-3}$ for $N=16,32,64$ (tilted axis $3.8$, $3.7$, $5.7\times10^{-3}$), rows
+1--2 at the same level and rows $\ge3$ at the two-point interior level: a fifty-fold reduction at these $N$, with no order
+visible in the three points. These iterates are not the bounded optimum: the converged solution of the same problem at $N=16$
+(ADMM, quoted, Jiheng Hu's lane) lowers the cost by $7\,\%$ with 1640 weights on the bound, its deposit point $1.8$ cells from
+the face, and a wave-pair spectral radius $9.4\times$ the two-point value, for a row-0 gain from $5.3$ to $3.8\times10^{-3}$;
+the early-stopped iterates give $1.6\times$ ($N=16$) and $2.7\times$ ($N=32$). The near-centred weights are therefore a
+property of the early stop, not of the bounded optimum, and the face-velocity accuracy of these iterates is not established:
+their deposit offsets are recorded in cell units and do not decay with $N$. (4) The
 closed-form grid-line sampling gives row-0 $0.25$--$0.30$ and $|E|=0.30$, as derived. Independent 1-D check (Tianhao Le, quoted):
 in a metric-jump model the compact conditions (i)+(ii)+(iii) are infeasible with an $h$-independent floor; on the 2-D seam the
 leading obstruction vanishes by mirror symmetry, which is why $N=8$ is consistent and the question is only decided at $N\ge16$.
@@ -299,12 +300,14 @@ seam fluxes of Table~\ref{tab:seamG}; the quadratic-exact points beyond $N=8$ ar
 system and the $N=8$ zero is drawn at $10^{-12}$.}\label{fig:seamG}\end{figure}
 
 What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
-lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to a floor of $2$--$6\times10^{-3}$ with bounded weights
-and a second-order face velocity, and removed exactly only at $N=8$; from $N=16$ exact removal is
-inconsistent on three rings, and its least-squares substitutes have sign-alternating weights, a deposit point many cells from the
-face and a time-step penalty of one to two orders of magnitude. The theorem's conclusion for the panel-local two-point and
-six-point fluxes therefore extends, as a measured fact rather than a proof, to compact re-weightings: zero work, exact
-closure and a second-order force at the seam are not available together on this grid with a compact flux map. A flux map
+lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to $2$--$6\times10^{-3}$ at $N=16$--$64$ with bounded
+weights, and removed exactly only at $N=8$; from $N=16$ exact removal is inconsistent on three rings, and its least-squares
+substitutes have sign-alternating weights, a deposit point many cells from the face and a time-step penalty of one to two
+orders of magnitude. For the tested configurations and solver tolerances, these experiments have not demonstrated all three
+requirements together with second-order seam accuracy; neither an asymptotic error floor nor impossibility for the entire
+compact class is established (the 1-D obstruction assumes a cell-width metric jump whose leading invariants vanish on the
+gnomonic seam, so it does not transfer without a derivation; the refinement points are early-stopped iterates). What is
+established is the theorem for the panel-local fluxes and the measured behaviour of every candidate tried. A flux map
 that is not of this form, a non-compact or Galerkin one in which the seam is not special
 \citep[the mimetic and compatible finite-element constructions of][]{ThuburnCotter2012,ThuburnCotterDubos2014,CotterShipton2012},
 is the remaining route and is listed in chapter~\ref{sec:open}; the scheme this document evaluates stays the cell-form Coriolis

@@ -174,9 +174,12 @@ columns: |e|t = tangential part of V^-1 G^T dpsi - grad psi per unit max_c |grad
   Jiheng's lane); deposit-point offset = max over modified faces of |sum_c w_fc x_c - x_f| / h in cells.
 earlier runs (not reproduced here, kept in aam/aambench/logs on the author's host): unscaled direct solve (seamG_d_unscaled.log) gave the same
   N = 8 rows and wmax 2.52 / 6.23 at N = 16 / 32 for qall; a row-normalised solve without the floor diverged (weights 1e15) at N = 16.
-quoted (not this script): wave-pair spectral radius of the bounded/(ii) solutions against the two-point flux (Jiheng Hu): the converged
-  unconstrained least-squares minimiser at N = 16 (|w| up to 18.7) gives 1.62; the loose bounded solution at N = 32 gives 2.69; at N = 32 the
-  unconstrained minimiser needs |w| up to 122, so the bound is essential there; the N = 8 bounded solution gives 3.25.
+quoted (not this script): wave-pair spectral radius against the two-point flux (Jiheng Hu): the early-stopped bounded iterate at N = 16 gives
+  1.62 (reproduced exactly on snapy and native geometry; it also misses sum w = 1 by up to 1e-2), the loose N = 32 iterate 2.69; the converged
+  bounded optimum at N = 16 (ADMM, cost 2.03e-2, 1640 weights on the bound, deposit point 1.8 cells) gives 9.4 for a row-0 gain 5.3e-3 -> 3.8e-3;
+  the unconstrained minimiser at N = 16 needs |w| up to 18.7 (1.62) and at N = 32 up to 122; the N = 8 bounded solution gives 3.25.
+  Scope check (Tianhao Le): the iteration-zero iterates do not demonstrate second-order convergence nor an asymptotic floor; the deposit offsets
+  in cell units do not decay; the 1-D obstruction does not transfer to the gnomonic seam without a derivation.
 quoted (not this script): on snapy's own #376 panel geometry Jiheng Hu reproduced the two-point rows to four digits and the N = 8 qall row, found
   the three-ring exact system consistent at N = 8 and inconsistent from N = 16 (converged residual 3.5e-3, an O(1) tangential error on row 4 at the
   edge of the stencil band, weights -73..+93 at N = 32), and measured the spectral radius of the linear wave pair built on G: x5.4 (N = 8) and x64
