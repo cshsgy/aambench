@@ -4,6 +4,6 @@
 - [ ] first-moment sin 2β line (chapter 02, open item 2): drop after the third ask if the side study's row-local formula does not arrive.
 - [ ] Quoted numbers: Jiheng Hu's spectral radii / ADMM / σ_min⁺, Tianhao Le's 1-D model, Xinyue Wang's and Xi Zhang's moment checks, Xinyue's #365 KE figures — all marked "quoted"; keep that way or replace by committed scripts.
 - [ ] Figures 1–5 regenerated from results (scripts/figures/make_figures.py) at the final head.
-- [ ] Reviews: Xinyue 6168304155 applied at 1171d7e5 (re-requested); act on the re-review.
-- [ ] Cover letter points: pinning lemma and the non-convergent seam defect; R_c = <m, e>_V budget identities reproduced with a dissipative flux; W2 to C64 with full/closure; compact re-weighting of the seam flux (exact removal inconsistent beyond N = 8; regularised linear-exact flux first-order convergent for N = 8-64 with the constraint weight growing as N^2).
+- [ ] Reviews: Xinyue 6168304155 (18 notes) applied at 1171d7e5, 6169027848 (notes 19-26) at 2236db61, 6169690124 (notes 27-28) at eaf53bea and this commit; re-requested after each; act on the next one.
+- [ ] Cover letter points: pinning lemma and the non-convergent seam defect; R_c = <m, e>_V budget identities reproduced with a dissipative flux; W2 to C64 with full/closure; compact re-weighting of the seam flux (exact removal achieved only at N = 8, the solves beyond leave nonzero residuals and incompatibility is unproved; regularised linear-exact flux first-order convergent for N = 8-64 with the constraint weight growing as N^2, residual contribution bounded at the ten-percent level by the paired mu test).
 - [ ] Software/data statement present (doc/aas/main.tex); snapy commit cbf86830 pinned.
