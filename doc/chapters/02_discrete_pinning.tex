@@ -26,7 +26,7 @@ $C\bm K=\nabla\psi$ at the cell centres ($-2\bm\Omega\times\bm K_c$ with the met
 
 \begin{lemma}[pinning]\label{lem:pin}\derived\
 Let $C$ be linear and satisfy (a) and (b). Then
-\[ C\bm K=\Omega\,V^{-1}G^{T}d\psi ,\qquad\text{i.e.}\qquad
+\[ C\bm K=\Omega\,V^{-1}G^{T}d\psi ,\quad\text{i.e.}\quad
    (C\bm K)_c=\frac{\Omega}{V_c}\sum_f \bm g_{fc}\,(d\psi)_f . \]
 The force on solid-body rotation is fixed by the grid, $G$ and $\psi$ alone; $C$ has no freedom left on that state.
 \end{lemma}
@@ -34,8 +34,10 @@ The force on solid-body rotation is fixed by the grid, $G$ and $\psi$ alone; $C$
 (a) for the states $\bm v$, $\bm K$ and $\bm v+\bm K$ gives, by linearity of $C$,
 $\langle\bm v,C\bm K\rangle_V+\langle\bm K,C\bm v\rangle_V=0$: a zero-work operator is skew in the $V$-inner
 product. (b) is a statement about $\langle\bm K,C\bm v\rangle_V$, so
-\[ \langle\bm v,C\bm K\rangle_V=\Omega\sum_f (G\bm v)_f(d\psi)_f=\Omega\sum_f\sum_c (\bm g_{fc}\cdot\bm v_c)(d\psi)_f
-   =\Omega\sum_c \bm v_c\cdot\Big(\sum_f \bm g_{fc}(d\psi)_f\Big)=\langle\bm v,\Omega V^{-1}G^T d\psi\rangle_V .\]
+\begin{align*} \langle\bm v,C\bm K\rangle_V&=\Omega\sum_f (G\bm v)_f(d\psi)_f\\
+   &=\Omega\sum_f\sum_c (\bm g_{fc}\cdot\bm v_c)(d\psi)_f\\
+   &=\Omega\sum_c \bm v_c\cdot\Big(\sum_f \bm g_{fc}(d\psi)_f\Big)\\
+   &=\langle\bm v,\Omega V^{-1}G^T d\psi\rangle_V .\end{align*}
 This holds for every $\bm v\in(\mathbb R^3)^{\rm cells}$, and the $V$-inner product is non-degenerate ($V_c>0$),
 so the two vectors agree cell by cell and component by component. Only the linearity of $C$, (a) for all $\bm v$
 and (b) for all $\bm v$ are used.
@@ -59,9 +61,10 @@ $\Omega a$). The mechanism is the next paragraph; it is derived in its structure
 
 \paragraph{Mechanism: the seam stencils are not linear-exact.} \derived\ Write $\psi$ near cell $c$ as
 $\psi_c+\nabla\psi_c\cdot(\bm x-\bm x_c)+q(\bm x)$ with $q$ the quadratic remainder. Since $G^Td$ is linear in $\psi$,
-\[ \bm e_c=E_c\,\nabla\psi_c+\bm r_c ,\qquad E_c=\big(V^{-1}G^T d-\nabla\big)\text{ on the linear functions }
-   \bm a\cdot\bm x\ (\text{a }3\times3\text{ matrix per cell}),\qquad
-   \bm r_c=\big(V^{-1}G^T d\,q\big)_c-\nabla q_c , \]
+\begin{align*} \bm e_c&=E_c\,\nabla\psi_c+\bm r_c ,\\
+   E_c&=\big(V^{-1}G^T d-\nabla\big)\ \text{on the linear functions } \bm a\cdot\bm x\\
+   &\qquad(\text{a }3\times3\text{ matrix per cell}),\\
+   \bm r_c&=\big(V^{-1}G^T d\,q\big)_c-\nabla q_c , \end{align*}
 and $\bm r_c=O(h)$ for every stencil whose weights are bounded: $dq$ across a link of length $O(h)$ is $O(h^2)$, the
 face measure over the cell volume is $O(1/h)$. So the only way $\bm e$ can stay $O(1)$ is $E_c=O(1)$: the stencil
 must fail to reproduce the gradient of linear functions at that cell. \measured\ (last three columns of the table;
@@ -112,7 +115,10 @@ as chapter~\ref{sec:seam}; $\psi=\Omega s^2$ on the unit sphere; unit $\Omega a=
 and an axis tilted $30^\circ$ about $x$). Each physical seam gets the edge coordinate $u=(\bm x_c-\bm m)\cdot\bm t$
 ($\bm m$ the mid-edge point, $\bm t$ the seam tangent, fixed in space for both sides) and the across-seam direction
 $\bm n_\perp=\bm t\times\bm x_c$. Chapter~\ref{sec:seam} uses the same unit.
-\begin{center}\small\begin{tabular}{llrrrrrrrr}\toprule
+\begin{table*}[t]\centering\small
+\caption{Structure of the pinned-force defect along the seams (\texttt{results/geometry/seam\_moments.txt}); the
+columns are defined in the text.}\label{tab:moments}
+\begin{tabular}{llrrrrrrrr}\toprule
 axis & $G$ & $N$ & row-0 max & $|\bm e\cdot\bm n_\perp|$ row 0 & $|\bm e\cdot\bm t|$ row 0 & even & couple & rms$|\bm Z|$ & rms$|\bm F|$\\\midrule
 polar & 2-pt & 8 & 0.204 & 0.171 & 0.112 & 1.00 & 0.136 & 0.0126 & 0.0068\\
 polar & 2-pt & 16 & 0.216 & 0.191 & 0.100 & 1.00 & 0.056 & 0.0031 & 0.0015\\
@@ -127,8 +133,8 @@ tilted & 2-pt & 8 & 0.311 & 0.241 & 0.218 & 0.60 & 0.137 & 0.0127 & 0.0060\\
 tilted & 2-pt & 64 & 0.324 & 0.243 & 0.192 & 0.55 & 0.018 & 0.0001 & 0.0001\\
 tilted & 6-pt lin.\ & 8 & 0.281 & 0.239 & 0.196 & 0.69 & 0.081 & 0.0058 & 0.0010\\
 tilted & 6-pt lin.\ & 64 & 0.297 & 0.271 & 0.189 & 0.57 & 0.038 & 0.0001 & 0.0000\\
-\bottomrule\end{tabular}\end{center}
-Columns: row-0 max of $|\bm e|$; row-0 max of the across-seam and along-seam components; the share of the row-0
+\bottomrule\end{tabular}\end{table*}
+Columns of Table~\ref{tab:moments}: row-0 max of $|\bm e|$; row-0 max of the across-seam and along-seam components; the share of the row-0
 across-seam profile $\bm e\cdot\bm n_\perp(u)$ on one side that is even in $u$; \emph{couple} $=|\sum_{\rm both\ sides}
 V_c\,\bm e_c\cdot\bm n_\perp|/\sum|V_c\,\bm e_c\cdot\bm n_\perp|$ over row 0 (0 = exactly equal and opposite on the two
 sides); $\bm Z=\sum V_c\bm e_c$ and $\bm F=\sum V_c\bm e_c u_c$ over all cells within three rows of the seam on both
