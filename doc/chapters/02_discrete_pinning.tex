@@ -299,6 +299,24 @@ grid-line sampling (closed form) & 0.289 & 0.245 & -- & -- & 3.6e-2 / 1.7e-2 & $
 seam fluxes of Table~\ref{tab:seamG}; the quadratic-exact points beyond $N=8$ are solver-limited values of an inconsistent
 system and the $N=8$ zero is drawn at $10^{-12}$.}\label{fig:seamG}\end{figure}
 
+\paragraph{Why the exact conditions close at $N=8$ and not beyond: a count.} \derived\ On a stencil of $r$ rings the
+unknowns are the weights of the faces touching row 0, about three faces per row-0 cell times a stencil of $s_r$ cells
+($s_3\approx26$ measured from the system sizes), i.e.\ $\approx3s_r$ unknowns per row-0 cell; the equations are
+$\sum_cw_{fc}=1$ and the two tangential components of (ii) per face ($9$ per row-0 cell) plus, per touched cell, the four
+tangential components of the tensor condition and, for quadratic exactness, twelve more, over a band of about $2r+2$ rows
+($16(2r+2)$ per row-0 cell). For $r=3$ that is $\approx78$ unknowns against $\approx137$ equations per row-0 cell once the
+band no longer wraps the panel, so the exact quadratic system is overdetermined for every $N$ large enough that the
+bands of the four seams of a panel do not overlap; at $N=8$ the three-ring band covers the whole panel, every cell is
+touched by several seams' faces and the count is reversed. The measured system sizes (equations/unknowns $7368/12576$,
+$23784/27936$, $57384/58656$, $124584/120096$ for $N=8,16,32,64$) cross unity between $N=32$ and $64$, and the
+least-squares residual is already $O(10^{-3})$ at $N=16$ because the redundant part of the system is not consistent with
+the rest. Linear exactness alone ($4$ equations per touched cell, $\approx41$ per row-0 cell) stays underdetermined at
+every $N$, which is why it is feasible with bounded weights throughout. Widening the stencil raises $s_r$ linearly but
+also the band width, so quadratic exactness on a compact stencil of fixed ring count can be consistent only up to a
+resolution set by that count; removing the counting obstruction needs a stencil that grows with $N$, or a different
+structure of the flux map. This is the two-dimensional counterpart of the one-dimensional obstruction: a counting
+limit rather than a metric-jump invariant, and it is what the three-ring experiments measure.
+
 What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
 lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to $2$--$6\times10^{-3}$ at $N=16$--$64$ with bounded
 weights, and removed exactly only at $N=8$; from $N=16$ exact removal is inconsistent on three rings, and its least-squares
