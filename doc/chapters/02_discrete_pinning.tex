@@ -271,8 +271,8 @@ them, $|w|\le1.5$, gives early-stopped least-squares iterates (the trust-region 
 $N\ge16$) with weights within $\pm1.2$, the deposit point $0.2$--$0.5$ cells from the face midpoint, and the row-0 defect at
 $4.7\times10^{-3}$, $1.6\times10^{-3}$, $4.1\times10^{-3}$ for $N=16,32,64$ (tilted axis $3.8$, $3.7$, $5.7\times10^{-3}$), rows
 1--2 at the same level and rows $\ge3$ at the two-point interior level: a fifty-fold reduction at these $N$, with no order
-visible in the three points. These iterates are not the bounded optimum: the converged solution of the same problem at $N=16$
-(ADMM, quoted, Jiheng Hu's lane) lowers the cost by $7\,\%$ with 1640 weights on the bound, its deposit point $1.8$ cells from
+visible in the three points. These iterates are not the bounded optimum: a near-optimal ADMM iterate of the same problem at $N=16$
+(KKT residual $1.5\times10^{-7}$, quoted, Jiheng Hu's lane) lowers the cost by $7\,\%$ with 1640 weights on the bound, its deposit point $1.8$ cells from
 the face, and a wave-pair spectral radius $9.4\times$ the two-point value, for a row-0 gain from $5.3$ to $3.8\times10^{-3}$;
 the early-stopped iterates give $1.6\times$ ($N=16$) and $2.7\times$ ($N=32$). The near-centred weights are therefore a
 property of the early stop, not of the bounded optimum, and the face-velocity accuracy of these iterates is not established:
@@ -305,17 +305,21 @@ unknowns are the weights of the faces touching row 0, about three faces per row-
 $\sum_cw_{fc}=1$ and the two tangential components of (ii) per face ($9$ per row-0 cell) plus, per touched cell, the four
 tangential components of the tensor condition and, for quadratic exactness, twelve more, over a band of about $2r+2$ rows
 ($16(2r+2)$ per row-0 cell). For $r=3$ that is $\approx78$ unknowns against $\approx137$ equations per row-0 cell once the
-band no longer wraps the panel, so the exact quadratic system is overdetermined for every $N$ large enough that the
-bands of the four seams of a panel do not overlap; at $N=8$ the three-ring band covers the whole panel, every cell is
-touched by several seams' faces and the count is reversed. The measured system sizes (equations/unknowns $7368/12576$,
-$23784/27936$, $57384/58656$, $124584/120096$ for $N=8,16,32,64$) cross unity between $N=32$ and $64$, and the
-least-squares residual is already $O(10^{-3})$ at $N=16$ because the redundant part of the system is not consistent with
-the rest. Linear exactness alone ($4$ equations per touched cell, $\approx41$ per row-0 cell) stays underdetermined at
-every $N$, which is why it is feasible with bounded weights throughout. Widening the stencil raises $s_r$ linearly but
-also the band width, so quadratic exactness on a compact stencil of fixed ring count can be consistent only up to a
-resolution set by that count; removing the counting obstruction needs a stencil that grows with $N$, or a different
-structure of the flux map. This is the two-dimensional counterpart of the one-dimensional obstruction: a counting
-limit rather than a metric-jump invariant, and it is what the three-ring experiments measure.
+band no longer wraps the panel, whereas at $N=8$ the three-ring band covers the whole panel, every cell is touched by
+several seams' faces and the count is reversed. The measured system sizes (equations/unknowns $7368/12576$,
+$23784/27936$, $57384/58656$, $124584/120096$ for $N=8,16,32,64$) cross unity between $N=32$ and $64$. The system is
+also strongly rank-deficient: beyond the $2$ null directions per touched cell from $\bm x^T\bm x=1$ it has at least 600
+further null directions at $N=16$, and its smallest non-zero singular value falls from $1.60\times10^{-3}$ at $N=8$ to
+$3.77\times10^{-5}$ at $N=16$ (quoted, Jiheng Hu's lane, on snapy's panel geometry). \hyp\ The counts and the rank
+deficiency motivate a fixed-ring feasibility hypothesis: that exact quadratic consistency on a stencil of fixed ring
+count holds only up to a resolution set by that count, and that linear exactness alone ($4$ equations per touched cell,
+$\approx41$ per row-0 cell) remains feasible because its system stays underdetermined. Neither is established by the
+counts: dependent constraints can be consistent and a nominal surplus of unknowns does not guarantee feasibility with
+bounded weights. A decisive statement would be an inconsistency certificate, a vector $\bm y$ with $A^T\bm y=0$ and
+$\bm y^T\bm b\ne0$, which bounds the residual from below by $|\bm y^T\bm b|/\|\bm y\|$ under a stated row scaling, and
+tracking that bound under refinement; the current solves have not produced one, so they establish neither
+incompatibility nor an asymptotic error floor. The one-dimensional obstruction of the metric-jump model does not
+transfer to this geometry without such a derivation.
 
 What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
 lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to $2$--$6\times10^{-3}$ at $N=16$--$64$ with bounded
