@@ -32,7 +32,7 @@
  32 row0-w3-qall-fe  1.6e-03   5.95  -5.95      nan  57384  58656 |  0.0011  0.0009  0.0008  0.0022 |  8.5e-04  9.9e-04 |  0.0013  0.0011 |  0.0708  0.0024  polar
  32 row0-w3-qall-fe  1.6e-03   5.95  -5.95      nan  57384  58656 |  0.0010  0.0011  0.0015  0.0022 |  8.9e-04  1.1e-03 |  0.0013  0.0011 |  0.0841  0.0022  tilt30
 
-# Section B: N = 64, same solve (seamG_m64.log)
+# Section B: N = 64, same solve (seamG_m64.log); deposit-point offset of the qall solution 44.347 cells at N = 64 and 5.960 cells at N = 8 (seamG_s.log), 12.903 at N = 16 (section C)
   N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
  64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2518  0.0006  0.0006  0.0006 |  3.8e-03  2.1e-02 |  0.3464  0.0003 |  0.0027  0.0006  polar
  64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2415  0.0007  0.0006  0.0006 |  3.6e-03  2.0e-02 |  0.3464  0.0003 |  0.0027  0.0006  tilt30
@@ -153,7 +153,7 @@
 # 1 s, numpy 2.5.5
 
 # ---------------------------------------------------------------------------------------------------------------
-reproduce: cd scripts/geometry && CANDS=<list> [SOLVER=lsqr|direct] [BOUND=1.5] [SVD=0] python seam_G_candidates.py 8 16 32 [64]
+reproduce: cd scripts/geometry && CANDS=<list> [SOLVER=lsqr|direct] [BOUND=1.5] [SVD=0] python seam_G_candidates.py 8 16 32 [64]  (SPEC=1 adds the spectral-proxy lines, off by default; REG/MU select the regularised solve, not used in sections A-F)
   (numpy 2.5.5, scipy 1.18.1, python 3.12.16; N = 8/16/32 about 9 min for the five candidates of section A with 8 threads, N = 64 about 15 min);
   the numbers are those of the last commit that modifies this file: git log -1 --format=%H -- results/geometry/seam_G_candidates.txt
 candidates: 2pt = two-point central flux (w = 1/2, 1/2); row0-wide-nf = weights of every face touching row 0 unknown on a two-ring stencil,

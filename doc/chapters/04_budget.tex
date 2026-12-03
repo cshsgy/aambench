@@ -52,17 +52,17 @@ flux plus the Rusanov part $-\tfrac12\lambda_f(h_R-h_L)l_f$, $\lambda_f=|\bm v_f
 $\psi_f=\tfrac12(\psi_L+\psi_R)$; one stage, no time stepping, no pressure gradient; every figure per unit
 $\Omega\sum_cV_ch_c|\bm v_c|$). Each mode assembles its own per-cell tendencies, including the zonal replacement
 $\bm K_c(\dot{(h\ell)}_c-\bm a_c\cdot\dot{\bm m}^{\rm cell}_c)/s_c$ of the flux form, and $d\mathcal L/dt$ is summed
-from them; the three identities hold to $1.7\times10^{-16}$ or better in all 44 rows (four states, two axes, four
-resolutions, two $c_0$), and the pointwise Coriolis torque identity to $3.6\times10^{-16}$. On solid-body rotation
+from them; the three identities hold to $1.7\times10^{-16}$ or better in all 48 rows (four states, two axes, four
+resolutions; $c_0=1$ for the solid-body and jet states, both $c_0$ for the noisy ones), and the pointwise Coriolis torque identity to $3.6\times10^{-16}$. On solid-body rotation
 with uniform $h$ all three terms are at round-off ($D=0$ exactly: the dissipative flux sees no jump of $h$). On the zonal
-jet $h=1-0.1s^4$, $\bm v=0.3s^2\bm K$ (both axes) $R_c$ is at round-off ($\le3\times10^{-16}$, the zonal flow is
+jet $h=1-0.1s^4$, $\bm v=0.3s^2\bm K$ (both axes) $R_c$ is at round-off ($\le3.3\times10^{-16}$, the zonal flow is
 orthogonal to the couple $\bm e$), while $D$ and $T$ are first order and of opposite sign: $D=-3.5\times10^{-2},
 -1.8\times10^{-2},-9.1\times10^{-3},-4.6\times10^{-3}$ and $T=3.6\times10^{-3},1.8\times10^{-3},9.2\times10^{-4},
 4.6\times10^{-4}$ at $N=8,16,32,64$ (polar; the tilted axis agrees to two digits), so \texttt{transport} drifts by $-D$,
-\texttt{off} by $-D+T$ ($0.9D$ in size) and \texttt{full} not at all. The dissipative term $D$ scales with
+\texttt{off} by $-D+T$ ($1.10\,|D|$ in size, $D<0$ and $T>0$) and \texttt{full} not at all. The dissipative term $D$ scales with
 $\lambda$: on the jet with noise it is $1.3\times10^{-3}$ at $c_0=0$ against $3.4\times10^{-2}$ at $c_0=1$ ($N=8$).
 With noise or on random fields $R_c$ is no longer zero: jet plus $5\,\%$ noise gives $4.0\times10^{-4},1.9\times10^{-5},
-1.8\times10^{-5},9.9\times10^{-6}$ (polar) and $-2.5\times10^{-4},-3.3\times10^{-4},3.8\times10^{-5},3.6\times10^{-6}$
+1.8\times10^{-5},-9.9\times10^{-6}$ (polar) and $-2.5\times10^{-4},-3.3\times10^{-4},3.8\times10^{-5},3.6\times10^{-6}$
 (tilted); random fields give $10^{-3}$ at $N=8$--$16$ and $10^{-5}$--$10^{-4}$ at $N=32$--$64$, with either sign, and the
 same value at both $c_0$ (as $R_c=\langle\bm m,\bm e\rangle_V$ requires: it does not see the dissipation). For such
 fields $R_c$ is the same size as $D$ and $T$, i.e.\ on a noisy state \texttt{full}'s residual is not smaller than

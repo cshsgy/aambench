@@ -274,11 +274,11 @@ if __name__ == '__main__':
                 cands[name] = solve_weights(S, fm, stencil_extra=ex, flux_exact=fe, quad_rows=qr)
             except Exception as ex_:
                 print(N, name, 'failed', ex_); continue
-        s2pt = spectral_proxy(S, {}) if os.environ.get('SPEC', '1') == '1' else float('nan')
+        s2pt = spectral_proxy(S, {}) if os.environ.get('SPEC', '0') == '1' else float('nan')
         for name, (W, res, wmax, neq, nv, wmin, smin) in cands.items():
             if name in ('gridline-cubic', 'gridline-lin'):
                 allw = np.array([v for d_ in W.values() for v in d_.values()]); wmax = allw.max(); wmin = allw.min()
-            if os.environ.get('SPEC', '1') == '1':
+            if os.environ.get('SPEC', '0') == '1':
                 sp_ = spectral_proxy(S, W); print(f"#   spectral proxy sigma_max = {sp_:.4f}, ratio to two-point {sp_ / s2pt:.3f}", flush=True)
             for an, ax in axes.items():
                 er, En, rr, L = evaluate(S, W, ax)

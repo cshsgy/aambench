@@ -186,12 +186,13 @@ per-seam $|\bm M_0|=0.15,0.075,0.038,0.019$ (polar, $N=8$--$64$), as the claim s
 only approximately for these stencils, because the ghosts are interpolated linearly in the index along a curved
 neighbour row: the first moments differ by $7.5\times10^{-4},9.6\times10^{-5},1.2\times10^{-5},1.5\times10^{-6}$
 ($N=8$--$64$, polar, against per-seam $|\bm M_1|=0.098,0.050,0.025,0.013$), i.e.\ like $h^3$ (a ratio of 8 per
-doubling); tilted $5.6\times10^{-4}$ to $1.1\times10^{-6}$ against $0.074$--$0.0094$. What follows, and no more:
-a re-weighting of the seam faces that keeps the weight sums leaves the net $V\bm e$ of the footprint unchanged, and one
-whose deposit points stay at the face midpoints leaves its first moment unchanged to $O(h^3)$. Both moments are
-$O(h^2)$ already for the two-point flux, so they constrain a re-weighted defect only to an average $|\bm e|=O(h)$ over
-a footprint of width $O(h)$; they do not bound its pointwise size, and they say nothing about the zero-moment part. \hyp\
-Whether a compact re-weighting exists that removes the row-0 defect is therefore open; the moments do not forbid it.
+doubling); tilted $5.6\times10^{-4}$ to $1.1\times10^{-6}$ against $0.074$--$0.0094$. What follows, and no more, is stated in the
+first-moment paragraph at the end of this chapter, which supersedes earlier drafts of this one: the moments of the force
+deposited by one seam's faces are the same for every kernel that keeps the weight sums and the deposit points (exactly,
+not to $O(h^3)$: the $h^3$ above is the ghost forms' own deviation from an exactly admissible kernel), those moments are
+$O(h)$, and the moments of $V\bm e$ over a strip depend on $G$. They do not bound the pointwise size of the defect and say
+nothing about its zero-moment part. \hyp\ Whether a compact re-weighting exists that removes the row-0 defect is therefore
+open on this evidence; the moments do not forbid it (the re-weighting experiments at the end of this chapter test it).
 The measured fact is only that the six-point flux moves part of the defect from row 0 into row 1 (row-1 max
 $0.045$--$0.067$, chapter~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
 
@@ -206,34 +207,45 @@ is the only $\sin2\beta$ in the problem that is reproduced. \hyp\ Their three co
 row-2 shares of a $\sin2\beta$-weighted across-seam moment of a three-layer stencil; with that definition supplied
 (asked for in the thread) they can be checked with the script in one line.
 
-\paragraph{First-moment invariance: what holds and what does not.} \derived\ and \measured\ (this paragraph
-replaces an earlier hypothesis of this author; it records the independent checks by Xinyue and by Xi on 2026-12-03,
-thread p1794706777579419, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face stencils of
-their own for $N=8$--$64$ on both axes). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
+\paragraph{First-moment invariance: what holds and what does not.} \derived\ for the identity, otherwise quoted
+(this paragraph replaces an earlier hypothesis of this author; apart from $|\bm M_0|$, which is in
+\texttt{seam\_moments.txt}, its numbers are quoted from the independent checks by Xinyue Wang and by Xi Zhang on
+2026-12-03, thread p1794706777579419, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face
+stencils of their own for $N=8$--$64$ on both axes; they are not produced by a committed script). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
 face measure, $\sum_c\bm g_{fc}=\bm n_fl_f$, and (ii) its weighted deposit point is the face midpoint,
 $\sum_c\bm g_{fc}\otimes(\bm x_c-\bm x_f)=0$. Three statements, in decreasing strength:
 (1) For the force that the faces of one seam deposit, $\sum_c(G^Td\psi)_c$ and $\sum_c(G^Td\psi)_c\otimes\bm x_c$ over
 that seam's footprint are the same for every admissible $G$, exactly (the claim above; both checks confirm it to
 $10^{-16}$, including a kernel with $O(1)$ random weights). These moments are $O(h)$, not $O(h^2)$: $|\bm M_0|=0.15,
 0.075,0.038,0.019$ per seam. (2) The moments of the full defect $V\bm e$ over a fixed strip of rows around a seam are
-$O(h^2)$, but they are \emph{not} $G$-independent: admissible kernels that agree exactly on (1) differ on the strip
-moments by as much as the moments themselves (at $N=32$, polar, three rows, $|\Delta\bm Z|$ $1.6\times10^{-4}$ to
-$1.3\times10^{-3}$ against $|\bm Z|=1.5\times10^{-3}$), because the footprints of neighbouring seams and of the cube
-corners overlap the strip. The table's $\bm Z$, $\bm F$ and $\tau$ therefore characterise the two-point flux, not a class.
-(3) Neither two-point form is exactly admissible: the ghost form deposits $0.165h^2$ off the face radially and the
-mirror form about $0.2h$ along the seam, so their first moments differ from an exact kernel at $O(h^2)$
-($6.1\times10^{-4},7.8\times10^{-5},9.9\times10^{-6}$ for the ghost two-point and $1.1\times10^{-4},1.3\times10^{-5},
-1.5\times10^{-6}$ for the six-point, $N=8$--$32$); the $h^3$ gap reported above comes mostly from the two-point flux's own
-deviation, not from the six-point ghosts. The reference point of the first moment does not affect (1) (moving it by
+$O(h^2)$, but they are \emph{not} $G$-independent in general: on the literal footprint of one seam's faces, admissible
+kernels that agree exactly on (1) differ on the $V\bm e$ moments by as much as the moments themselves
+($4.5\times10^{-3}$ to $1.4\times10^{-4}$ against $1.5\times10^{-2}$ to $2.7\times10^{-4}$, Xinyue's check), and over the
+strip of rows $\le3$ on both sides of a seam Xi's check finds $|\Delta\bm Z|$ of $1.6\times10^{-4}$ to $1.3\times10^{-3}$
+against $|\bm Z|=1.5\times10^{-3}$ at $N=32$ (polar); over a fixed region large enough to contain every modified stencil
+the moments agree between exactly admissible kernels to about $h^3$ ($7.3\times10^{-5}$ and $1.6\times10^{-4}$ at
+$N=32$, $4.5\times10^{-6}$ and $1.1\times10^{-5}$ at $N=64$, against sizes of $2\times10^{-3}$; Xinyue's check), the
+residue coming from neighbouring seams' faces at the cube corners. The table's $\bm Z$, $\bm F$ and $\tau$ therefore
+characterise the two-point flux, not a class.
+(3) Neither two-point form is exactly admissible: the ghost form deposits $0.165h^2$ off the face radially (and
+$0.09$--$0.10\,h^2$ tangentially), the mirror form about $0.2h$ along the seam. The ghost form's first moment therefore
+differs from an exact kernel at $O(h^3)$ ($6.1\times10^{-4},7.8\times10^{-5},9.9\times10^{-6}$, fitted order $2.98$, and
+$1.1\times10^{-4},1.3\times10^{-5},1.5\times10^{-6}$ for the six-point, order $3.05$; $N=8$--$32$), the mirror form's at
+$O(h^2)$ ($1.3\times10^{-3},2.9\times10^{-4},6.7\times10^{-5},1.6\times10^{-5}$, order $2.12$); the $h^3$ gap reported
+above comes mostly from the two-point ghost form's own deviation, not from the six-point ghosts. The reference point of the first moment does not affect (1) (moving it by
 $\bm r$ adds $\bm M_0\otimes\bm r$ for every $G$); measured across the seam great circle the first moment is exactly
 zero for any kernel whose deposit point lies in the seam plane, which the mirror form satisfies.
-What this means for the preceding paragraphs: ``no net force or first moment beyond $O(h^2)$'' is the order of an
+What this means for the preceding paragraphs: the $O(h^2)$ net force and first moment above are the order of an
 $O(1)$ couple, not a statement that the couple is small or $G$-independent; the normalised strip moment
-$\sum V(\bm e\cdot\bm n_\perp)(\bm x\cdot\bm\nu)/h^2$ over rows $\le3$ stays at $0.135$--$0.103$ for the two-point flux and
-$0.036$--$0.040$ for the six-point flux ($N=8$--$64$, polar), a factor three between the two. The side study's
+$\sum V(\bm e\cdot\bm n_\perp)(\bm x\cdot\bm\nu)/h^2$, with $\bm\nu=\bm m\times\bm t/|\bm m\times\bm t|$ the seam-plane
+normal (so $\bm x\cdot\bm\nu$ is the across-seam lever), summed over rows $\le3$ on both sides and taken as the maximum
+over the 12 seams, $h=\pi/2N$, stays at $0.135,0.122,0.108,0.103$ for the two-point flux and $0.040,0.036,0.037,0.036$
+for the six-point flux ($N=8$--$64$, polar; quoted from Xi's check and reproduced by Xinyue's), a factor three between
+the two. The side study's
 $-\tfrac14,-\tfrac18,-\tfrac1{12}\,\sin2\beta$ statement is row-local and cannot be decided by seam integrals; per-row
-$\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$, none near those values,
-and the statement stays not reproduced until the side study's own definition is posted.
+$\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$ (quoted from Xi's check;
+\texttt{seam\_moments.txt} holds only the relative residuals), none near those values, and the statement stays not
+reproduced until the side study's own definition is posted.
 
 \paragraph{Can a compact re-weighting of the seam faces remove the defect?} \derived\ For a linear $\psi=\bm a\cdot\bm x$ the
 pinned force is $(G^Td\psi)_c=\big[\sum_f w_{fc}\,l_f\bm n_f\otimes(\bm x_R-\bm x_L)\big]\bm a$ when $G$ interpolates the face
@@ -270,9 +282,10 @@ the linear wave pair built on this $G$, which sets the explicit time step, grows
 them, $|w|\le1.5$, gives early-stopped least-squares iterates (the trust-region solver stops at its first step for
 $N\ge16$) with weights within $\pm1.2$, the deposit point $0.2$--$0.5$ cells from the face midpoint, and the row-0 defect at
 $4.7\times10^{-3}$, $1.6\times10^{-3}$, $4.1\times10^{-3}$ for $N=16,32,64$ (tilted axis $3.8$, $3.7$, $5.7\times10^{-3}$), rows
-1--2 at the same level and rows $\ge3$ at the two-point interior level: a fifty-fold reduction at these $N$, with no order
-visible in the three points. These iterates are not the bounded optimum: a near-optimal ADMM iterate of the same problem at $N=16$
-(KKT residual $1.5\times10^{-7}$, quoted, Jiheng Hu's lane) lowers the cost by $7\,\%$ with 1640 weights on the bound, its deposit point $1.8$ cells from
+1--2 at the same level and rows $\ge3$ at the two-point interior level: reductions of $46\times$, $144\times$ and $61\times$
+at these $N$, with no order visible in the three points. These iterates are not the bounded optimum: a near-optimal ADMM iterate of the same problem at $N=16$
+(KKT residual $1.5\times10^{-7}$, quoted, Jiheng Hu's lane) lowers the cost by $2.5\,\%$ against the mid-tolerance
+iterate of the table ($6.4\,\%$ against the loose one) with 1640 weights on the bound, its deposit point $1.8$ cells from
 the face, and a wave-pair spectral radius $9.4\times$ the two-point value, for a row-0 gain from $5.3$ to $3.8\times10^{-3}$;
 the early-stopped iterates give $1.6\times$ ($N=16$) and $2.7\times$ ($N=32$). The near-centred weights are therefore a
 property of the early stop, not of the bounded optimum, and the face-velocity accuracy of these iterates is not established:
@@ -288,27 +301,29 @@ marked s are solver-limited; -- not run.}\label{tab:seamG}
 candidate & $N$=8 & 16 & 32 & 64 & $L^1$ (8/16/32) & weights (8/16/32)\\\midrule
 two-point & 0.204 & 0.216 & 0.231 & 0.252 & 3.9e-2 / 1.7e-2 / 7.9e-3 & $\pm0.5$\\
 linear-exact, two rings & 0.085 & 0.066 & 0.053 & -- & 3.6e-2 / 1.2e-2 / 3.3e-3 & $[-0.11,0.56]$ / $[-0.28,0.58]$ / $[-0.36,0.63]$\\
-quadratic-exact, three rings & $10^{-13}$ & $3\times10^{-5}$ s & $3\times10^{-4}$ s & $2\times10^{-3}$ s & 8e-14 / 8.4e-4 / 6.8e-4 & $\pm2.95$ / $\pm3.5$ / $\pm6.2$\\
-\quad + (ii) & $10^{-13}$ & $3\times10^{-4}$ s & $10^{-3}$ s & $2\times10^{-3}$ s & 1e-13 / 8.9e-4 / 8.5e-4 & $\pm2.95$ / $\pm18.4$ / $\pm6.0$\\
-\quad bounded $|w|\le1.5$, no (ii) & $10^{-5}$ & $2\times10^{-4}$ & -- & -- & 1.5e-4 / 8.5e-4 / -- & $\pm1.5$ / $\pm1.2$\\
-\quad bounded $|w|\le1.5$, with (ii) & $10^{-5}$ & $4.7\times10^{-3}$ & $1.6\times10^{-3}$ & $4.1\times10^{-3}$ & 1.5e-4 / 1.9e-3 / 9.0e-4 & $\pm1.5$ / $[-0.9,1.2]$ / $\pm1.2$\\
-grid-line sampling (closed form) & 0.289 & 0.245 & -- & -- & 3.6e-2 / 1.7e-2 & $[0.02,0.48]$\\
+quadratic-exact, three rings & $10^{-13}$ & $3\times10^{-5}$ s & $2\times10^{-4}$ s & $5\times10^{-4}$ s & 8e-14 / 8.4e-4 / 6.8e-4 & $\pm2.95$ / $\pm3.5$ / $\pm6.2$\\
+\quad + (ii) & $10^{-13}$ & $3\times10^{-4}$ s & $10^{-3}$ s & $5\times10^{-4}$ s & 1e-13 / 8.9e-4 / 8.5e-4 & $\pm2.95$ / $\pm18.4$ / $\pm6.0$\\
+\quad bounded $|w|\le1.5$, no (ii) & $10^{-14}$ & $2\times10^{-4}$ & -- & -- & 1.5e-4 / 8.5e-4 / -- & $\pm1.5$ / $\pm1.2$\\
+\quad bounded $|w|\le1.5$, with (ii) & $10^{-14}$ & $4.7\times10^{-3}$ & $1.6\times10^{-3}$ & $4.1\times10^{-3}$ & 1.5e-4 / 1.9e-3 / 9.0e-4 & $\pm1.5$ / $[-0.9,1.2]$ / $\pm1.2$\\
+grid-line sampling (closed form, linear) & 0.242 & 0.245 & -- & -- & 3.6e-2 / 1.7e-2 & $[0.02,0.48]$\\
 \bottomrule\end{tabular}\end{table*}
 \begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_seam_G}
 \caption{Row-0 maximum of the tangential defect against $N$ for the two-point flux, the six-point flux, and the re-weighted
 seam fluxes of Table~\ref{tab:seamG}; the quadratic-exact points beyond $N=8$ are solver-limited values of an inconsistent
 system and the $N=8$ zero is drawn at $10^{-12}$.}\label{fig:seamG}\end{figure}
 
-\paragraph{Why the exact conditions close at $N=8$ and not beyond: a count.} \derived\ On a stencil of $r$ rings the
-unknowns are the weights of the faces touching row 0, about three faces per row-0 cell times a stencil of $s_r$ cells
-($s_3\approx26$ measured from the system sizes), i.e.\ $\approx3s_r$ unknowns per row-0 cell; the equations are
-$\sum_cw_{fc}=1$ and the two tangential components of (ii) per face ($9$ per row-0 cell) plus, per touched cell, the four
-tangential components of the tensor condition and, for quadratic exactness, twelve more, over a band of about $2r+2$ rows
-($16(2r+2)$ per row-0 cell). For $r=3$ that is $\approx78$ unknowns against $\approx137$ equations per row-0 cell once the
-band no longer wraps the panel, whereas at $N=8$ the three-ring band covers the whole panel, every cell is touched by
-several seams' faces and the count is reversed. The measured system sizes (equations/unknowns $7368/12576$,
-$23784/27936$, $57384/58656$, $124584/120096$ for $N=8,16,32,64$) cross unity between $N=32$ and $64$. The system is
-also strongly rank-deficient: beyond the $2$ null directions per touched cell from $\bm x^T\bm x=1$ it has at least 600
+\paragraph{Why the exact conditions close at $N=8$ and not beyond: a count.} \hyp\ On a stencil of $r$ rings the
+unknowns are the weights of the faces touching row 0, three faces per row-0 cell times a stencil of $s_r$ cells; the
+equations are $\sum_cw_{fc}=1$ and, with (ii), its two tangential components per face, plus per touched cell the four
+tangential components of the tensor condition and, for quadratic exactness, twelve more. Measured per row-0 cell ($24N$
+of them), the three-ring system with (ii) has $78$ unknowns at every $N$ against $38$, $62$, $75$ and $81$ equations for
+$N=8,16,32,64$ (system sizes $7368/12576$, $23784/27936$, $57384/58656$, $124584/120096$): the equation count grows with
+$N$ because at small $N$ the bands of a panel's four seams overlap and share touched cells, and it crosses the unknown
+count between $N=32$ and $64$. The same system without (ii), which is the one found inconsistent from $N=16$ above, has
+$6552/12576$, $22008/27936$, $53688/58656$ and $117048/120096$: fewer equations than unknowns at every measured $N$, so
+the count does not explain that inconsistency. The committed least-squares residual of that system at $N=16$ is
+$5.8\times10^{-5}$ on the unnormalised rows; the $3.5\times10^{-3}$ is Jiheng Hu's converged residual on the de-duplicated
+system (quoted). The system is also strongly rank-deficient: beyond the $2$ null directions per touched cell from $\bm x^T\bm x=1$ it has at least 600
 further null directions at $N=16$, and its smallest non-zero singular value falls from $1.60\times10^{-3}$ at $N=8$ to
 $3.77\times10^{-5}$ at $N=16$ (quoted, Jiheng Hu's lane, on snapy's panel geometry). \hyp\ The counts and the rank
 deficiency motivate a fixed-ring feasibility hypothesis: that exact quadratic consistency on a stencil of fixed ring
@@ -322,7 +337,7 @@ incompatibility nor an asymptotic error floor. The one-dimensional obstruction o
 transfer to this geometry without such a derivation.
 
 What this settles. Within the class ``pair jump fixed, compact re-weighting of the seam-face velocity'', the row-0 defect can be
-lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to $2$--$6\times10^{-3}$ at $N=16$--$64$ with bounded
+lowered from $O(1)$ to $O(10^{-1})$ with weights near $\tfrac12$ and to $1.6$--$4.7\times10^{-3}$ at $N=16$--$64$ with bounded
 weights, and removed exactly only at $N=8$; from $N=16$ exact removal is inconsistent on three rings, and its least-squares
 substitutes have sign-alternating weights, a deposit point many cells from the face and a time-step penalty of one to two
 orders of magnitude. For the tested configurations and solver tolerances, these experiments have not demonstrated all three
