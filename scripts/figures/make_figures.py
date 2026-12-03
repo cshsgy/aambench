@@ -128,6 +128,6 @@ if reg: ser(reg, color=C[1], marker='s', ls='--', markerfacecolor='white', label
 ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xticks([8, 16, 32, 64]); ax.set_xticklabels(['8', '16', '32', '64'])
 ax.set_ylim(3e-13, 1); ax.set_xlabel('cells per panel edge $N$'); ax.set_ylabel(r'row-0 max of the tangential defect  [$\Omega a$]')
 ax.text(9, 2e-12, 'exact (solver precision)', color=INK2, fontsize=7.5, va='bottom')
-ax.text(8.3, 3e-7, 'N >= 16: inconsistent system,\nsolver-limited values', color=INK2, fontsize=7.5)
+ax.text(18, 3e-7, 'N >= 16: inconsistent system,\nsolver-limited values', color=INK2, fontsize=7.5)
 ax.legend(loc='lower right', fontsize=7)
 save(fig, 'fig_seam_G')
