@@ -1,9 +1,55 @@
-\section{Integrated AAM budget}
-$R_c=\sum_c V_c(\bm K\cdot\bm F_{\rm cell}-\mathrm{rate}(M_{\rm central}))$,
-$D=\sum_c V_c\,\mathrm{rate}(M-M_{\rm central})$, $T$ = transport/metric error removed by flux form.
-Then $\texttt{transport}=R_c-D$, $\texttt{full}=R_c$, $\texttt{off}=R_c-D+T$ (reported closed to $10^{-9}$/stage
-in snapy, SW and 3D). The global closure (snapy \#365) removes $R_c$ as a solid-body increment each stage.
-TODO: reproduce in the numpy testbed with a dissipative flux.
+\section{Integrated AAM budget}\label{sec:budget}
+\paragraph{Terms.} \derived\ Let $M_f$ be the face mass flux of a stage, split into the central part $M^c=G\bm m$ of
+chapter~\ref{sec:pinning} and the rest $M^d=M-M^c$ (the dissipative part of an upwind or Rusanov flux). With
+$\sigma_{cf}=\pm1$ for the two sides of $f$ and $\psi_f$ any face value of $\psi$, define per cell
+\[ \mathrm{rate}(M)_c=-\frac1{V_c}\sum_f\sigma_{cf}M_f(\psi_f-\psi_c), \]
+the planetary AAM advected into $c$ by $M$ (the discrete $-h\bm v\cdot\nabla\psi$: the conservative tendency of
+$h\psi$ minus $\psi_c$ times that of $h$). Its sum telescopes in $\psi$, $\sum_cV_c\,\mathrm{rate}(M)_c=-\sum_fM_f(d\psi)_f$,
+whatever $\psi_f$, and equals minus the change of planetary AAM produced by $M$. With $\bm a_c=\hat{\bm\Omega}\times\bm x_c=s_c\bm K_c$ the lever,
+$\bm F^{\rm cor}_c$ the cell-form Coriolis force (its torque $\bm a_c\cdot\bm F^{\rm cor}_c=-\bm m_c\cdot\nabla\psi_c$
+pointwise) and $\dot{\bm m}^{\rm cell}_c$ the advective (cell-form) momentum transport with the metric projection,
+\[ R_c=\sum_c V_c\big(\bm a_c\cdot\bm F^{\rm cor}_c-\mathrm{rate}(M^c)_c\big),\qquad
+   D=\sum_c V_c\,\mathrm{rate}(M^d)_c,\qquad T=\sum_c V_c\,\bm a_c\cdot\dot{\bm m}^{\rm cell}_c , \]
+the flux-form relative AAM transport contributing exactly zero to $T$ by construction. The total AAM
+$\mathcal L=\sum_cV_c(\bm a_c\cdot\bm m_c+h_c\psi_c)$ then changes per stage, with no pressure gradient, by
+\[ \texttt{off}=R_c-D+T,\qquad \texttt{transport}=R_c-D,\qquad \texttt{full}=R_c , \]
+for \texttt{off} (advective transport, cell Coriolis), \texttt{transport} (flux-form relative AAM, cell Coriolis) and
+\texttt{full} (\texttt{transport} plus the local torque $\bm K_c\,\mathrm{rate}(M^d)_c/s_c$ of the dissipative mass
+flux, variant C2 of the \#357 thread). The three lines are identities, not approximations: each follows by summing the
+mode's cell tendencies against $\bm a_c$ and $\psi_c$ and using the telescoping of $\mathrm{rate}$. Moreover, by the
+same telescoping, $\sum_cV_c\,\mathrm{rate}(M^c)_c=-\sum_f(G\bm m)_f(d\psi)_f=-\langle\bm m,V^{-1}G^Td\psi\rangle_V$, so
+\[ R_c=\langle\bm m,\bm e\rangle_V \]
+with $\bm e$ the pinned-force defect of chapter~\ref{sec:pinning} (at $\Omega=1$): the residual that \texttt{full}
+cannot remove is the projection of the momentum field onto the seam defect, which is why it vanishes on zonal flows
+(the defect is a couple across each seam with no net torque, chapter~\ref{sec:pinning}) and is set by the across-seam
+structure of the flow otherwise. The global closure (snapy \#365) removes $R_c$ as a solid-body increment each stage.
+snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D, Jiachen's agent, checked by Xinyue).
+
+\paragraph{Reproduction in the numpy testbed with a dissipative flux.}\measured\
+(\texttt{scripts/geometry/budget\_dissipative.py}, \texttt{results/geometry/budget\_dissipative.txt}; the grid of
+chapter~\ref{sec:seam}, unit sphere, $\Omega=1$, polar and $30^\circ$ tilted axes, $N=8$--$64$; two-point central mass
+flux plus the Rusanov part $-\tfrac12\lambda_f(h_R-h_L)l_f$, $\lambda_f=|\bm v_f\cdot\bm n_f|+c_0$, $c_0\in\{0,1\}$;
+$\psi_f=\tfrac12(\psi_L+\psi_R)$; one stage, no time stepping, no pressure gradient; every figure per unit
+$\Omega\sum_cV_ch_c|\bm v_c|$). Each mode assembles its own per-cell tendencies, including the zonal replacement
+$\bm K_c(\dot{(h\ell)}_c-\bm a_c\cdot\dot{\bm m}^{\rm cell}_c)/s_c$ of the flux form, and $d\mathcal L/dt$ is summed
+from them; the three identities hold to $1.7\times10^{-16}$ or better in all 44 rows (four states, two axes, four
+resolutions, two $c_0$), and the pointwise Coriolis torque identity to $3.6\times10^{-16}$. On solid-body rotation
+with uniform $h$ all three terms are at round-off ($D=0$ exactly: the dissipative flux sees no jump of $h$). On the zonal
+jet $h=1-0.1s^4$, $\bm v=0.3s^2\bm K$ (both axes) $R_c$ is at round-off ($\le3\times10^{-16}$, the zonal flow is
+orthogonal to the couple $\bm e$), while $D$ and $T$ are first order and of opposite sign: $D=-3.5\times10^{-2},
+-1.8\times10^{-2},-9.1\times10^{-3},-4.6\times10^{-3}$ and $T=3.6\times10^{-3},1.8\times10^{-3},9.2\times10^{-4},
+4.6\times10^{-4}$ at $N=8,16,32,64$ (polar; the tilted axis agrees to two digits), so \texttt{transport} drifts by $-D$,
+\texttt{off} by $-D+T$ ($0.9D$ in size) and \texttt{full} not at all. The dissipative term $D$ scales with
+$\lambda$: on the jet with noise it is $1.3\times10^{-3}$ at $c_0=0$ against $3.4\times10^{-2}$ at $c_0=1$ ($N=8$).
+With noise or on random fields $R_c$ is no longer zero: jet plus $5\,\%$ noise gives $4.0\times10^{-4},1.9\times10^{-5},
+1.8\times10^{-5},9.9\times10^{-6}$ (polar) and $-2.5\times10^{-4},-3.3\times10^{-4},3.8\times10^{-5},3.6\times10^{-6}$
+(tilted); random fields give $10^{-3}$ at $N=8$--$16$ and $10^{-5}$--$10^{-4}$ at $N=32$--$64$, with either sign, and the
+same value at both $c_0$ (as $R_c=\langle\bm m,\bm e\rangle_V$ requires: it does not see the dissipation). For such
+fields $R_c$ is the same size as $D$ and $T$, i.e.\ on a noisy state \texttt{full}'s residual is not smaller than
+\texttt{transport}'s by construction; what makes \texttt{full} win in the W2 runs below is the smoothness of the flow
+across the seams, not the identity. \hyp\ (untested) the $N$ dependence of $R_c$ on noisy states follows the
+across-seam component of the noise times the row-0 defect, $0.05\times0.2\times(\text{row-0 fraction }\sim4/N)$ up to
+random cancellation; the rows are consistent with that order but four resolutions of one seed do not establish it.
 
 \paragraph{snapy cross-check (lane T, CPU).}\measured\ (\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}): the
 full test file at snapy main \texttt{cbf86830} passes on CPU and reproduces the thread's figures to the printed digits:
