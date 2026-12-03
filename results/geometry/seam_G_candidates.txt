@@ -95,7 +95,7 @@
 # Section E: bounded least squares |w| <= 1.5 WITH (ii), row0-w3-qall-fe (scipy lsq_linear, trf); N = 8 strict tolerances
 #   (tol 1e-10, lsmr_tol auto), N = 16/32/64 "mid" tolerances (LSQ_TOL 1e-9, LSMR_TOL 1e-7, LSMR_MAXITER 5000, LSQ_MAXITER 40).
 #   NOTE: at N >= 16 lsq_linear reports status 3 at iteration 0, i.e. it stops at the first trust-region step; Jiheng Hu's
-#   converged ADMM for the same problem reaches a lower cost (2.035e-2 vs 2.087e-2 at N = 16, box active) and the loose solutions
+#   converged ADMM for the same problem reaches a lower cost (2.032e-2 vs 2.087e-2 at N = 16, box active) and the loose solutions
 #   miss sum_c w_fc = 1 by up to 1e-2 (N = 16) and 2.4e-3 (N = 32) (quoted); the strict N = 16 run plateaued at cost 2.160e-2
 #   after 97 iterations (28 s each) and was stopped.  The rows below are therefore near-optimal bounded solutions, not the optimum.
 # N = 8 (seamG_bfe.log)
@@ -160,7 +160,8 @@
 #   (calibrated against Jiheng Hu's wave-pair eigenvalues: 17.43 / 28.20 = 1.618 here vs 17.40 / 28.15 = 1.62 for the N = 16
 #   early-stopped bounded iterate). Scan: REG in {1,3,10,30} and {1,10,100,1000}, MU in {1e2,1e3,1e4}, N = 8/16/32; then N = 64 with
 #   REG = 1,3,10,30 and MU = 1e3, 1e4, 1e5 (the constraint weight has to grow with N: at fixed MU = 1e3 the row-0 value rises to 0.042
-#   at N = 64; MU = 1e4 and 1e5 give 0.0068 and 0.0061, i.e. the result is insensitive to MU once MU >~ 10^3 (N/32)^2).
+#   at N = 64; MU = 1e4 and 1e5 give 0.0068 and 0.0061, i.e. with the 1,3,10,30 penalty the result is insensitive to MU once MU >~ 10^3 (N/32)^2; with the steeper 1,10,100,1000 penalty first order
+#   appears only from MU = 1e4 (N = 32: 0.0516 at 1e3, 0.0129 at 1e4), and at MU = 1e2 no setting converges over N = 8-32).
 # constraint residuals of the regularised linear-exact two-ring solve (row0-wide-nf) at the mu used in the text (first solve of each N block):
 #   N = 8: constraint residual (unnormalised rows): max |A w - b| = 1.95e-02, rms = 5.53e-03; normalised rel = 1.21e-02
 #   N = 16: constraint residual (unnormalised rows): max |A w - b| = 1.15e-02, rms = 1.69e-03; normalised rel = 4.20e-03

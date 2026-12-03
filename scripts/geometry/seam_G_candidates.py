@@ -15,7 +15,7 @@ their face neighbours).  Unknowns w_fc; constraints
   (iii) tangential block of sum_f w_fc l_f n_f (x) (x_R - x_L) = V_c I  for every cell in any modified stencil
 solved as the minimum-norm change from the two-point weights (sparse lsqr).  Reports the constraint residual
 (feasibility) and the resulting |E| and |e| by row for N = 8..64 on the polar and the 30 deg tilted axis.
-Usage: python seam_G_candidates.py [N ...]
+Usage: python seam_G_candidates.py [N ...]   (env: CANDS, SOLVER=lsqr|direct, BOUND, REG/MU, SPEC=1, SVD=1 opt-in)
 """
 import sys, os, time, numpy as np
 import scipy.sparse as sp
