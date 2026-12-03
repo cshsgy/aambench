@@ -358,10 +358,10 @@ of these solves, the largest entry of $A\bm w-\bm b$ over the unnormalised consi
 $1.9\times10^{-2},1.2\times10^{-2},3.9\times10^{-3}$ at $\mu=10^3$ ($N=8,16,32$) and $1.1\times10^{-4}$ at $\mu=10^5$
 ($N=64$); on the row-normalised system they are $1.2\times10^{-2},4.2\times10^{-3},1.8\times10^{-3},4.3\times10^{-5}$. They
 decrease under refinement (the last step also because $\mu$ grows), but their contribution to the seam defect is not
-isolated by that alone; what bounds it is the paired scan at fixed $N$: raising $\mu$ from $10^3$ to $10^4$ halves the
+isolated by that alone; the paired scan at fixed $N$ measures the sensitivity to $\mu$ instead: raising $\mu$ from $10^3$ to $10^4$ halves the
 residual at $N=32$ ($3.9\to1.9\times10^{-3}$) and leaves row 0 unchanged ($0.0118\to0.0119$), and raising it from $10^4$ to
-$10^5$ at $N=64$ lowers the residual $3.4\times$ ($3.9\to1.1\times10^{-4}$) and row 0 by $10\,\%$ ($0.0068\to0.0061$). At $N=8$ and $16$ the same tenfold $\mu$ lowers the residual $1.7$--$1.9\times$ while row 0 rises by $18$--$21\,\%$
-($0.049\to0.058$, $0.024\to0.029$). The reported refinement sequence therefore shows a first-order seam error; the
+$10^5$ at $N=64$ lowers the residual $3.4\times$ ($3.9\to1.1\times10^{-4}$) and row 0 by $10\,\%$ ($0.0068\to0.0061$). At $N=8$ and $16$ the same tenfold $\mu$ lowers the residual $1.7$--$1.9\times$ while row 0 rises by $18\,\%$
+($0.0493\to0.0581$, $0.0243\to0.0287$). The reported refinement sequence therefore shows a first-order seam error; the
 fixed-$N$ scans quantify its sensitivity to the penalty parameter over the tested range (at most about $20\,\%$ for a
 tenfold change of $\mu$, and in both directions), and the contribution of the constraint residuals to that error has not
 been isolated, since a change of $\mu$ changes the weights and hence the truncation error as well. The result depends on the constraint weight: the
