@@ -196,3 +196,19 @@ comparison is with the quantities defined above; the geometric $\tfrac12\sin2\be
 is the only $\sin2\beta$ in the problem that is reproduced. \hyp\ Their three coefficients may be the row-0, row-1,
 row-2 shares of a $\sin2\beta$-weighted across-seam moment of a three-layer stencil; with that definition supplied
 (asked for in the thread) they can be checked with the script in one line.
+
+\paragraph{First-moment invariance: the definition used here.} \hyp\ (a definition proposed by this author for open
+item 2 of chapter~\ref{sec:open}; it has not been confirmed by Xinyue, whose review asked for one, and the statement
+below is not yet independently reproduced.) Since $V\bm e=G^Td\psi-V\nabla\psi$ and the second term depends on the grid
+alone, two flux maps $G$, $G'$ give defects whose moments over any footprint differ exactly by the moments of
+$(G-G')^Td\psi$. Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the face measure,
+$\sum_c\bm g_{fc}=\bm n_fl_f$, and (ii) its weighted deposit point is the face midpoint, $\sum_c\bm g_{fc}\otimes
+(\bm x_c-\bm x_f)=0$. \emph{First-moment invariance of $\bm e$} then means: for every seam, the zeroth moment
+$\sum_cV_c\bm e_c$ and the first moment $\sum_cV_c\bm e_c\otimes\bm x_c$ of the defect over the footprint of that seam's
+faces are the same for all admissible $G$ (by the claim above, exactly), and therefore equal to those of the two-point
+flux, which are $O(h^2)$ (table). The two-point flux is admissible exactly; the six-point fluxes satisfy (ii) only to
+$O(h^3)$ because the ghosts are interpolated along a curved edge, which is the $h^3$ difference measured above. What
+the definition leaves open, and what an independent reproduction should decide: whether (ii) should be replaced by the
+weaker ``deposit point on the seam great circle'', which is all that the across-seam couple needs, and whether the
+invariance survives the ghost interpolation of a real solver, where the weights of a seam face are not those of a
+face-local stencil but of the whole reconstruction. Nothing in \texttt{seam\_moments.py} tests either variant.
