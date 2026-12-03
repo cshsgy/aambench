@@ -6,7 +6,7 @@ against the scheme's own mass flux has its force on solid-body rotation fixed by
 the gnomonic cubed sphere that force is wrong by an $O(1)$, non-convergent defect in the cell row along every panel
 seam: the panel-local flux stencils are not linear-exact across the kinked seam. We measure the defect's structure
 (a couple across each seam with net force and first moment of the order of such a couple, $O(h^2)$, and no net torque on the polar axis) with a
-standalone numpy testbed, and show that a compact re-weighting of the seam-face velocity with bounded weights lowers the defect to $O(10^{-1})$ but that exact removal is consistent only at the coarsest resolution and otherwise needs sign-alternating weights with a time-step penalty of one to two orders of magnitude. We then write the integrated AAM budget of snapy's three modes as three identities in the
+standalone numpy testbed, and show that a compact re-weighting of the seam-face velocity with bounded weights lowers the defect by one to two orders of magnitude to an $h$-independent floor, but that exact removal is consistent only at the coarsest resolution and otherwise needs sign-alternating weights with a time-step penalty of one to two orders of magnitude. We then write the integrated AAM budget of snapy's three modes as three identities in the
 terms $R_c=\langle\bm m,\bm e\rangle_V$, the dissipative transport $D$ and the advective-form error $T$, reproduce them
 to round-off with a dissipative mass flux, and verify snapy's own closure figures on CPU and CUDA. On the Williamson-2
 flow to 62 days the flux-form variant with the local torque keeps the AAM drift 130--540 times below the default while

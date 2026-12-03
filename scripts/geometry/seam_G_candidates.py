@@ -110,7 +110,12 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
         # (b) bounded least squares: |w| <= bound; a residual far above the unbounded one means the constraints
         # cannot be met with bounded weights on this stencil
         from scipy.optimize import lsq_linear
-        B = float(bound); res_ = lsq_linear(An, rnrm, bounds=(-B - w0, B - w0), method='trf', lsmr_tol='auto', max_iter=2000, verbose=0)
+        B = float(bound)
+        lt = os.environ.get('LSMR_TOL', 'auto'); lt = lt if lt == 'auto' else float(lt)
+        res_ = lsq_linear(An, rnrm, bounds=(-B - w0, B - w0), method='trf', tol=float(os.environ.get('LSQ_TOL', '1e-10')),
+                          lsmr_tol=lt, lsmr_maxiter=int(os.environ.get('LSMR_MAXITER', '0')) or None,
+                          max_iter=int(os.environ.get('LSQ_MAXITER', '2000')), verbose=0)
+        print(f"#   lsq_linear: status {res_.status}, nit {res_.nit}, cost {res_.cost:.3e}, optimality {res_.optimality:.2e}", flush=True)
         dw = res_.x
     elif os.environ.get('SOLVER', 'direct') == 'lsqr':
         dw = lsqr(An, rnrm, atol=1e-15, btol=1e-15, iter_lim=50000)[0]

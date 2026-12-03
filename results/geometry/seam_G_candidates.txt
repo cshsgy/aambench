@@ -92,15 +92,47 @@
  16   row0-w4-qall  3.9e-05   2.92  -2.68      nan  23928  43248 |  0.0000  0.0000  0.0000  0.0082 |  9.1e-04  2.1e-03 |  0.0001  0.0045 |  0.0298  0.0232  tilt30
 # 80 s, numpy 2.5.5
 
-# Section E: bounded least squares |w| <= 1.5 WITH (ii) (seamG_bfe.log; later N appended when finished)
-  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
-#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+# Section E: bounded least squares |w| <= 1.5 WITH (ii), row0-w3-qall-fe (scipy lsq_linear, trf); N = 8 strict tolerances
+#   (tol 1e-10, lsmr_tol auto), N = 16/32/64 "mid" tolerances (LSQ_TOL 1e-9, LSMR_TOL 1e-7, LSMR_MAXITER 5000, LSQ_MAXITER 40).
+#   NOTE: at N >= 16 lsq_linear reports status 3 at iteration 0, i.e. it stops at the first trust-region step; Jiheng Hu's
+#   converged ADMM for the same problem reaches a lower cost (2.035e-2 vs 2.087e-2 at N = 16, box active) and the loose solutions
+#   miss sum_c w_fc = 1 by up to 1e-2 (N = 16) and 2.4e-3 (N = 32) (quoted); the strict N = 16 run plateaued at cost 2.160e-2
+#   after 97 iterations (28 s each) and was stopped.  The rows below are therefore near-optimal bounded solutions, not the optimum.
+# N = 8 (seamG_bfe.log)
 #   deposit-point offset max over modified faces: 0.774 cells (two-point seam faces: see 2pt row)
-  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
-  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
   8 row0-w3-qall-fe  6.6e-05   1.50  -1.50      nan   7368  12576 |  0.0000  0.0000  0.0000  0.0026 |  1.5e-04  5.6e-04 |  0.0000  0.0042 |  0.0314  0.0455  polar
   8 row0-w3-qall-fe  6.6e-05   1.50  -1.50      nan   7368  12576 |  0.0000  0.0000  0.0000  0.0035 |  1.7e-04  6.9e-04 |  0.0000  0.0042 |  0.0401  0.0807  tilt30
-#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+# N = 16 (seamG_bfe16_mid.log)
+#   lsq_linear: status 3, nit 0, cost 2.087e-02, optimality 2.27e-07
+#   constraint residual (unnormalised rows): max |A w - b| = 9.93e-03, rms = 1.22e-03; normalised rel = 6.31e-03
+#   deposit-point offset max over modified faces: 0.463 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+#   per-row tangential max, rows 0..5: 4.71e-03 3.57e-03 2.00e-03 2.07e-03 3.79e-03 4.89e-03
+ 16 row0-w3-qall-fe  6.3e-03   1.18  -0.93      nan  23784  27936 |  0.0047  0.0036  0.0020  0.0049 |  1.9e-03  2.3e-03 |  0.0050  0.0047 |  0.0307  0.0095  polar
+#   per-row tangential max, rows 0..5: 3.78e-03 2.81e-03 1.62e-03 2.37e-03 7.32e-03 8.59e-03
+ 16 row0-w3-qall-fe  6.3e-03   1.18  -0.93      nan  23784  27936 |  0.0038  0.0028  0.0016  0.0086 |  2.2e-03  2.9e-03 |  0.0050  0.0047 |  0.0458  0.0095  tilt30
+# N = 32 (seamG_bfe32_mid.log)
+#   lsq_linear: status 3, nit 0, cost 1.006e-03, optimality 1.78e-07
+#   constraint residual (unnormalised rows): max |A w - b| = 1.54e-03, rms = 2.29e-04; normalised rel = 1.28e-03
+#   deposit-point offset max over modified faces: 0.185 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+#   per-row tangential max, rows 0..5: 1.64e-03 1.32e-03 1.15e-03 1.47e-03 1.22e-03 2.22e-03
+ 32 row0-w3-qall-fe  1.3e-03   1.21  -1.21      nan  57384  58656 |  0.0016  0.0013  0.0012  0.0022 |  9.0e-04  1.0e-03 |  0.0028  0.0011 |  0.0281  0.0024  polar
+#   per-row tangential max, rows 0..5: 3.72e-03 1.75e-03 1.91e-03 1.22e-03 1.65e-03 1.85e-03
+ 32 row0-w3-qall-fe  1.3e-03   1.21  -1.21      nan  57384  58656 |  0.0037  0.0018  0.0019  0.0022 |  9.8e-04  1.2e-03 |  0.0028  0.0011 |  0.0326  0.0022  tilt30
+# N = 64 (seamG_bfe64_mid.log)
+#   lsq_linear: status 3, nit 0, cost 3.003e-04, optimality 4.87e-08
+#   constraint residual (unnormalised rows): max |A w - b| = 2.00e-04, rms = 1.72e-05; normalised rel = 9.88e-05
+#   deposit-point offset max over modified faces: 0.244 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.52e-01 6.21e-04 6.13e-04 6.10e-04 6.09e-04 6.07e-04
+#   per-row tangential max, rows 0..5: 2.42e-01 6.57e-04 6.16e-04 5.81e-04 5.52e-04 5.27e-04
+#   per-row tangential max, rows 0..5: 4.08e-03 5.01e-03 5.60e-03 1.05e-03 5.92e-04 6.07e-04
+ 64 row0-w3-qall-fe  9.9e-05   1.03  -1.03      nan 124584 120096 |  0.0041  0.0050  0.0056  0.0010 |  4.6e-04  7.0e-04 |  0.0030  0.0015 |  0.0265  0.0006  polar
+#   per-row tangential max, rows 0..5: 5.74e-03 4.58e-03 4.82e-03 2.73e-03 5.52e-04 5.27e-04
+ 64 row0-w3-qall-fe  9.9e-05   1.03  -1.03      nan 124584 120096 |  0.0057  0.0046  0.0048  0.0027 |  5.2e-04  8.4e-04 |  0.0030  0.0015 |  0.0261  0.0009  tilt30
+# loose tolerances (LSQ_TOL 1e-6, LSMR_TOL 1e-5): N = 16 cost 2.175e-2, rows 5.3e-3 4.9e-3 2.5e-3 2.2e-3 3.8e-3 4.9e-3, w -0.34..0.58, deposit 0.18; N = 32 cost 1.45e-3, rows 1.8e-3 1.9e-3 2.0e-3 2.0e-3 1.2e-3 2.2e-3, w +-0.97, deposit 0.16; N = 64 cost 5.9e-4, rows 5.3e-3 3.4e-3 3.6e-3 2.6e-3 9.1e-4 6.1e-4, w 0.58..-0.25, deposit 0.06 (seamG_bfe16_loose.log, seamG_bfe32_loose.log, seamG_bfe64_loose.log)
 
 # Section F: closed-form grid-line-continuation candidates (gridline-cubic / gridline-lin), N = 8/16
   N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
@@ -142,6 +174,9 @@ columns: |e|t = tangential part of V^-1 G^T dpsi - grad psi per unit max_c |grad
   Jiheng's lane); deposit-point offset = max over modified faces of |sum_c w_fc x_c - x_f| / h in cells.
 earlier runs (not reproduced here, kept in aam/aambench/logs on the author's host): unscaled direct solve (seamG_d_unscaled.log) gave the same
   N = 8 rows and wmax 2.52 / 6.23 at N = 16 / 32 for qall; a row-normalised solve without the floor diverged (weights 1e15) at N = 16.
+quoted (not this script): wave-pair spectral radius of the bounded/(ii) solutions against the two-point flux (Jiheng Hu): the converged
+  unconstrained least-squares minimiser at N = 16 (|w| up to 18.7) gives 1.62; the loose bounded solution at N = 32 gives 2.69; at N = 32 the
+  unconstrained minimiser needs |w| up to 122, so the bound is essential there; the N = 8 bounded solution gives 3.25.
 quoted (not this script): on snapy's own #376 panel geometry Jiheng Hu reproduced the two-point rows to four digits and the N = 8 qall row, found
   the three-ring exact system consistent at N = 8 and inconsistent from N = 16 (converged residual 3.5e-3, an O(1) tangential error on row 4 at the
   edge of the stencil band, weights -73..+93 at N = 32), and measured the spectral radius of the linear wave pair built on G: x5.4 (N = 8) and x64
