@@ -38,7 +38,7 @@ def setup(g):
     nb = [[] for _ in range(nc)]; cf = [[] for _ in range(nc)]
     for k in range(nf):
         nb[fL[k]].append(fR[k]); nb[fR[k]].append(fL[k]); cf[fL[k]].append(k); cf[fR[k]].append(k)
-    return dict(cen=cen, V=V, dist=dist, nc=nc, nf=nf, fL=fL, fR=fR, l=l, mid=mid, n=n, d=d, dip=dip, nb=nb, cf=cf)
+    return dict(cen=cen, V=V, dist=dist, nc=nc, nf=nf, fL=fL, fR=fR, l=l, mid=mid, n=n, d=d, dip=dip, nb=nb, cf=cf, h=g['h'])
 
 def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, quad_rows=-1):
     """Return dict face -> {cell: weight} for the modified faces (others stay two-point)."""
@@ -55,7 +55,7 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
         for c in st[k]:
             var[(k, c)] = len(var); w0.append(0.5 if c in (fL[k], fR[k]) else 0.0)
     w0 = np.array(w0); nv = len(w0)
-    rows, cols, vals, rhs = [], [], [], []
+    rows, cols, vals, rhs = [], [], [], []; flux_rows = []
     def add_row(entries, b):
         r = len(rhs)
         for j, v in entries: rows.append(r); cols.append(j); vals.append(v)
@@ -66,6 +66,7 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
         if flux_exact:
             T = tangent_basis(mid[k])
             for a in range(2):
+                flux_rows.append(len(rhs))
                 add_row([(var[(k, c)], T[a] @ (cen[c] - mid[k])) for c in st[k]], 0.0)
     # (iii): cells touched by any modified face
     touched = sorted({c for k in face_mod for c in st[k]})
@@ -99,9 +100,19 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
     r = b - A @ w0
     # row-normalise the constraints (they mix O(1) weight sums with O(h^2) tensor rows), then the minimum-norm
     # correction dw = A^T lam with (A A^T) lam = r by a sparse direct solve; a tiny ridge handles the redundant rows
-    rn = np.sqrt(np.asarray(A.multiply(A).sum(axis=1)).ravel()); rn[rn == 0] = 1.0
-    Dm = sp.diags(1.0 / rn); An = (Dm @ A).tocsr(); rnrm = r / rn
-    if os.environ.get('SOLVER', 'direct') == 'lsqr':
+    rn = np.sqrt(np.asarray(A.multiply(A).sum(axis=1)).ravel())
+    rn = np.maximum(rn, 1e-3 * rn.max())        # never amplify a near-empty row (degenerate quadratic/tensor rows)
+    sc = 1.0 / rn
+    if flux_rows: sc[np.array(flux_rows)] *= float(os.environ.get('FLUXW', '1'))   # soft (ii): down-weight after normalisation
+    Dm = sp.diags(sc); An = (Dm @ A).tocsr(); rnrm = r * sc
+    bound = os.environ.get('BOUND')
+    if bound:
+        # (b) bounded least squares: |w| <= bound; a residual far above the unbounded one means the constraints
+        # cannot be met with bounded weights on this stencil
+        from scipy.optimize import lsq_linear
+        B = float(bound); res_ = lsq_linear(An, rnrm, bounds=(-B - w0, B - w0), method='trf', lsmr_tol='auto', max_iter=2000, verbose=0)
+        dw = res_.x
+    elif os.environ.get('SOLVER', 'direct') == 'lsqr':
         dw = lsqr(An, rnrm, atol=1e-15, btol=1e-15, iter_lim=50000)[0]
     else:
         from scipy.sparse.linalg import spsolve
@@ -111,7 +122,71 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
     w = w0 + dw
     res = np.linalg.norm(A @ w - b) / max(np.linalg.norm(b), 1e-300)
     out = {k: {c: w[var[(k, c)]] for c in st[k]} for k in face_mod}
-    return out, res, np.abs(w).max(), len(rhs), nv
+    wmin = w.min()
+    dep = max(np.linalg.norm(sum(wc * cen[c] for c, wc in out[k].items()) - mid[k]) for k in face_mod) / S['h']
+    print(f"#   deposit-point offset max over modified faces: {dep:.3f} cells (two-point seam faces: see 2pt row)", flush=True)
+    smin = float('nan')
+    if nv <= 20000 and os.environ.get('SVD', '1') == '1':
+        try:
+            from scipy.sparse.linalg import svds
+            smin = svds(An, k=1, which='SM', return_singular_vectors=False)[0]
+        except Exception: pass
+    return out, res, np.abs(w).max(), len(rhs), nv, wmin, smin
+
+def ghost_weights(g, p, i, j, order='cubic'):
+    """weights of the panel-q row cells that interpolate the point of panel p at integer indices (i, j) outside p,
+    along the neighbour's edge (seam_pin6's rule: linear or cubic in the index)."""
+    N = g['N']; P = g['P']; h = g['h']
+    def cid(q, a, b): return (q * N + a) * N + b
+    nn, e1, e2 = P[p]; v = nn + np.tan(-np.pi/4 + (i + 0.5) * h) * e1 + np.tan(-np.pi/4 + (j + 0.5) * h) * e2
+    X = v / np.linalg.norm(v)
+    for q, (n_, e1_, e2_) in enumerate(P):
+        d = X @ n_
+        if d <= 0: continue
+        al = np.arctan(X @ e1_ / d); be = np.arctan(X @ e2_ / d)
+        if abs(al) <= np.pi/4 + 1e-12 and abs(be) <= np.pi/4 + 1e-12:
+            fi = (al + np.pi/4) / h - 0.5; fj = (be + np.pi/4) / h - 0.5
+            if abs(fi - round(fi)) > abs(fj - round(fj)): x = fi; row = int(round(fj)); along = 'i'
+            else: x = fj; row = int(round(fi)); along = 'j'
+            row = min(max(row, 0), N - 1)
+            def cell(k):
+                k = min(max(k, 0), N - 1)
+                return cid(q, k, row) if along == 'i' else cid(q, row, k)
+            k0 = int(np.floor(x)); t = x - k0
+            if order == 'linear': return {cell(k0): 1 - t, cell(k0 + 1): t}
+            ks = [k0 - 1, k0, k0 + 1, k0 + 2]; xs = np.array(ks, float); out = {}
+            for l_ in range(4):
+                w = np.prod([(x - xs[m]) / (xs[l_] - xs[m]) for m in range(4) if m != l_])
+                out[cell(ks[l_])] = out.get(cell(ks[l_]), 0) + w
+            return out
+    raise RuntimeError('ghost not located')
+
+def gridline_weights(g, S, order='cubic'):
+    """closed-form candidate (Zoey/Jiachen/Xi): at every seam face the face velocity is the average of the two
+    one-sided two-point interpolations, each between the adjacent cell and the ghost on the continuation of its own
+    grid line (interpolated from the neighbour panel's edge row); w_fc = 1/4 on L, 1/4 on R, 1/4 x ghost weights
+    of L on panel R's cells, 1/4 x ghost weights of R on panel L's cells.  The pair link d stays the cell incidence."""
+    pid = g['pid']; ij = g['ij']; N = g['N']; W = {}
+    for k in range(S['nf']):
+        L, R = S['fL'][k], S['fR'][k]
+        if pid[L] == pid[R]: continue
+        w = {L: 0.25, R: 0.25}
+        for c in (L, R):
+            p = pid[c]; i, j = ij[c]
+            if i == N - 1: gi, gj = N, j
+            elif i == 0: gi, gj = -1, j
+            elif j == N - 1: gi, gj = i, N
+            else: gi, gj = i, -1
+            # corner cells: pick the index that points through THIS face (the face midpoint tells which)
+            if (i in (0, N - 1)) and (j in (0, N - 1)):
+                nn, e1, e2 = g['P'][p]; m = S['mid'][k]; d = m @ nn
+                al = np.arctan(m @ e1 / d); be = np.arctan(m @ e2 / d)
+                if abs(abs(al) - np.pi/4) < 1e-9: gi, gj = (N if al > 0 else -1), j
+                else: gi, gj = i, (N if be > 0 else -1)
+            for cc, wc in ghost_weights(g, p, gi, gj, order).items():
+                w[cc] = w.get(cc, 0) + 0.25 * wc
+        W[k] = w
+    return W
 
 def evaluate(S, W, axis):
     cen, V, dist = S['cen'], S['V'], S['dist']; fL, fR, l, n, dip = S['fL'], S['fR'], S['l'], S['n'], S['dip']
@@ -132,23 +207,29 @@ def evaluate(S, W, axis):
     # tangential norm of E
     En = np.array([np.linalg.norm(tangent_basis(cen[c]) @ E[c] @ tangent_basis(cen[c]).T) for c in range(len(V))])
     rows = lambda v: [v[dist == k].max() for k in range(3)] + [v[dist >= 3].max()]
-    return rows(err), rows(En), rows(errr)
+    L1 = np.sum(V * err) / V.sum(); L2 = np.sqrt(np.sum(V * err**2) / V.sum())
+    return rows(err), rows(En), rows(errr), (L1, L2)
 
 if __name__ == '__main__':
     Ns = [int(x) for x in sys.argv[1:]] or [8, 16, 32, 64]
     axes = {'polar': np.array([0, 0, 1.0]), 'tilt30': np.array([0, -np.sin(np.pi/6), np.cos(np.pi/6)])}
-    print(f"{'N':>3} {'cand':>12} {'feas':>8} {'|w|max':>7} {'eq':>6} {'unk':>6} | {'|e|t r0':>7} {'r1':>7} {'r2':>7} {'int':>7} | {'|E| r0':>7} {'r1':>7} {'r2':>7} {'int':>7} | {'rad r0':>7} {'rad int':>7}  axis")
+    print(f"{'N':>3} {'cand':>14} {'feas':>8} {'wmax':>6} {'wmin':>6} {'sig_min':>8} {'eq':>6} {'unk':>6} | {'|e|t r0':>7} {'r1':>7} {'r2':>7} {'int':>7} | {'L1':>8} {'L2':>8} | {'|E| r0':>7} {'int':>7} | {'rad r0':>7} {'rad int':>7}  axis")
     t0 = time.time()
     for N in Ns:
         g = build(N); S = setup(g)
         row0 = np.where(S['dist'] == 0)[0]; r0set = set(row0.tolist())
         seam = [k for k in range(S['nf']) if g['pid'][S['fL'][k]] != g['pid'][S['fR'][k]]]
         touch0 = [k for k in range(S['nf']) if S['fL'][k] in r0set or S['fR'][k] in r0set]
-        cands = {'2pt': ({}, 0.0, 0.5, 0, 0)}
+        cands = {'2pt': ({}, 0.0, 0.5, 0, 0, 0.5, float('nan'))}
+        dep2 = max(np.linalg.norm(0.5 * (S['cen'][S['fL'][k]] + S['cen'][S['fR'][k]]) - S['mid'][k]) for k in seam) / S['h']
+        print(f"#   N={N}: two-point link-midpoint offset at seam faces, max {dep2:.3f} cells", flush=True)
+        sel0 = os.environ.get('CANDS'); sel0 = sel0.split(',') if sel0 else None
+        if sel0 is None or 'gridline-cubic' in sel0: cands['gridline-cubic'] = (gridline_weights(g, S, 'cubic'), 0.0, float('nan'), 0, 0, float('nan'), float('nan'))
+        if sel0 is None or 'gridline-lin' in sel0: cands['gridline-lin'] = (gridline_weights(g, S, 'linear'), 0.0, float('nan'), 0, 0, float('nan'), float('nan'))
         allc = (('seam-only', seam, 1, True, -1), ('row0-faces', touch0, 1, True, -1), ('row0-noflux', touch0, 1, False, -1),
                 ('row0-wide', touch0, 2, True, -1), ('row0-wide-nf', touch0, 2, False, -1), ('row0-wide-q1', touch0, 2, False, 1),
                 ('row0-w3-q1', touch0, 3, False, 1), ('row0-w3-q2', touch0, 3, False, 2), ('row0-w3-qall', touch0, 3, False, 99),
-                ('row0-w2-qall', touch0, 2, False, 99), ('row0-w3-qall-fe', touch0, 3, True, 99))
+                ('row0-w2-qall', touch0, 2, False, 99), ('row0-w3-qall-fe', touch0, 3, True, 99), ('row0-w4-qall', touch0, 4, False, 99))
         sel = os.environ.get('CANDS'); sel = sel.split(',') if sel else None
         for name, fm, ex, fe, qr in allc:
             if sel and name not in sel: continue
@@ -156,8 +237,10 @@ if __name__ == '__main__':
                 cands[name] = solve_weights(S, fm, stencil_extra=ex, flux_exact=fe, quad_rows=qr)
             except Exception as ex_:
                 print(N, name, 'failed', ex_); continue
-        for name, (W, res, wmax, neq, nv) in cands.items():
+        for name, (W, res, wmax, neq, nv, wmin, smin) in cands.items():
+            if name in ('gridline-cubic', 'gridline-lin'):
+                allw = np.array([v for d_ in W.values() for v in d_.values()]); wmax = allw.max(); wmin = allw.min()
             for an, ax in axes.items():
-                er, En, rr = evaluate(S, W, ax)
-                print(f"{N:3d} {name:>12} {res:8.1e} {wmax:7.2f} {neq:6d} {nv:6d} | {er[0]:7.4f} {er[1]:7.4f} {er[2]:7.4f} {er[3]:7.4f} | {En[0]:7.4f} {En[1]:7.4f} {En[2]:7.4f} {En[3]:7.4f} | {rr[0]:7.4f} {rr[3]:7.4f}  {an}", flush=True)
+                er, En, rr, L = evaluate(S, W, ax)
+                print(f"{N:3d} {name:>14} {res:8.1e} {wmax:6.2f} {wmin:6.2f} {smin:8.1e} {neq:6d} {nv:6d} | {er[0]:7.4f} {er[1]:7.4f} {er[2]:7.4f} {er[3]:7.4f} | {L[0]:8.1e} {L[1]:8.1e} | {En[0]:7.4f} {En[3]:7.4f} | {rr[0]:7.4f} {rr[3]:7.4f}  {an}", flush=True)
     print(f"# {time.time()-t0:.0f} s, numpy {np.__version__}")
