@@ -44,17 +44,22 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
     """Return dict face -> {cell: weight} for the modified faces (others stay two-point)."""
     cen, V, nc = S['cen'], S['V'], S['nc']; fL, fR, dip, mid, nb = S['fL'], S['fR'], S['dip'], S['mid'], S['nb']
     # stencils
-    st = {}
+    st = {}; ring = {}
     for k in face_mod:
-        cells = {fL[k], fR[k]}
-        for _ in range(stencil_extra):
-            for c in list(cells): cells.update(nb[c])
-        st[k] = sorted(cells)
-    var = {}; w0 = []
+        cells = {fL[k], fR[k]}; rk = {fL[k]: 0, fR[k]: 0}
+        for r_ in range(stencil_extra):
+            for c in list(cells):
+                for c2 in nb[c]:
+                    if c2 not in rk: rk[c2] = r_ + 1
+                cells.update(nb[c])
+        st[k] = sorted(cells); ring[k] = rk
+    var = {}; w0 = []; rho = []
+    regs = [float(x) for x in os.environ.get('REG', '').split(',') if x]      # locality penalty per ring (0,1,2,3)
     for k in face_mod:
         for c in st[k]:
             var[(k, c)] = len(var); w0.append(0.5 if c in (fL[k], fR[k]) else 0.0)
-    w0 = np.array(w0); nv = len(w0)
+            rho.append(regs[min(ring[k][c], len(regs) - 1)] if regs else 0.0)
+    w0 = np.array(w0); nv = len(w0); rho = np.array(rho)
     rows, cols, vals, rhs = [], [], [], []; flux_rows = []
     def add_row(entries, b):
         r = len(rhs)
@@ -106,7 +111,13 @@ def solve_weights(S, face_mod, stencil_extra=1, flux_exact=True, radial=False, q
     if flux_rows: sc[np.array(flux_rows)] *= float(os.environ.get('FLUXW', '1'))   # soft (ii): down-weight after normalisation
     Dm = sp.diags(sc); An = (Dm @ A).tocsr(); rnrm = r * sc
     bound = os.environ.get('BOUND')
-    if bound:
+    if regs:
+        # locality-regularised least squares: min mu ||An dw - rn||^2 + ||rho dw||^2 (soft constraints, stated regulariser)
+        mu = float(os.environ.get('MU', '1e3'))
+        Astk = sp.vstack([np.sqrt(mu) * An, sp.diags(rho)]).tocsr(); bstk = np.concatenate([np.sqrt(mu) * rnrm, np.zeros(nv)])
+        dw = lsqr(Astk, bstk, atol=1e-12, btol=1e-12, iter_lim=20000)[0]
+        print(f"#   regularised solve: REG={regs}, MU={mu}", flush=True)
+    elif bound:
         # (b) bounded least squares: |w| <= bound; a residual far above the unbounded one means the constraints
         # cannot be met with bounded weights on this stencil
         from scipy.optimize import lsq_linear
@@ -195,6 +206,23 @@ def gridline_weights(g, S, order='cubic'):
         W[k] = w
     return W
 
+def spectral_proxy(S, W):
+    """largest singular value of V^-1/2 (sum_f sigma_cf w_fc' l_f n_f) V^-1/2 : the time-step-limiting eigenvalue of the
+    linear wave pair built on G with the adjoint gradient (ratio to the two-point value is what matters)."""
+    from scipy.sparse.linalg import svds
+    V = S['V']; nc = S['nc']; fL, fR, l, n = S['fL'], S['fR'], S['l'], S['n']
+    rows, cols, vals = [], [], []
+    for k in range(S['nf']):
+        ws = W.get(k, {fL[k]: 0.5, fR[k]: 0.5})
+        for c, wc in ws.items():
+            for comp in range(3):
+                v = wc * l[k] * n[k][comp]
+                rows += [fL[k], fR[k]]; cols += [3 * c + comp] * 2; vals += [v, -v]
+    B = sp.csr_matrix((vals, (rows, cols)), shape=(nc, 3 * nc))
+    Dv = sp.diags(1 / np.sqrt(V)); Dc = sp.diags(1 / np.sqrt(np.repeat(V, 3)))
+    M = (Dv @ B @ Dc).tocsr()
+    return svds(M, k=1, return_singular_vectors=False)[0]
+
 def evaluate(S, W, axis):
     cen, V, dist = S['cen'], S['V'], S['dist']; fL, fR, l, n, dip = S['fL'], S['fR'], S['l'], S['n'], S['dip']
     z = cen @ axis; psi = 1 - z**2
@@ -246,9 +274,12 @@ if __name__ == '__main__':
                 cands[name] = solve_weights(S, fm, stencil_extra=ex, flux_exact=fe, quad_rows=qr)
             except Exception as ex_:
                 print(N, name, 'failed', ex_); continue
+        s2pt = spectral_proxy(S, {}) if os.environ.get('SPEC', '1') == '1' else float('nan')
         for name, (W, res, wmax, neq, nv, wmin, smin) in cands.items():
             if name in ('gridline-cubic', 'gridline-lin'):
                 allw = np.array([v for d_ in W.values() for v in d_.values()]); wmax = allw.max(); wmin = allw.min()
+            if os.environ.get('SPEC', '1') == '1':
+                sp_ = spectral_proxy(S, W); print(f"#   spectral proxy sigma_max = {sp_:.4f}, ratio to two-point {sp_ / s2pt:.3f}", flush=True)
             for an, ax in axes.items():
                 er, En, rr, L = evaluate(S, W, ax)
                 print(f"{N:3d} {name:>14} {res:8.1e} {wmax:6.2f} {wmin:6.2f} {smin:8.1e} {neq:6d} {nv:6d} | {er[0]:7.4f} {er[1]:7.4f} {er[2]:7.4f} {er[3]:7.4f} | {L[0]:8.1e} {L[1]:8.1e} | {En[0]:7.4f} {En[3]:7.4f} | {rr[0]:7.4f} {rr[3]:7.4f}  {an}", flush=True)
