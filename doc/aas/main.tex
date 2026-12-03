@@ -35,6 +35,18 @@
 \input{../chapters/04_budget}
 \input{../chapters/05_energy}
 \input{../chapters/06_open}
+
+\section*{Data and code availability}
+Every number in this paper is produced by a script in the \texttt{aambench} repository
+(\url{https://github.com/cshsgy/aambench}): the geometry experiments in \texttt{scripts/geometry/} (numpy and scipy
+only, minutes on a laptop), the continuous identities in \texttt{scripts/continuous/}, the snapy runs in
+\texttt{scripts/snapy/} and the figures in \texttt{scripts/figures/}. The committed outputs in \texttt{results/} carry
+the commit and command that produced them. The snapy runs use chengcli/snapy at commit \texttt{cbf86830} (CPU, NetCDF
+disabled; package versions in \texttt{results/snapy/w2/README.md}); the F4/F7 checks quoted from the review threads
+refer to the pull requests named in the text.
+
+\software{snapy \citep{LiChen2019SNAP}, numpy, scipy, matplotlib, sympy, pypdf, tectonic}
+
 \bibliographystyle{aasjournal}
 \bibliography{../refs}
 \end{document}
