@@ -1,7 +1,32 @@
 \section{Continuous identities}\label{sec:continuous}
-With $Du/Dt=(uv\tan\phi-uw)/r+2\Omega v\sin\phi-2\Omega w\cos\phi-\frac{1}{\rho s}\partial_\lambda p$
-and $Ds/Dt=w\cos\phi-v\sin\phi$,
-\[ \frac{DL}{Dt}=s\frac{Du}{Dt}+(u+2\Omega s)\frac{Ds}{Dt}=-\frac{1}{\rho}\partial_\lambda p \qquad\derived \]
-(metric and Coriolis terms cancel exactly; checked symbolically). Coriolis work $\bm v\cdot(-2\bm\Omega\times\bm v)=0$.
-Traditional Coriolis with deep metric leaves $DL/Dt=2\Omega r w\cos^2\phi$; with shallow metric the residual is 0
-(White et al.\ 2005 consistency). \derived
+\derived\ (\texttt{scripts/continuous/aam\_identities.py} re-derives the three residuals with sympy.) In spherical
+coordinates $(\lambda,\phi,r)$ with velocity $(u,v,w)$ and rotation $\bm\Omega=\Omega\hat{\bm z}$, the distance to
+the axis is $s=r\cos\phi$ and the absolute AAM per unit mass is $L=s(u+\Omega s)=su+\psi$ with $\psi=\Omega s^2$.
+From $Dr/Dt=w$ and $D\phi/Dt=v/r$,
+\[ \frac{Ds}{Dt}=w\cos\phi-v\sin\phi . \]
+The zonal momentum equation with the deep metric terms and the full Coriolis force is
+\[ \frac{Du}{Dt}=\frac{uv\tan\phi-uw}{r}+2\Omega v\sin\phi-2\Omega w\cos\phi-\frac{1}{\rho s}\partial_\lambda p , \]
+so, with $DL/Dt=s\,Du/Dt+(u+2\Omega s)\,Ds/Dt$ and $s\tan\phi/r=\sin\phi$, $s/r=\cos\phi$,
+\begin{align*}
+\frac{DL}{Dt}&=\big(uv\sin\phi-uw\cos\phi+2\Omega sv\sin\phi-2\Omega sw\cos\phi\big)
+ +\big(uw\cos\phi-uv\sin\phi+2\Omega sw\cos\phi-2\Omega sv\sin\phi\big)-\frac1\rho\partial_\lambda p\\
+&=-\frac1\rho\partial_\lambda p .
+\end{align*}
+Every metric and Coriolis term cancels in pairs: the only torque on the absolute AAM of a parcel is the zonal
+pressure gradient. The Coriolis force does no work, $\bm v\cdot(-2\bm\Omega\times\bm v)=0$ pointwise, so a scheme
+that keeps both properties must have a Coriolis term that is simultaneously work-free and closes the AAM budget
+against its own transport; chapter~\ref{sec:pinning} shows what that forces on the discrete operator.
+
+\paragraph{Approximations.} \derived\ With the traditional Coriolis force (the term $-2\Omega w\cos\phi$ dropped)
+and the deep metric, the cancellation fails and $DL/Dt=-\rho^{-1}\partial_\lambda p+2\Omega rw\cos^2\phi$: vertical
+motion then changes the absolute AAM. With the traditional force \emph{and} the shallow metric ($r\to a$, the
+$uw/r$ term dropped, $Ds/Dt=-v\sin\phi$) the residual is again zero. This is the consistency of White et al.\ (2005):
+the pairs (full Coriolis, deep metric) and (traditional Coriolis, shallow metric) each conserve $L$, the mixed
+pair does not. snapy's \texttt{aam} test exercises both consistent pairs (arms (f)--(h) of chapter~\ref{sec:budget})
+and the mixed pair only to show the $2\Omega rw\cos^2\phi$ residual.
+
+\paragraph{Global budget.} \derived\ Integrating over a closed shell with $\rho$ obeying continuity,
+$\tfrac{d}{dt}\int\rho L\,dV=-\int\partial_\lambda p\,dV=0$ on a full longitude circle: total absolute AAM is
+exactly conserved, and so is its decomposition into the relative part $\int\rho su$ and the planetary part
+$\int\rho\psi$ up to the exchange $-\int\rho\,\bm v\cdot\nabla\psi\,dV=\int\rho\,s\,(2\Omega v\sin\phi-2\Omega w\cos\phi)\,dV$
+between them, which is the Coriolis torque. Chapter~\ref{sec:budget} is the discrete form of this one sentence.

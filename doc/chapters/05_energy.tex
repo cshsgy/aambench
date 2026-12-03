@@ -1,5 +1,42 @@
-\section{Energy accounting of fixers}
-$L^2\le 2\,\mathrm{KE}\,I$ (equality for solid-body rotation). A solid-body increment $dL$ changes KE by
-$d(L^2/2I)$ to leading order; the sign follows $dL$ (reported: 3 digits agreement, KE rises in 1 of 4 cases).
-Momentum-only source in 3D conserves total energy; the KE change is taken from internal energy. Open: should the
-torque work enter the energy row? \hyp
+\section{Energy accounting of fixers}\label{sec:energy}
+\paragraph{The bound.} \derived\ With $\bm a_c$ the lever of chapter~\ref{sec:conventions}, the relative AAM
+$\mathcal L=\sum_cV_c\rho_c\,\bm a_c\cdot\bm v_c$, the kinetic energy $\mathrm{KE}=\tfrac12\sum_cV_c\rho_c|\bm v_c|^2$ and
+the moment of inertia $I=\sum_cV_c\rho_c s_c^2=\sum_cV_c\rho_c|\bm a_c|^2$ satisfy, by Cauchy--Schwarz in the
+$V\rho$-weighted inner product,
+\[ \mathcal L^2=\langle\bm a,\bm v\rangle^2\le\langle\bm a,\bm a\rangle\langle\bm v,\bm v\rangle=2\,\mathrm{KE}\,I , \]
+with equality exactly when $\bm v_c=\omega\bm a_c$ for one $\omega$, i.e.\ for solid-body rotation. The bound is a
+floor on the kinetic energy of a state with a given AAM; it does not order two different states.
+
+\paragraph{A solid-body increment.} \derived\ The global closure of \#365 adds $\delta\bm v_c=\omega\bm a_c$ with one
+$\omega$ per stage, chosen so that the AAM residual $R$ of the stage is removed: $\delta\mathcal L=\omega I=-R$. At
+frozen $\rho$ and $V$ the kinetic energy changes by
+\[ \delta\mathrm{KE}=\langle\bm v,\delta\bm v\rangle+\tfrac12\langle\delta\bm v,\delta\bm v\rangle
+   =\omega\mathcal L+\tfrac12\omega^2I=\frac{(\mathcal L+\delta\mathcal L)^2-\mathcal L^2}{2I}=\delta\Big(\frac{\mathcal L^2}{2I}\Big), \]
+exactly, not only to leading order: the closure moves the state along the solid-body direction, and along that
+direction the kinetic energy \emph{is} the bound. Its sign is the sign of $\mathcal L\,\delta\mathcal L$: the closure
+raises KE where the scheme has lost AAM of the sign of $\mathcal L$ and lowers it where the scheme has gained it. Over a
+run the increments accumulate with $\rho$, $V$ and $I$ evolving, so the identity holds step by step and only
+approximately for the sum. Quoted (Xinyue, \#365 at \texttt{0e240e15}, noisy W2 jet, 8000 steps, four cases C16/C32 at
+$\Omega$ and $4\Omega$; not reproduced here): $\Delta\mathrm{KE}$ of the closure equals $\Delta(\mathcal L^2/2I)$ to about
+three digits in all four cases; KE falls by up to $0.35\,\%$ where \texttt{full} alone gained AAM ($+4.2\times10^{-5},
++2.4\times10^{-5},+3.3\times10^{-7}$) and rises by $0.12\,\%$ in the one case where it lost AAM (C32, $4\Omega$,
+$-3.0\times10^{-6}$); \texttt{closure}/\texttt{off} KE stays at 1.064 and 1.063 at C16, so the closure does not
+change \texttt{full}'s KE advantage. Per unit of removed residual the cost is $|\delta\mathrm{KE}|\simeq|\mathcal L R|/I$,
+second order in $R$ only when $\mathcal L=0$.
+
+\paragraph{Work-free alternative.} \derived\ Any increment $\delta\bm v$ with $\langle\bm v,\delta\bm v\rangle=0$ and
+$\langle\bm a,\delta\bm v\rangle=-R$ removes the residual at a KE cost of $\tfrac12\langle\delta\bm v,\delta\bm v\rangle$
+only; the smallest such increment is the projection of $\bm a$ orthogonal to $\bm v$, $\delta\bm v=\omega'(\bm a-
+\tfrac{\langle\bm a,\bm v\rangle}{\langle\bm v,\bm v\rangle}\bm v)$, with $\omega'=-R/(I-\mathcal L^2/2\mathrm{KE})$.
+Its denominator is $I(1-\mathcal L^2/2\mathrm{KE}\,I)$, which vanishes exactly at solid-body rotation: on a flow close
+to solid body the work-free closure degenerates and needs a fallback (Zoey's proposal in the \#357 thread; not
+implemented in snapy, not tested here). \hyp\ On the W2 jet, where $\mathcal L^2\approx2\,\mathrm{KE}\,I$ to a few
+percent, that denominator is small and the work-free increment would be large and non-uniform; the solid-body
+increment is the safer of the two on nearly balanced zonal flows, at the price of the $\mathcal L R/I$ work above.
+
+\paragraph{Three dimensions.} \hyp\ (snapy's implementation, quoted from the \#357 thread, not measured here) the
+closure and the local torque enter the momentum equations only; the total-energy equation is untouched, so total
+energy is conserved and the kinetic-energy change of the increment is taken from, or given to, the internal energy
+cell by cell, with the local sign of $\bm v_c\cdot\delta\bm v_c$. Whether the torque work should instead appear as an
+explicit term of the energy row, so that the closure is thermodynamically neutral rather than energetically
+conservative, is open (chapter~\ref{sec:open}).

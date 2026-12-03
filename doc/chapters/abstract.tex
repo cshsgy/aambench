@@ -1,0 +1,16 @@
+\begin{abstract}
+Axial angular momentum (AAM) is exactly conserved by the rotating primitive equations, yet finite-volume models on
+the cubed sphere drift in it. We separate the question into what any linear Coriolis operator can do and what a
+particular scheme does. A pinning lemma shows that a work-free Coriolis operator that closes the AAM budget exactly
+against the scheme's own mass flux has its force on solid-body rotation fixed by the grid and the flux alone, and on
+the gnomonic cubed sphere that force is wrong by an $O(1)$, non-convergent defect in the cell row along every panel
+seam: the panel-local flux stencils are not linear-exact across the kinked seam. We measure the defect's structure
+(a couple across each seam, no net force or first moment beyond $O(h^2)$, no net torque on the polar axis) with a
+standalone numpy testbed. We then write the integrated AAM budget of snapy's three modes as three identities in the
+terms $R_c=\langle\bm m,\bm e\rangle_V$, the dissipative transport $D$ and the advective-form error $T$, reproduce them
+to round-off with a dissipative mass flux, and verify snapy's own closure figures on CPU and CUDA. On the Williamson-2
+flow to 62 days the flux-form variant with the local torque keeps the AAM drift 130--540 times below the default while
+its height error stays below the default's at every resolution, at a lower order of convergence; the global closure
+removes the remaining drift to round-off at no measurable accuracy cost, with a kinetic-energy change equal to the
+change of the bound $\mathcal L^2/2I$. Every number in the document points at a script and a pinned revision.
+\end{abstract}
