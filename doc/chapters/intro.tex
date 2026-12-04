@@ -1,0 +1,36 @@
+\section{Introduction}\label{sec:intro}
+The absolute axial angular momentum $L=s(u+\Omega s)$ of an air parcel changes only under the zonal pressure
+gradient (chapter~\ref{sec:continuous}); its global integral is an exact invariant of the equations that general
+circulation models solve. Models do not share this property. On a latitude--longitude grid the budget can be closed
+because the faces of the grid follow the level lines of $\psi=\Omega s^2$; on the cubed sphere they do not, and the
+twelve panel seams, where the coordinate lines kink, are where the budget leaks. The question this document answers is
+narrower than ``how to conserve AAM'': it is which combinations of three properties a discrete Coriolis term can have
+at once, and what each of snapy's three AAM modes actually does to the budget and to the solution.
+
+The three properties are (a) zero work, as the continuous Coriolis force has; (b) exact closure of the AAM budget
+against the scheme's own mass flux; (c) the pointwise cell-form force on solid-body rotation, which is what a
+consistent discretisation of $-2\bm\Omega\times\bm v$ gives. Chapter~\ref{sec:pinning} proves that (a) and (b) together
+\emph{pin} the force on solid-body rotation to $V^{-1}G^Td\psi$, a quantity set by the grid and the flux map $G$,
+so (c) holds only if the defect $\bm e=V^{-1}G^Td\psi-\nabla\psi$ vanishes; on the gnomonic cubed sphere with
+panel-local flux stencils it does not, and does not converge. Chapter~\ref{sec:seam} measures the defect's size and
+chapter~\ref{sec:pinning} its structure: it is confined to the seam rows, it is a couple across each seam, and it
+carries into the seam pair only the $O(h^2)$, $G$-dependent net force and first moment of such a couple, and on the polar axis no torque. This is why a
+scheme can close its AAM budget while its local force field is wrong by a quarter of its magnitude along every seam.
+The same chapter asks whether a compact re-weighting of the seam-face flux can remove the defect: it can lower it with bounded
+weights, make it first-order convergent over $N=8$--$64$ with a regularised linear-exact flux whose constraint weight grows as $N^2$, and remove it exactly only at $N=8$; beyond that the exact solves leave nonzero residuals and their least-squares
+substitutes are unusable as a face velocity, and the experiments neither reach second-order seam accuracy nor rule it out
+for the class.
+
+The second half is about snapy, the GPU rewrite of the SNAP model \citep{LiChen2019SNAP} on the gnomonic cubed sphere \citep{Ronchi1996}. Chapter~\ref{sec:budget} writes the per-stage AAM change of the three modes
+\texttt{off}, \texttt{transport} and \texttt{full} as $R_c-D+T$, $R_c-D$ and $R_c$, with $R_c=\langle\bm m,\bm e\rangle_V$
+the projection of the momentum onto the seam defect, $D$ the planetary AAM carried by the dissipative part of the mass
+flux and $T$ the error of the advective transport form; it reproduces the identities in the numpy testbed with a
+Rusanov flux, checks snapy's \texttt{aam} test on CPU and CUDA at a pinned revision, and runs the Williamson-2 flow \citep{Williamson1992} to
+62 days at C16--C64. Chapter~\ref{sec:energy} gives the energy bookkeeping of the global closure. Chapter~\ref{sec:open}
+lists what is not settled, first among them whether a compact flux map with $\bm e=0$ exists at all.
+
+Two conventions run through the text. Each claim is tagged \derived, \measured\ or \hyp\ (chapter~\ref{sec:conventions}),
+and each measured number names its script, revision, norm, state and grid sequence; the scripts are numpy-only and run
+in minutes. Numbers from the \#357 review thread and from colleagues' checks are quoted as such and are not evidence
+here unless a results file reproduces them. The document grew out of that review and keeps its vocabulary (the mode
+names, the lane labels of the results files) so that the thread and the repository can be read against each other.

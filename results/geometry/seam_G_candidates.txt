@@ -1,0 +1,622 @@
+# seam_G_candidates: can a compact re-weighting of the mass-flux map remove the seam-row defect?  (2026-12-03)
+# Section A: main table, N = 8/16/32, row-normalised lsqr minimum-norm solve (seamG_m.log)
+  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+  8   row0-wide-nf  1.4e-05   0.56  -0.11      nan   1944   7200 |  0.0852  0.0716  0.0416  0.0094 |  3.6e-02  4.2e-02 |  0.0000  0.0015 |  0.0514  0.0490  polar
+  8   row0-wide-nf  1.4e-05   0.56  -0.11      nan   1944   7200 |  0.1242  0.1126  0.0431  0.0265 |  4.2e-02  5.1e-02 |  0.0000  0.0015 |  0.0818  0.0342  tilt30
+  8     row0-w3-q2  1.5e-14   0.57  -0.16      nan   6264  12576 |  0.0000  0.0000  0.0000  0.2732 |  1.6e-02  6.0e-02 |  0.0000  0.0000 |  0.0384  0.0570  polar
+  8     row0-w3-q2  1.5e-14   0.57  -0.16      nan   6264  12576 |  0.0000  0.0000  0.0000  0.2461 |  1.1e-02  4.3e-02 |  0.0000  0.0000 |  0.0332  0.0847  tilt30
+  8   row0-w3-qall  1.4e-13   2.95  -2.95      nan   6552  12576 |  0.0000  0.0000  0.0000  0.0000 |  7.9e-14  1.0e-13 |  0.0000  0.0000 |  0.0451  0.0993  polar
+  8   row0-w3-qall  1.4e-13   2.95  -2.95      nan   6552  12576 |  0.0000  0.0000  0.0000  0.0000 |  7.3e-14  9.1e-14 |  0.0000  0.0000 |  0.0394  0.1577  tilt30
+  8 row0-w3-qall-fe  3.3e-13   2.95  -2.95      nan   7368  12576 |  0.0000  0.0000  0.0000  0.0000 |  1.2e-13  1.5e-13 |  0.0000  0.0000 |  0.0344  0.0993  polar
+  8 row0-w3-qall-fe  3.3e-13   2.95  -2.95      nan   7368  12576 |  0.0000  0.0000  0.0000  0.0000 |  1.2e-13  1.4e-13 |  0.0000  0.0000 |  0.0487  0.1577  tilt30
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+ 16   row0-wide-nf  9.0e-06   0.58  -0.28      nan   5496  15840 |  0.0658  0.0356  0.0206  0.0066 |  1.2e-02  1.8e-02 |  0.0000  0.0045 |  0.0494  0.0095  polar
+ 16   row0-wide-nf  9.0e-06   0.58  -0.28      nan   5496  15840 |  0.0892  0.0853  0.0287  0.0086 |  1.4e-02  2.2e-02 |  0.0000  0.0045 |  0.0491  0.0091  tilt30
+ 16     row0-w3-q2  9.6e-06   4.29  -4.18      nan  17400  27936 |  0.0001  0.0000  0.0001  0.1413 |  6.7e-03  2.1e-02 |  0.0002  0.0045 |  0.0222  0.0654  polar
+ 16     row0-w3-q2  9.6e-06   4.29  -4.18      nan  17400  27936 |  0.0000  0.0000  0.0000  0.1817 |  7.7e-03  2.1e-02 |  0.0002  0.0045 |  0.0270  0.0743  tilt30
+ 16   row0-w3-qall  4.2e-05   3.55  -3.41      nan  22008  27936 |  0.0000  0.0000  0.0001  0.0049 |  8.4e-04  1.5e-03 |  0.0001  0.0049 |  0.1245  0.0095  polar
+ 16   row0-w3-qall  4.2e-05   3.55  -3.41      nan  22008  27936 |  0.0000  0.0000  0.0000  0.0086 |  1.5e-03  2.7e-03 |  0.0001  0.0049 |  0.1094  0.0095  tilt30
+ 16 row0-w3-qall-fe  2.5e-04  18.38 -18.38      nan  23784  27936 |  0.0003  0.0002  0.0001  0.0049 |  8.9e-04  1.5e-03 |  0.0011  0.0049 |  0.5375  0.0095  polar
+ 16 row0-w3-qall-fe  2.5e-04  18.38 -18.38      nan  23784  27936 |  0.0002  0.0001  0.0001  0.0086 |  1.5e-03  2.7e-03 |  0.0011  0.0049 |  0.5820  0.0095  tilt30
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+ 32   row0-wide-nf  4.3e-07   0.63  -0.36      nan  12600  33120 |  0.0525  0.0159  0.0300  0.0023 |  3.3e-03  6.2e-03 |  0.0000  0.0011 |  0.0269  0.0024  polar
+ 32   row0-wide-nf  4.3e-07   0.63  -0.36      nan  12600  33120 |  0.0655  0.0593  0.0564  0.0022 |  4.1e-03  8.9e-03 |  0.0000  0.0011 |  0.0274  0.0022  tilt30
+ 32     row0-w3-q2  1.4e-06   4.44  -4.44      nan  39864  58656 |  0.0002  0.0000  0.0000  0.0936 |  1.7e-03  6.8e-03 |  0.0010  0.0011 |  0.0199  0.1071  polar
+ 32     row0-w3-q2  1.4e-06   4.44  -4.44      nan  39864  58656 |  0.0002  0.0001  0.0001  0.1917 |  2.3e-03  1.2e-02 |  0.0010  0.0011 |  0.0194  0.0939  tilt30
+ 32   row0-w3-qall  2.7e-05   6.23  -6.09      nan  53688  58656 |  0.0002  0.0001  0.0001  0.0022 |  6.8e-04  9.2e-04 |  0.0011  0.0011 |  0.0713  0.0024  polar
+ 32   row0-w3-qall  2.7e-05   6.23  -6.09      nan  53688  58656 |  0.0003  0.0004  0.0001  0.0022 |  7.4e-04  1.0e-03 |  0.0011  0.0011 |  0.0701  0.0022  tilt30
+ 32 row0-w3-qall-fe  1.6e-03   5.95  -5.95      nan  57384  58656 |  0.0011  0.0009  0.0008  0.0022 |  8.5e-04  9.9e-04 |  0.0013  0.0011 |  0.0708  0.0024  polar
+ 32 row0-w3-qall-fe  1.6e-03   5.95  -5.95      nan  57384  58656 |  0.0010  0.0011  0.0015  0.0022 |  8.9e-04  1.1e-03 |  0.0013  0.0011 |  0.0841  0.0022  tilt30
+
+# Section B: N = 64, same solve (seamG_m64.log); deposit-point offset of the qall solution 44.347 cells at N = 64 and 5.960 cells at N = 8 (seamG_s.log), 12.903 at N = 16 (section C)
+  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2518  0.0006  0.0006  0.0006 |  3.8e-03  2.1e-02 |  0.3464  0.0003 |  0.0027  0.0006  polar
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2415  0.0007  0.0006  0.0006 |  3.6e-03  2.0e-02 |  0.3464  0.0003 |  0.0027  0.0006  tilt30
+ 64   row0-w3-qall  1.9e-05   4.61  -4.61      nan 117048 120096 |  0.0005  0.0004  0.0007  0.0006 |  2.8e-04  3.1e-04 |  0.0013  0.0003 |  0.0916  0.0006  polar
+ 64   row0-w3-qall  1.9e-05   4.61  -4.61      nan 117048 120096 |  0.0024  0.0006  0.0010  0.0005 |  3.1e-04  4.0e-04 |  0.0013  0.0003 |  0.0865  0.0006  tilt30
+ 64 row0-w3-qall-fe  3.7e-05   4.53  -3.31      nan 124584 120096 |  0.0005  0.0007  0.0009  0.0006 |  3.0e-04  3.4e-04 |  0.0017  0.0004 |  0.0756  0.0006  polar
+ 64 row0-w3-qall-fe  3.7e-05   4.53  -3.31      nan 124584 120096 |  0.0025  0.0010  0.0013  0.0007 |  3.4e-04  4.4e-04 |  0.0017  0.0004 |  0.0770  0.0006  tilt30
+
+# Section C: per-row tangential maxima rows 0..5 at N = 16 (seamG_rows16.log)
+  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   constraint residual (unnormalised rows): max |A w - b| = 2.02e-05, rms = 3.60e-06; normalised rel = 8.97e-06
+#   deposit-point offset max over modified faces: 0.922 cells (two-point seam faces: see 2pt row)
+#   constraint residual (unnormalised rows): max |A w - b| = 5.78e-05, rms = 8.41e-06; normalised rel = 4.19e-05
+#   deposit-point offset max over modified faces: 12.903 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   per-row tangential max, rows 0..5: 6.58e-02 3.56e-02 2.06e-02 4.77e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  9.0e-06   0.58  -0.28      nan   5496  15840 |  0.0658  0.0356  0.0206  0.0066 |  1.2e-02  1.8e-02 |  0.0000  0.0045 |  0.0494  0.0095  polar
+#   per-row tangential max, rows 0..5: 8.92e-02 8.53e-02 2.87e-02 6.82e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  9.0e-06   0.58  -0.28      nan   5496  15840 |  0.0892  0.0853  0.0287  0.0086 |  1.4e-02  2.2e-02 |  0.0000  0.0045 |  0.0491  0.0091  tilt30
+#   per-row tangential max, rows 0..5: 3.32e-05 2.68e-05 6.32e-05 1.73e-03 3.79e-03 4.89e-03
+ 16   row0-w3-qall  4.2e-05   3.55  -3.41      nan  22008  27936 |  0.0000  0.0000  0.0001  0.0049 |  8.4e-04  1.5e-03 |  0.0001  0.0049 |  0.1245  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.69e-05 2.30e-05 4.89e-05 2.24e-03 7.32e-03 8.59e-03
+ 16   row0-w3-qall  4.2e-05   3.55  -3.41      nan  22008  27936 |  0.0000  0.0000  0.0000  0.0086 |  1.5e-03  2.7e-03 |  0.0001  0.0049 |  0.1094  0.0095  tilt30
+# 50 s, numpy 2.5.5
+
+# Section D: bounded least squares |w| <= 1.5 without (ii) (seamG_bound.log) and four-ring stencil (seamG_w4.log)
+  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   deposit-point offset max over modified faces: 3.284 cells (two-point seam faces: see 2pt row)
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+  8   row0-w3-qall  6.6e-05   1.50  -1.50      nan   6552  12576 |  0.0000  0.0000  0.0000  0.0026 |  1.5e-04  5.6e-04 |  0.0000  0.0042 |  0.0474  0.0455  polar
+  8   row0-w3-qall  6.6e-05   1.50  -1.50      nan   6552  12576 |  0.0000  0.0000  0.0000  0.0035 |  1.7e-04  6.9e-04 |  0.0000  0.0042 |  0.0401  0.0807  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   deposit-point offset max over modified faces: 11.355 cells (two-point seam faces: see 2pt row)
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+ 16   row0-w3-qall  4.5e-05   1.21  -1.19      nan  22008  27936 |  0.0002  0.0001  0.0001  0.0049 |  8.5e-04  1.5e-03 |  0.0010  0.0049 |  0.0904  0.0095  polar
+ 16   row0-w3-qall  4.5e-05   1.21  -1.19      nan  22008  27936 |  0.0002  0.0001  0.0001  0.0086 |  1.5e-03  2.7e-03 |  0.0010  0.0049 |  0.0837  0.0095  tilt30
+# 50 s, numpy 2.5.5
+  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   deposit-point offset max over modified faces: 1.179 cells (two-point seam faces: see 2pt row)
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+  8   row0-w4-qall  6.6e-15   0.55  -0.05      nan   6552  19248 |  0.0000  0.0000  0.0000  0.0000 |  4.1e-15  5.6e-15 |  0.0000  0.0000 |  0.0261  0.0494  polar
+  8   row0-w4-qall  6.6e-15   0.55  -0.05      nan   6552  19248 |  0.0000  0.0000  0.0000  0.0000 |  3.7e-15  4.7e-15 |  0.0000  0.0000 |  0.0216  0.0358  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   deposit-point offset max over modified faces: 7.867 cells (two-point seam faces: see 2pt row)
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+ 16   row0-w4-qall  3.9e-05   2.92  -2.68      nan  23928  43248 |  0.0000  0.0000  0.0000  0.0031 |  3.7e-04  8.2e-04 |  0.0001  0.0045 |  0.0358  0.0105  polar
+ 16   row0-w4-qall  3.9e-05   2.92  -2.68      nan  23928  43248 |  0.0000  0.0000  0.0000  0.0082 |  9.1e-04  2.1e-03 |  0.0001  0.0045 |  0.0298  0.0232  tilt30
+# 80 s, numpy 2.5.5
+
+# Section E: bounded least squares |w| <= 1.5 WITH (ii), row0-w3-qall-fe (scipy lsq_linear, trf); N = 8 strict tolerances
+#   (tol 1e-10, lsmr_tol auto), N = 16/32/64 "mid" tolerances (LSQ_TOL 1e-9, LSMR_TOL 1e-7, LSMR_MAXITER 5000, LSQ_MAXITER 40).
+#   NOTE: at N >= 16 lsq_linear reports status 3 at iteration 0, i.e. it stops at the first trust-region step; Jiheng Hu's
+#   converged ADMM for the same problem reaches a lower cost (2.032e-2 vs 2.087e-2 at N = 16, box active) and the loose solutions
+#   miss sum_c w_fc = 1 by up to 1e-2 (N = 16) and 2.4e-3 (N = 32) (quoted); the strict N = 16 run plateaued at cost 2.160e-2
+#   after 97 iterations (28 s each) and was stopped.  The rows below are therefore near-optimal bounded solutions, not the optimum.
+# N = 8 (seamG_bfe.log)
+#   deposit-point offset max over modified faces: 0.774 cells (two-point seam faces: see 2pt row)
+  8 row0-w3-qall-fe  6.6e-05   1.50  -1.50      nan   7368  12576 |  0.0000  0.0000  0.0000  0.0026 |  1.5e-04  5.6e-04 |  0.0000  0.0042 |  0.0314  0.0455  polar
+  8 row0-w3-qall-fe  6.6e-05   1.50  -1.50      nan   7368  12576 |  0.0000  0.0000  0.0000  0.0035 |  1.7e-04  6.9e-04 |  0.0000  0.0042 |  0.0401  0.0807  tilt30
+# N = 16 (seamG_bfe16_mid.log)
+#   lsq_linear: status 3, nit 0, cost 2.087e-02, optimality 2.27e-07
+#   constraint residual (unnormalised rows): max |A w - b| = 9.93e-03, rms = 1.22e-03; normalised rel = 6.31e-03
+#   deposit-point offset max over modified faces: 0.463 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+#   per-row tangential max, rows 0..5: 4.71e-03 3.57e-03 2.00e-03 2.07e-03 3.79e-03 4.89e-03
+ 16 row0-w3-qall-fe  6.3e-03   1.18  -0.93      nan  23784  27936 |  0.0047  0.0036  0.0020  0.0049 |  1.9e-03  2.3e-03 |  0.0050  0.0047 |  0.0307  0.0095  polar
+#   per-row tangential max, rows 0..5: 3.78e-03 2.81e-03 1.62e-03 2.37e-03 7.32e-03 8.59e-03
+ 16 row0-w3-qall-fe  6.3e-03   1.18  -0.93      nan  23784  27936 |  0.0038  0.0028  0.0016  0.0086 |  2.2e-03  2.9e-03 |  0.0050  0.0047 |  0.0458  0.0095  tilt30
+# N = 32 (seamG_bfe32_mid.log)
+#   lsq_linear: status 3, nit 0, cost 1.006e-03, optimality 1.78e-07
+#   constraint residual (unnormalised rows): max |A w - b| = 1.54e-03, rms = 2.29e-04; normalised rel = 1.28e-03
+#   deposit-point offset max over modified faces: 0.185 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+#   per-row tangential max, rows 0..5: 1.64e-03 1.32e-03 1.15e-03 1.47e-03 1.22e-03 2.22e-03
+ 32 row0-w3-qall-fe  1.3e-03   1.21  -1.21      nan  57384  58656 |  0.0016  0.0013  0.0012  0.0022 |  9.0e-04  1.0e-03 |  0.0028  0.0011 |  0.0281  0.0024  polar
+#   per-row tangential max, rows 0..5: 3.72e-03 1.75e-03 1.91e-03 1.22e-03 1.65e-03 1.85e-03
+ 32 row0-w3-qall-fe  1.3e-03   1.21  -1.21      nan  57384  58656 |  0.0037  0.0018  0.0019  0.0022 |  9.8e-04  1.2e-03 |  0.0028  0.0011 |  0.0326  0.0022  tilt30
+# N = 64 (seamG_bfe64_mid.log)
+#   lsq_linear: status 3, nit 0, cost 3.003e-04, optimality 4.87e-08
+#   constraint residual (unnormalised rows): max |A w - b| = 2.00e-04, rms = 1.72e-05; normalised rel = 9.88e-05
+#   deposit-point offset max over modified faces: 0.244 cells (two-point seam faces: see 2pt row)
+#   per-row tangential max, rows 0..5: 2.52e-01 6.21e-04 6.13e-04 6.10e-04 6.09e-04 6.07e-04
+#   per-row tangential max, rows 0..5: 2.42e-01 6.57e-04 6.16e-04 5.81e-04 5.52e-04 5.27e-04
+#   per-row tangential max, rows 0..5: 4.08e-03 5.01e-03 5.60e-03 1.05e-03 5.92e-04 6.07e-04
+ 64 row0-w3-qall-fe  9.9e-05   1.03  -1.03      nan 124584 120096 |  0.0041  0.0050  0.0056  0.0010 |  4.6e-04  7.0e-04 |  0.0030  0.0015 |  0.0265  0.0006  polar
+#   per-row tangential max, rows 0..5: 5.74e-03 4.58e-03 4.82e-03 2.73e-03 5.52e-04 5.27e-04
+ 64 row0-w3-qall-fe  9.9e-05   1.03  -1.03      nan 124584 120096 |  0.0057  0.0046  0.0048  0.0027 |  5.2e-04  8.4e-04 |  0.0030  0.0015 |  0.0261  0.0009  tilt30
+# loose tolerances (LSQ_TOL 1e-6, LSMR_TOL 1e-5): N = 16 cost 2.175e-2, rows 5.3e-3 4.9e-3 2.5e-3 2.2e-3 3.8e-3 4.9e-3, w -0.34..0.58, deposit 0.18; N = 32 cost 1.45e-3, rows 1.8e-3 1.9e-3 2.0e-3 2.0e-3 1.2e-3 2.2e-3, w +-0.97, deposit 0.16; N = 64 cost 5.9e-4, rows 5.3e-3 3.4e-3 3.6e-3 2.6e-3 9.1e-4 6.1e-4, w 0.58..-0.25, deposit 0.06 (seamG_bfe16_loose.log, seamG_bfe32_loose.log, seamG_bfe64_loose.log)
+
+# Section F: closed-form grid-line-continuation candidates (gridline-cubic / gridline-lin), N = 8/16
+  N           cand     feas   wmax   wmin  sig_min     eq    unk | |e|t r0      r1      r2     int |       L1       L2 |  |E| r0     int |  rad r0 rad int  axis
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+  8 gridline-cubic  0.0e+00   0.49  -0.02      nan      0      0 |  0.2500  0.0336  0.0225  0.0085 |  3.7e-02  6.1e-02 |  0.2949  0.0178 |  0.0204  0.0362  polar
+  8 gridline-cubic  0.0e+00   0.49  -0.02      nan      0      0 |  0.2958  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2949  0.0178 |  0.0351  0.0281  tilt30
+  8   gridline-lin  0.0e+00   0.48   0.02      nan      0      0 |  0.2420  0.0336  0.0225  0.0085 |  3.7e-02  6.0e-02 |  0.2880  0.0178 |  0.0204  0.0362  polar
+  8   gridline-lin  0.0e+00   0.48   0.02      nan      0      0 |  0.2890  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2880  0.0178 |  0.0344  0.0281  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+ 16 gridline-cubic  0.0e+00   0.49  -0.02      nan      0      0 |  0.2519  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3077  0.0045 |  0.0102  0.0095  polar
+ 16 gridline-cubic  0.0e+00   0.49  -0.02      nan      0      0 |  0.2997  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3077  0.0045 |  0.0132  0.0089  tilt30
+ 16   gridline-lin  0.0e+00   0.49   0.01      nan      0      0 |  0.2452  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3021  0.0045 |  0.0102  0.0095  polar
+ 16   gridline-lin  0.0e+00   0.49   0.01      nan      0      0 |  0.2924  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3021  0.0045 |  0.0130  0.0089  tilt30
+# 1 s, numpy 2.5.5
+
+
+# Section G: locality-regularised least squares (REG = penalty rho per ring 0/1/2/3 on the change of weight, MU = weight of the
+#   row-normalised constraints; objective MU ||A_n w - b_n||^2 + ||rho (w - w0)||^2, lsqr to 1e-12), candidates row0-wide-nf (linear
+#   exactness, two rings, no (ii)) and row0-w3-qall-fe (quadratic exactness + (ii), three rings); SPEC=1: spectral proxy = largest
+#   singular value of V^-1/2 [sum_f sigma_cf w_fc l_f n_f] V^-1/2, the time-step-limiting eigenvalue of the skew wave pair built on G
+#   (calibrated against Jiheng Hu's wave-pair eigenvalues: 17.43 / 28.20 = 1.618 here vs 17.40 / 28.15 = 1.62 for the N = 16
+#   early-stopped bounded iterate). Scan: REG in {1,3,10,30} and {1,10,100,1000}, MU in {1e2,1e3,1e4}, N = 8/16/32; then N = 64 with
+#   REG = 1,3,10,30 and MU = 1e3, 1e4, 1e5 (the constraint weight has to grow with N: at fixed MU = 1e3 the row-0 value rises to 0.042
+#   at N = 64; MU = 1e4 and 1e5 give 0.0068 and 0.0061, i.e. with the 1,3,10,30 penalty the row-0 value moves by at most about 20 % for the tenfold MU steps listed below, all with MU >~ 10^3 (N/32)^2 (+18 % at N = 8/16, +1 % at N = 32, -10 % at N = 64; the N = 8 step 1e2 -> 1e3, also above the threshold, gives -22 %); with the steeper 1,10,100,1000 penalty first order
+#   appears only from MU = 1e4 (N = 32: 0.0516 at 1e3, 0.0129 at 1e4), and at MU = 1e2 no setting converges over N = 8-32).
+# constraint residuals of the regularised linear-exact two-ring solve (row0-wide-nf) at the mu used in the text (first solve of each N block):
+#   N = 8: constraint residual (unnormalised rows): max |A w - b| = 1.95e-02, rms = 5.53e-03; normalised rel = 1.21e-02
+#   N = 16: constraint residual (unnormalised rows): max |A w - b| = 1.15e-02, rms = 1.69e-03; normalised rel = 4.20e-03
+#   N = 32: constraint residual (unnormalised rows): max |A w - b| = 3.93e-03, rms = 6.73e-04; normalised rel = 1.76e-03
+#   N = 64: constraint residual (unnormalised rows): max |A w - b| = 1.13e-04, rms = 1.61e-05; normalised rel = 4.30e-05
+#   (max |A w - b| over the unnormalised rows, which include sum_c w_fc = 1 and the tensor rows of size O(h^2); feas = normalised relative residual)
+#   paired mu test at fixed N (row0-wide-nf, polar): N = 32 mu 1e3 -> 1e4: residual 3.93e-3 -> 1.92e-3, row 0 0.0118 -> 0.0119; N = 64 mu 1e4 -> 1e5:
+#   residual 3.89e-4 -> 1.13e-4, row 0 0.0068 -> 0.0061; N = 8/16 mu 1e3 -> 1e4: residual 1.95e-2 -> 1.14e-2 / 1.15e-2 -> 6.16e-3, row 0 0.0493 -> 0.0581 / 0.0243 -> 0.0287
+# --- seamG_reg_1-3-10-30_mu1e2.log
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
+#   deposit-point offset max over modified faces: 0.298 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
+#   deposit-point offset max over modified faces: 0.263 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 8.3004, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.04e-01 3.36e-02 2.25e-02 8.49e-03 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 3.01e-02 3.39e-02 3.09e-02 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+#   spectral proxy sigma_max = 8.9673, ratio to two-point 1.080
+#   per-row tangential max, rows 0..5: 6.33e-02 2.62e-02 1.44e-02 2.68e-03 nan nan
+  8   row0-wide-nf  1.4e-02   0.58  -0.05      nan   1944   7200 |  0.0633  0.0262  0.0144  0.0027 |  2.2e-02  2.6e-02 |  0.0646  0.0094 |  0.0256  0.0427  polar
+#   per-row tangential max, rows 0..5: 9.13e-02 2.76e-02 2.65e-02 2.55e-02 nan nan
+  8   row0-wide-nf  1.4e-02   0.58  -0.05      nan   1944   7200 |  0.0913  0.0276  0.0265  0.0255 |  2.5e-02  3.0e-02 |  0.0646  0.0094 |  0.0349  0.0312  tilt30
+#   spectral proxy sigma_max = 8.5300, ratio to two-point 1.028
+#   per-row tangential max, rows 0..5: 3.55e-02 1.24e-02 8.33e-03 3.52e-03 nan nan
+  8 row0-w3-qall-fe  3.6e-02   0.54  -0.04      nan   7368  12576 |  0.0355  0.0124  0.0083  0.0035 |  1.3e-02  1.6e-02 |  0.0336  0.0075 |  0.0129  0.0404  polar
+#   per-row tangential max, rows 0..5: 5.66e-02 1.20e-02 1.93e-02 2.47e-02 nan nan
+  8 row0-w3-qall-fe  3.6e-02   0.54  -0.04      nan   7368  12576 |  0.0566  0.0120  0.0193  0.0247 |  1.4e-02  1.8e-02 |  0.0336  0.0075 |  0.0276  0.0300  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
+#   deposit-point offset max over modified faces: 0.384 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
+#   deposit-point offset max over modified faces: 0.421 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 17.4285, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   spectral proxy sigma_max = 18.5586, ratio to two-point 1.065
+#   per-row tangential max, rows 0..5: 5.05e-02 8.80e-03 7.65e-03 6.40e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  1.2e-02   0.59  -0.05      nan   5496  15840 |  0.0505  0.0088  0.0077  0.0066 |  7.0e-03  9.8e-03 |  0.0709  0.0045 |  0.0170  0.0095  polar
+#   per-row tangential max, rows 0..5: 7.58e-02 9.57e-03 7.40e-03 7.05e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  1.2e-02   0.59  -0.05      nan   5496  15840 |  0.0758  0.0096  0.0074  0.0086 |  8.5e-03  1.3e-02 |  0.0709  0.0045 |  0.0174  0.0089  tilt30
+#   spectral proxy sigma_max = 18.2583, ratio to two-point 1.048
+#   per-row tangential max, rows 0..5: 2.91e-02 5.27e-03 3.90e-03 4.82e-03 5.27e-03 4.89e-03
+ 16 row0-w3-qall-fe  2.0e-02   0.57  -0.05      nan  23784  27936 |  0.0291  0.0053  0.0039  0.0053 |  5.2e-03  7.5e-03 |  0.0313  0.0045 |  0.0150  0.0095  polar
+#   per-row tangential max, rows 0..5: 4.21e-02 4.71e-03 4.31e-03 5.95e-03 7.65e-03 8.59e-03
+ 16 row0-w3-qall-fe  2.0e-02   0.57  -0.05      nan  23784  27936 |  0.0421  0.0047  0.0043  0.0086 |  5.8e-03  8.8e-03 |  0.0313  0.0045 |  0.0176  0.0091  tilt30
+#   N=32: two-point link-midpoint offset at seam faces, max 0.226 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
+#   deposit-point offset max over modified faces: 0.571 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100.0
+#   deposit-point offset max over modified faces: 1.089 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 37.0708, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+#   spectral proxy sigma_max = 38.4926, ratio to two-point 1.038
+#   per-row tangential max, rows 0..5: 5.00e-02 5.73e-03 3.99e-03 2.53e-03 2.32e-03 2.22e-03
+ 32   row0-wide-nf  9.4e-03   0.59  -0.05      nan  12600  33120 |  0.0500  0.0057  0.0040  0.0025 |  2.8e-03  6.2e-03 |  0.0745  0.0016 |  0.0091  0.0024  polar
+#   per-row tangential max, rows 0..5: 6.62e-02 7.28e-03 3.75e-03 2.33e-03 1.88e-03 1.85e-03
+ 32   row0-wide-nf  9.4e-03   0.59  -0.05      nan  12600  33120 |  0.0662  0.0073  0.0037  0.0023 |  3.4e-03  8.1e-03 |  0.0745  0.0016 |  0.0084  0.0022  tilt30
+#   spectral proxy sigma_max = 38.9145, ratio to two-point 1.050
+#   per-row tangential max, rows 0..5: 3.19e-02 6.04e-03 4.00e-03 2.80e-03 2.29e-03 2.22e-03
+ 32 row0-w3-qall-fe  2.1e-02   0.59  -0.06      nan  57384  58656 |  0.0319  0.0060  0.0040  0.0028 |  2.7e-03  5.4e-03 |  0.0482  0.0018 |  0.0113  0.0024  polar
+#   per-row tangential max, rows 0..5: 4.60e-02 7.10e-03 4.35e-03 2.73e-03 1.99e-03 1.85e-03
+ 32 row0-w3-qall-fe  2.1e-02   0.59  -0.06      nan  57384  58656 |  0.0460  0.0071  0.0044  0.0027 |  3.1e-03  7.2e-03 |  0.0482  0.0018 |  0.0115  0.0022  tilt30
+# --- seamG_reg_1-3-10-30_mu1e3.log
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.331 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.231 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 8.3004, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.04e-01 3.36e-02 2.25e-02 8.49e-03 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 3.01e-02 3.39e-02 3.09e-02 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+#   spectral proxy sigma_max = 9.2738, ratio to two-point 1.117
+#   per-row tangential max, rows 0..5: 4.93e-02 2.65e-02 1.24e-02 7.44e-03 nan nan
+  8   row0-wide-nf  1.2e-02   0.58  -0.06      nan   1944   7200 |  0.0493  0.0265  0.0124  0.0074 |  2.1e-02  2.5e-02 |  0.0164  0.0032 |  0.0316  0.0475  polar
+#   per-row tangential max, rows 0..5: 9.20e-02 2.59e-02 2.47e-02 2.60e-02 nan nan
+  8   row0-wide-nf  1.2e-02   0.58  -0.06      nan   1944   7200 |  0.0920  0.0259  0.0247  0.0260 |  2.4e-02  2.9e-02 |  0.0164  0.0032 |  0.0451  0.0335  tilt30
+#   spectral proxy sigma_max = 8.3019, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 1.99e-02 1.16e-02 7.26e-03 1.13e-03 nan nan
+  8 row0-w3-qall-fe  3.3e-02   0.55  -0.07      nan   7368  12576 |  0.0199  0.0116  0.0073  0.0011 |  8.6e-03  1.0e-02 |  0.0168  0.0041 |  0.0138  0.0392  polar
+#   per-row tangential max, rows 0..5: 2.93e-02 1.17e-02 1.46e-02 1.77e-02 nan nan
+  8 row0-w3-qall-fe  3.3e-02   0.55  -0.07      nan   7368  12576 |  0.0293  0.0117  0.0146  0.0177 |  9.5e-03  1.1e-02 |  0.0168  0.0041 |  0.0270  0.0283  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.351 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.251 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 17.4285, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   spectral proxy sigma_max = 18.8132, ratio to two-point 1.079
+#   per-row tangential max, rows 0..5: 2.43e-02 7.03e-03 6.03e-03 5.04e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  4.2e-03   0.59  -0.07      nan   5496  15840 |  0.0243  0.0070  0.0060  0.0066 |  5.8e-03  7.2e-03 |  0.0139  0.0045 |  0.0205  0.0095  polar
+#   per-row tangential max, rows 0..5: 5.03e-02 7.38e-03 5.99e-03 6.83e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  4.2e-03   0.59  -0.07      nan   5496  15840 |  0.0503  0.0074  0.0060  0.0086 |  6.9e-03  9.8e-03 |  0.0139  0.0045 |  0.0231  0.0090  tilt30
+#   spectral proxy sigma_max = 17.7579, ratio to two-point 1.019
+#   per-row tangential max, rows 0..5: 1.98e-02 7.74e-03 6.32e-03 3.82e-03 3.81e-03 4.89e-03
+ 16 row0-w3-qall-fe  1.5e-02   0.52  -0.05      nan  23784  27936 |  0.0198  0.0077  0.0063  0.0049 |  4.3e-03  5.7e-03 |  0.0139  0.0045 |  0.0105  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.78e-02 1.00e-02 8.33e-03 4.51e-03 7.28e-03 8.59e-03
+ 16 row0-w3-qall-fe  1.5e-02   0.52  -0.05      nan  23784  27936 |  0.0278  0.0100  0.0083  0.0086 |  4.6e-03  6.3e-03 |  0.0139  0.0045 |  0.0115  0.0093  tilt30
+#   N=32: two-point link-midpoint offset at seam faces, max 0.226 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.342 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.458 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 37.0708, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+#   spectral proxy sigma_max = 38.8322, ratio to two-point 1.048
+#   per-row tangential max, rows 0..5: 1.18e-02 2.24e-03 2.12e-03 2.17e-03 2.32e-03 2.22e-03
+ 32   row0-wide-nf  1.8e-03   0.59  -0.07      nan  12600  33120 |  0.0118  0.0022  0.0021  0.0023 |  1.7e-03  2.3e-03 |  0.0148  0.0011 |  0.0110  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.55e-02 2.92e-03 2.10e-03 1.94e-03 1.88e-03 1.85e-03
+ 32   row0-wide-nf  1.8e-03   0.59  -0.07      nan  12600  33120 |  0.0255  0.0029  0.0021  0.0022 |  2.2e-03  3.8e-03 |  0.0148  0.0011 |  0.0115  0.0022  tilt30
+#   spectral proxy sigma_max = 39.2095, ratio to two-point 1.058
+#   per-row tangential max, rows 0..5: 1.22e-02 6.56e-03 5.11e-03 3.89e-03 2.75e-03 2.22e-03
+ 32 row0-w3-qall-fe  9.4e-03   0.58  -0.08      nan  57384  58656 |  0.0122  0.0066  0.0051  0.0039 |  2.0e-03  2.8e-03 |  0.0186  0.0038 |  0.0115  0.0024  polar
+#   per-row tangential max, rows 0..5: 1.85e-02 9.00e-03 6.09e-03 3.93e-03 2.85e-03 1.85e-03
+ 32 row0-w3-qall-fe  9.4e-03   0.58  -0.08      nan  57384  58656 |  0.0185  0.0090  0.0061  0.0039 |  2.5e-03  4.2e-03 |  0.0186  0.0038 |  0.0113  0.0022  tilt30
+# --- seamG_reg_1-3-10-30_mu1e4.log
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.327 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.168 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 8.3004, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.04e-01 3.36e-02 2.25e-02 8.49e-03 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 3.01e-02 3.39e-02 3.09e-02 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+#   spectral proxy sigma_max = 10.2999, ratio to two-point 1.241
+#   per-row tangential max, rows 0..5: 5.81e-02 2.92e-02 1.23e-02 8.71e-03 nan nan
+  8   row0-wide-nf  1.0e-02   0.63  -0.09      nan   1944   7200 |  0.0581  0.0292  0.0123  0.0087 |  2.2e-02  2.5e-02 |  0.0100  0.0021 |  0.0405  0.0484  polar
+#   per-row tangential max, rows 0..5: 8.58e-02 2.46e-02 2.42e-02 2.63e-02 nan nan
+  8   row0-wide-nf  1.0e-02   0.63  -0.09      nan   1944   7200 |  0.0858  0.0246  0.0242  0.0263 |  2.5e-02  3.1e-02 |  0.0100  0.0021 |  0.0475  0.0339  tilt30
+#   spectral proxy sigma_max = 9.6015, ratio to two-point 1.157
+#   per-row tangential max, rows 0..5: 1.28e-02 9.40e-03 5.89e-03 1.52e-03 nan nan
+  8 row0-w3-qall-fe  2.2e-02   0.64  -0.11      nan   7368  12576 |  0.0128  0.0094  0.0059  0.0015 |  5.0e-03  5.9e-03 |  0.0148  0.0069 |  0.0219  0.0284  polar
+#   per-row tangential max, rows 0..5: 1.29e-02 1.06e-02 1.18e-02 1.32e-02 nan nan
+  8 row0-w3-qall-fe  2.2e-02   0.64  -0.11      nan   7368  12576 |  0.0129  0.0106  0.0118  0.0132 |  6.1e-03  6.9e-03 |  0.0148  0.0069 |  0.0241  0.0186  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.374 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.213 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 17.4285, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   spectral proxy sigma_max = 18.9835, ratio to two-point 1.089
+#   per-row tangential max, rows 0..5: 2.87e-02 8.17e-03 6.29e-03 4.88e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  3.7e-03   0.59  -0.07      nan   5496  15840 |  0.0287  0.0082  0.0063  0.0066 |  5.8e-03  7.4e-03 |  0.0112  0.0045 |  0.0284  0.0095  polar
+#   per-row tangential max, rows 0..5: 5.23e-02 7.36e-03 5.85e-03 6.82e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  3.7e-03   0.59  -0.07      nan   5496  15840 |  0.0523  0.0074  0.0058  0.0086 |  7.2e-03  1.0e-02 |  0.0112  0.0045 |  0.0243  0.0090  tilt30
+#   spectral proxy sigma_max = 17.8201, ratio to two-point 1.022
+#   per-row tangential max, rows 0..5: 1.70e-02 6.30e-03 6.52e-03 4.60e-03 3.80e-03 4.89e-03
+ 16 row0-w3-qall-fe  1.3e-02   0.56  -0.07      nan  23784  27936 |  0.0170  0.0063  0.0065  0.0049 |  3.6e-03  4.6e-03 |  0.0138  0.0045 |  0.0094  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.36e-02 8.95e-03 8.76e-03 5.31e-03 7.30e-03 8.59e-03
+ 16 row0-w3-qall-fe  1.3e-02   0.56  -0.07      nan  23784  27936 |  0.0236  0.0090  0.0088  0.0086 |  4.2e-03  5.5e-03 |  0.0138  0.0045 |  0.0091  0.0095  tilt30
+#   N=32: two-point link-midpoint offset at seam faces, max 0.226 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.361 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.324 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 37.0708, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+#   spectral proxy sigma_max = 38.7912, ratio to two-point 1.046
+#   per-row tangential max, rows 0..5: 1.19e-02 1.82e-03 1.78e-03 1.77e-03 2.32e-03 2.22e-03
+ 32   row0-wide-nf  9.6e-04   0.59  -0.07      nan  12600  33120 |  0.0119  0.0018  0.0018  0.0023 |  1.6e-03  2.2e-03 |  0.0073  0.0011 |  0.0113  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.55e-02 2.07e-03 1.67e-03 1.73e-03 1.88e-03 1.85e-03
+ 32   row0-wide-nf  9.6e-04   0.59  -0.07      nan  12600  33120 |  0.0255  0.0021  0.0017  0.0022 |  2.0e-03  3.5e-03 |  0.0073  0.0011 |  0.0119  0.0022  tilt30
+#   spectral proxy sigma_max = 39.0796, ratio to two-point 1.054
+#   per-row tangential max, rows 0..5: 1.08e-02 4.20e-03 4.86e-03 4.04e-03 3.05e-03 2.22e-03
+ 32 row0-w3-qall-fe  6.5e-03   0.54  -0.07      nan  57384  58656 |  0.0108  0.0042  0.0049  0.0040 |  1.7e-03  2.3e-03 |  0.0072  0.0035 |  0.0071  0.0024  polar
+#   per-row tangential max, rows 0..5: 1.41e-02 9.23e-03 1.02e-02 6.15e-03 3.21e-03 1.85e-03
+ 32 row0-w3-qall-fe  6.5e-03   0.54  -0.07      nan  57384  58656 |  0.0141  0.0092  0.0102  0.0061 |  2.2e-03  3.1e-03 |  0.0072  0.0035 |  0.0068  0.0022  tilt30
+# --- seamG_reg_1-10-100-1000_mu1e2.log
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=100.0
+#   deposit-point offset max over modified faces: 0.744 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=100.0
+#   deposit-point offset max over modified faces: 1.058 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 8.3004, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.04e-01 3.36e-02 2.25e-02 8.49e-03 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 3.01e-02 3.39e-02 3.09e-02 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+#   spectral proxy sigma_max = 9.0493, ratio to two-point 1.090
+#   per-row tangential max, rows 0..5: 1.42e-01 3.62e-02 2.03e-02 8.31e-03 nan nan
+  8   row0-wide-nf  4.7e-02   0.65  -0.02      nan   1944   7200 |  0.1422  0.0362  0.0203  0.0083 |  3.1e-02  4.0e-02 |  0.2276  0.0176 |  0.0163  0.0363  polar
+#   per-row tangential max, rows 0..5: 1.99e-01 4.27e-02 3.21e-02 3.08e-02 nan nan
+  8   row0-wide-nf  4.7e-02   0.65  -0.02      nan   1944   7200 |  0.1995  0.0427  0.0321  0.0308 |  3.3e-02  4.4e-02 |  0.2276  0.0176 |  0.0298  0.0281  tilt30
+#   spectral proxy sigma_max = 9.1158, ratio to two-point 1.098
+#   per-row tangential max, rows 0..5: 1.07e-01 1.30e-02 1.57e-02 8.37e-03 nan nan
+  8 row0-w3-qall-fe  7.6e-02   0.62  -0.02      nan   7368  12576 |  0.1074  0.0130  0.0157  0.0084 |  2.0e-02  2.9e-02 |  0.1248  0.0177 |  0.0193  0.0363  polar
+#   per-row tangential max, rows 0..5: 1.11e-01 1.74e-02 2.81e-02 3.08e-02 nan nan
+  8 row0-w3-qall-fe  7.6e-02   0.62  -0.02      nan   7368  12576 |  0.1106  0.0174  0.0281  0.0308 |  2.4e-02  3.2e-02 |  0.1248  0.0177 |  0.0321  0.0281  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=100.0
+#   deposit-point offset max over modified faces: 1.435 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=100.0
+#   deposit-point offset max over modified faces: 2.454 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 17.4285, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   spectral proxy sigma_max = 18.7565, ratio to two-point 1.076
+#   per-row tangential max, rows 0..5: 1.54e-01 2.90e-02 1.01e-02 7.97e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  4.9e-02   0.63  -0.02      nan   5496  15840 |  0.1539  0.0290  0.0101  0.0080 |  1.5e-02  2.6e-02 |  0.2510  0.0045 |  0.0106  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.08e-01 3.09e-02 9.11e-03 8.00e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  4.9e-02   0.63  -0.02      nan   5496  15840 |  0.2077  0.0309  0.0091  0.0086 |  1.4e-02  2.7e-02 |  0.2510  0.0045 |  0.0105  0.0089  tilt30
+#   spectral proxy sigma_max = 19.4944, ratio to two-point 1.119
+#   per-row tangential max, rows 0..5: 9.94e-02 1.01e-02 7.28e-03 7.94e-03 6.58e-03 4.89e-03
+ 16 row0-w3-qall-fe  9.0e-02   0.65  -0.03      nan  23784  27936 |  0.0994  0.0101  0.0073  0.0079 |  9.2e-03  1.7e-02 |  0.1347  0.0045 |  0.0147  0.0095  polar
+#   per-row tangential max, rows 0..5: 1.15e-01 1.25e-02 7.09e-03 7.98e-03 8.53e-03 8.59e-03
+ 16 row0-w3-qall-fe  9.0e-02   0.65  -0.03      nan  23784  27936 |  0.1148  0.0125  0.0071  0.0086 |  1.0e-02  1.9e-02 |  0.1347  0.0045 |  0.0146  0.0089  tilt30
+#   N=32: two-point link-midpoint offset at seam faces, max 0.226 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=100.0
+#   deposit-point offset max over modified faces: 2.681 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=100.0
+#   deposit-point offset max over modified faces: 4.647 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 37.0708, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+#   spectral proxy sigma_max = 38.5744, ratio to two-point 1.041
+#   per-row tangential max, rows 0..5: 1.62e-01 2.79e-02 4.42e-03 2.39e-03 2.32e-03 2.22e-03
+ 32   row0-wide-nf  3.7e-02   0.62  -0.02      nan  12600  33120 |  0.1618  0.0279  0.0044  0.0024 |  6.0e-03  1.8e-02 |  0.2583  0.0011 |  0.0053  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.01e-01 2.93e-02 4.33e-03 2.01e-03 1.88e-03 1.85e-03
+ 32   row0-wide-nf  3.7e-02   0.62  -0.02      nan  12600  33120 |  0.2010  0.0293  0.0043  0.0022 |  6.2e-03  1.9e-02 |  0.2583  0.0011 |  0.0056  0.0022  tilt30
+#   spectral proxy sigma_max = 39.8826, ratio to two-point 1.076
+#   per-row tangential max, rows 0..5: 1.14e-01 1.32e-02 2.90e-03 2.39e-03 2.32e-03 2.22e-03
+ 32 row0-w3-qall-fe  6.8e-02   0.65  -0.02      nan  57384  58656 |  0.1137  0.0132  0.0029  0.0024 |  5.0e-03  1.5e-02 |  0.1636  0.0011 |  0.0071  0.0024  polar
+#   per-row tangential max, rows 0..5: 1.24e-01 1.51e-02 3.47e-03 2.00e-03 1.88e-03 1.85e-03
+ 32 row0-w3-qall-fe  6.8e-02   0.65  -0.02      nan  57384  58656 |  0.1240  0.0151  0.0035  0.0022 |  5.2e-03  1.6e-02 |  0.1636  0.0011 |  0.0069  0.0022  tilt30
+# --- seamG_reg_1-10-100-1000_mu1e3.log
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.354 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.282 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 8.3004, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.04e-01 3.36e-02 2.25e-02 8.49e-03 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 3.01e-02 3.39e-02 3.09e-02 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+#   spectral proxy sigma_max = 9.4502, ratio to two-point 1.139
+#   per-row tangential max, rows 0..5: 5.99e-02 2.63e-02 1.49e-02 6.93e-03 nan nan
+  8   row0-wide-nf  2.3e-02   0.64  -0.05      nan   1944   7200 |  0.0599  0.0263  0.0149  0.0069 |  2.3e-02  2.7e-02 |  0.0732  0.0162 |  0.0290  0.0374  polar
+#   per-row tangential max, rows 0..5: 9.71e-02 2.94e-02 2.71e-02 2.99e-02 nan nan
+  8   row0-wide-nf  2.3e-02   0.64  -0.05      nan   1944   7200 |  0.0971  0.0294  0.0271  0.0299 |  2.7e-02  3.2e-02 |  0.0732  0.0162 |  0.0325  0.0286  tilt30
+#   spectral proxy sigma_max = 8.5983, ratio to two-point 1.036
+#   per-row tangential max, rows 0..5: 3.79e-02 1.26e-02 9.05e-03 7.42e-03 nan nan
+  8 row0-w3-qall-fe  3.8e-02   0.54  -0.04      nan   7368  12576 |  0.0379  0.0126  0.0091  0.0074 |  1.4e-02  1.7e-02 |  0.0346  0.0168 |  0.0142  0.0369  polar
+#   per-row tangential max, rows 0..5: 6.18e-02 1.40e-02 2.54e-02 3.02e-02 nan nan
+  8 row0-w3-qall-fe  3.8e-02   0.54  -0.04      nan   7368  12576 |  0.0618  0.0140  0.0254  0.0302 |  1.6e-02  1.9e-02 |  0.0346  0.0168 |  0.0287  0.0284  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.620 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.638 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 17.4285, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   spectral proxy sigma_max = 19.6639, ratio to two-point 1.128
+#   per-row tangential max, rows 0..5: 4.93e-02 9.75e-03 8.69e-03 7.71e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  2.1e-02   0.63  -0.05      nan   5496  15840 |  0.0493  0.0098  0.0087  0.0077 |  8.2e-03  1.2e-02 |  0.0834  0.0045 |  0.0182  0.0095  polar
+#   per-row tangential max, rows 0..5: 9.43e-02 1.16e-02 8.04e-03 7.82e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  2.1e-02   0.63  -0.05      nan   5496  15840 |  0.0943  0.0116  0.0080  0.0086 |  9.6e-03  1.5e-02 |  0.0834  0.0045 |  0.0161  0.0089  tilt30
+#   spectral proxy sigma_max = 18.7503, ratio to two-point 1.076
+#   per-row tangential max, rows 0..5: 3.39e-02 5.07e-03 4.28e-03 7.49e-03 6.56e-03 4.89e-03
+ 16 row0-w3-qall-fe  2.6e-02   0.59  -0.05      nan  23784  27936 |  0.0339  0.0051  0.0043  0.0075 |  5.8e-03  8.1e-03 |  0.0366  0.0045 |  0.0158  0.0095  polar
+#   per-row tangential max, rows 0..5: 4.57e-02 5.24e-03 5.33e-03 7.67e-03 8.52e-03 8.59e-03
+ 16 row0-w3-qall-fe  2.6e-02   0.59  -0.05      nan  23784  27936 |  0.0457  0.0052  0.0053  0.0086 |  6.3e-03  9.5e-03 |  0.0366  0.0045 |  0.0180  0.0089  tilt30
+#   N=32: two-point link-midpoint offset at seam faces, max 0.226 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=1000.0
+#   deposit-point offset max over modified faces: 1.052 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=1000.0
+#   deposit-point offset max over modified faces: 1.635 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 37.0708, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+#   spectral proxy sigma_max = 39.8538, ratio to two-point 1.075
+#   per-row tangential max, rows 0..5: 5.16e-02 9.61e-03 5.16e-03 2.38e-03 2.32e-03 2.22e-03
+ 32   row0-wide-nf  1.5e-02   0.62  -0.06      nan  12600  33120 |  0.0516  0.0096  0.0052  0.0024 |  3.2e-03  6.9e-03 |  0.0859  0.0011 |  0.0091  0.0024  polar
+#   per-row tangential max, rows 0..5: 8.17e-02 1.22e-02 4.37e-03 2.05e-03 1.88e-03 1.85e-03
+ 32   row0-wide-nf  1.5e-02   0.62  -0.06      nan  12600  33120 |  0.0817  0.0122  0.0044  0.0022 |  3.7e-03  8.6e-03 |  0.0859  0.0011 |  0.0077  0.0022  tilt30
+#   spectral proxy sigma_max = 40.4226, ratio to two-point 1.090
+#   per-row tangential max, rows 0..5: 3.49e-02 7.40e-03 4.18e-03 2.36e-03 2.32e-03 2.22e-03
+ 32 row0-w3-qall-fe  3.0e-02   0.62  -0.07      nan  57384  58656 |  0.0349  0.0074  0.0042  0.0024 |  2.8e-03  5.8e-03 |  0.0497  0.0011 |  0.0113  0.0024  polar
+#   per-row tangential max, rows 0..5: 4.82e-02 9.28e-03 4.15e-03 2.08e-03 1.88e-03 1.85e-03
+ 32 row0-w3-qall-fe  3.0e-02   0.62  -0.07      nan  57384  58656 |  0.0482  0.0093  0.0042  0.0022 |  3.3e-03  7.5e-03 |  0.0497  0.0011 |  0.0113  0.0022  tilt30
+# --- seamG_reg_1-10-100-1000_mu1e4.log
+#   N=8: two-point link-midpoint offset at seam faces, max 0.199 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.308 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.240 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 8.3004, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.04e-01 3.36e-02 2.25e-02 8.49e-03 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2036  0.0336  0.0225  0.0085 |  3.9e-02  5.9e-02 |  0.2972  0.0178 |  0.0235  0.0362  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 3.01e-02 3.39e-02 3.09e-02 nan nan
+  8            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2338  0.0301  0.0339  0.0309 |  3.6e-02  5.6e-02 |  0.2972  0.0178 |  0.0339  0.0281  tilt30
+#   spectral proxy sigma_max = 9.7357, ratio to two-point 1.173
+#   per-row tangential max, rows 0..5: 5.29e-02 2.59e-02 1.23e-02 2.67e-03 nan nan
+  8   row0-wide-nf  1.2e-02   0.63  -0.07      nan   1944   7200 |  0.0529  0.0259  0.0123  0.0027 |  2.1e-02  2.6e-02 |  0.0222  0.0094 |  0.0325  0.0427  polar
+#   per-row tangential max, rows 0..5: 9.31e-02 2.59e-02 2.47e-02 2.55e-02 nan nan
+  8   row0-wide-nf  1.2e-02   0.63  -0.07      nan   1944   7200 |  0.0931  0.0259  0.0247  0.0255 |  2.4e-02  2.9e-02 |  0.0222  0.0094 |  0.0423  0.0312  tilt30
+#   spectral proxy sigma_max = 7.9655, ratio to two-point 0.960
+#   per-row tangential max, rows 0..5: 2.63e-02 1.70e-02 7.48e-03 4.08e-03 nan nan
+  8 row0-w3-qall-fe  3.5e-02   0.55  -0.08      nan   7368  12576 |  0.0263  0.0170  0.0075  0.0041 |  1.1e-02  1.3e-02 |  0.0216  0.0116 |  0.0144  0.0406  polar
+#   per-row tangential max, rows 0..5: 3.68e-02 1.55e-02 1.94e-02 2.69e-02 nan nan
+  8 row0-w3-qall-fe  3.5e-02   0.55  -0.08      nan   7368  12576 |  0.0368  0.0155  0.0194  0.0269 |  1.2e-02  1.4e-02 |  0.0216  0.0116 |  0.0301  0.0301  tilt30
+#   N=16: two-point link-midpoint offset at seam faces, max 0.217 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.327 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.282 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 17.4285, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.16e-01 9.64e-03 9.05e-03 7.99e-03 6.58e-03 4.89e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2159  0.0096  0.0090  0.0080 |  1.7e-02  4.0e-02 |  0.3250  0.0045 |  0.0112  0.0095  polar
+#   per-row tangential max, rows 0..5: 2.34e-01 8.25e-03 7.34e-03 8.02e-03 8.53e-03 8.59e-03
+ 16            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2342  0.0082  0.0073  0.0086 |  1.6e-02  3.8e-02 |  0.3250  0.0045 |  0.0130  0.0089  tilt30
+#   spectral proxy sigma_max = 19.5362, ratio to two-point 1.121
+#   per-row tangential max, rows 0..5: 2.63e-02 6.43e-03 6.35e-03 6.35e-03 6.58e-03 4.89e-03
+ 16   row0-wide-nf  5.5e-03   0.61  -0.07      nan   5496  15840 |  0.0263  0.0064  0.0063  0.0066 |  6.0e-03  7.6e-03 |  0.0149  0.0045 |  0.0198  0.0095  polar
+#   per-row tangential max, rows 0..5: 4.99e-02 7.34e-03 5.75e-03 6.91e-03 8.53e-03 8.59e-03
+ 16   row0-wide-nf  5.5e-03   0.61  -0.07      nan   5496  15840 |  0.0499  0.0073  0.0058  0.0086 |  7.0e-03  9.9e-03 |  0.0149  0.0045 |  0.0209  0.0089  tilt30
+#   spectral proxy sigma_max = 17.7198, ratio to two-point 1.017
+#   per-row tangential max, rows 0..5: 2.28e-02 1.14e-02 4.00e-03 5.02e-03 6.42e-03 4.89e-03
+ 16 row0-w3-qall-fe  1.5e-02   0.55  -0.07      nan  23784  27936 |  0.0228  0.0114  0.0040  0.0064 |  4.9e-03  6.6e-03 |  0.0157  0.0045 |  0.0138  0.0095  polar
+#   per-row tangential max, rows 0..5: 3.09e-02 1.45e-02 3.85e-03 6.57e-03 8.43e-03 8.59e-03
+ 16 row0-w3-qall-fe  1.5e-02   0.55  -0.07      nan  23784  27936 |  0.0309  0.0145  0.0038  0.0086 |  5.0e-03  6.9e-03 |  0.0157  0.0045 |  0.0146  0.0090  tilt30
+#   N=32: two-point link-midpoint offset at seam faces, max 0.226 cells
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.352 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 10.0, 100.0, 1000.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.533 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 37.0708, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.31e-01 2.44e-03 2.43e-03 2.39e-03 2.32e-03 2.22e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2311  0.0024  0.0024  0.0024 |  7.9e-03  2.9e-02 |  0.3392  0.0011 |  0.0055  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.39e-01 2.39e-03 2.16e-03 1.99e-03 1.88e-03 1.85e-03
+ 32            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2394  0.0024  0.0022  0.0022 |  7.5e-03  2.8e-02 |  0.3392  0.0011 |  0.0057  0.0022  tilt30
+#   spectral proxy sigma_max = 39.7705, ratio to two-point 1.073
+#   per-row tangential max, rows 0..5: 1.29e-02 3.47e-03 2.37e-03 2.32e-03 2.32e-03 2.22e-03
+ 32   row0-wide-nf  3.2e-03   0.60  -0.08      nan  12600  33120 |  0.0129  0.0035  0.0024  0.0023 |  1.8e-03  2.5e-03 |  0.0162  0.0011 |  0.0103  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.63e-02 4.14e-03 1.92e-03 1.98e-03 1.88e-03 1.85e-03
+ 32   row0-wide-nf  3.2e-03   0.60  -0.08      nan  12600  33120 |  0.0263  0.0041  0.0019  0.0022 |  2.3e-03  4.0e-03 |  0.0162  0.0011 |  0.0105  0.0022  tilt30
+#   spectral proxy sigma_max = 41.9655, ratio to two-point 1.132
+#   per-row tangential max, rows 0..5: 1.37e-02 7.38e-03 4.44e-03 2.89e-03 2.32e-03 2.22e-03
+ 32 row0-w3-qall-fe  1.2e-02   0.62  -0.10      nan  57384  58656 |  0.0137  0.0074  0.0044  0.0029 |  2.1e-03  3.1e-03 |  0.0224  0.0022 |  0.0151  0.0024  polar
+#   per-row tangential max, rows 0..5: 2.16e-02 9.37e-03 4.45e-03 2.87e-03 1.90e-03 1.85e-03
+ 32 row0-w3-qall-fe  1.2e-02   0.62  -0.10      nan  57384  58656 |  0.0216  0.0094  0.0045  0.0029 |  2.7e-03  4.8e-03 |  0.0224  0.0022 |  0.0146  0.0022  tilt30
+# --- seamG_reg_1-3-10-30_mu1e3_N64.log
+#   N=64: two-point link-midpoint offset at seam faces, max 0.231 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.325 cells (two-point seam faces: see 2pt row)
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=1000.0
+#   deposit-point offset max over modified faces: 0.441 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 77.9574, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.52e-01 6.21e-04 6.13e-04 6.10e-04 6.09e-04 6.07e-04
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2518  0.0006  0.0006  0.0006 |  3.8e-03  2.1e-02 |  0.3464  0.0003 |  0.0027  0.0006  polar
+#   per-row tangential max, rows 0..5: 2.42e-01 6.57e-04 6.16e-04 5.81e-04 5.52e-04 5.27e-04
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2415  0.0007  0.0006  0.0006 |  3.6e-03  2.0e-02 |  0.3464  0.0003 |  0.0027  0.0006  tilt30
+#   spectral proxy sigma_max = 79.3915, ratio to two-point 1.018
+#   per-row tangential max, rows 0..5: 4.23e-02 7.09e-03 4.58e-03 1.28e-03 6.09e-04 6.07e-04
+ 64   row0-wide-nf  1.2e-03   0.58  -0.05      nan  26808  67680 |  0.0423  0.0071  0.0046  0.0013 |  1.5e-03  5.4e-03 |  0.0623  0.0011 |  0.0045  0.0006  polar
+#   per-row tangential max, rows 0..5: 5.71e-02 8.91e-03 4.26e-03 1.23e-03 5.52e-04 5.27e-04
+ 64   row0-wide-nf  1.2e-03   0.58  -0.05      nan  26808  67680 |  0.0571  0.0089  0.0043  0.0012 |  1.6e-03  6.3e-03 |  0.0623  0.0011 |  0.0045  0.0006  tilt30
+#   spectral proxy sigma_max = 80.5554, ratio to two-point 1.033
+#   per-row tangential max, rows 0..5: 4.69e-02 1.86e-02 1.22e-02 5.22e-03 1.02e-03 6.07e-04
+ 64 row0-w3-qall-fe  3.5e-03   0.59  -0.07      nan 124584 120096 |  0.0469  0.0186  0.0122  0.0052 |  1.9e-03  6.1e-03 |  0.0664  0.0055 |  0.0067  0.0006  polar
+#   per-row tangential max, rows 0..5: 6.26e-02 1.90e-02 1.40e-02 4.71e-03 1.10e-03 5.27e-04
+ 64 row0-w3-qall-fe  3.5e-03   0.59  -0.07      nan 124584 120096 |  0.0626  0.0190  0.0140  0.0047 |  2.0e-03  6.9e-03 |  0.0664  0.0055 |  0.0065  0.0006  tilt30
+# --- seamG_reg_1-3-10-30_mu1e4_N64.log
+#   N=64: two-point link-midpoint offset at seam faces, max 0.231 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=10000.0
+#   deposit-point offset max over modified faces: 0.334 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 77.9574, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.52e-01 6.21e-04 6.13e-04 6.10e-04 6.09e-04 6.07e-04
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2518  0.0006  0.0006  0.0006 |  3.8e-03  2.1e-02 |  0.3464  0.0003 |  0.0027  0.0006  polar
+#   per-row tangential max, rows 0..5: 2.42e-01 6.57e-04 6.16e-04 5.81e-04 5.52e-04 5.27e-04
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2415  0.0007  0.0006  0.0006 |  3.6e-03  2.0e-02 |  0.3464  0.0003 |  0.0027  0.0006  tilt30
+#   spectral proxy sigma_max = 79.9259, ratio to two-point 1.025
+#   per-row tangential max, rows 0..5: 6.80e-03 1.67e-03 1.34e-03 1.07e-03 6.09e-04 6.07e-04
+ 64   row0-wide-nf  1.7e-04   0.59  -0.07      nan  26808  67680 |  0.0068  0.0017  0.0013  0.0011 |  5.8e-04  1.1e-03 |  0.0200  0.0007 |  0.0057  0.0006  polar
+#   per-row tangential max, rows 0..5: 1.52e-02 2.43e-03 1.36e-03 9.12e-04 5.52e-04 5.27e-04
+ 64   row0-wide-nf  1.7e-04   0.59  -0.07      nan  26808  67680 |  0.0152  0.0024  0.0014  0.0009 |  7.2e-04  1.9e-03 |  0.0200  0.0007 |  0.0057  0.0006  tilt30
+# --- seamG_reg_1-3-10-30_mu1e5_N64.log
+#   N=64: two-point link-midpoint offset at seam faces, max 0.231 cells
+#   regularised solve: REG=[1.0, 3.0, 10.0, 30.0], MU=100000.0
+#   deposit-point offset max over modified faces: 0.350 cells (two-point seam faces: see 2pt row)
+#   spectral proxy sigma_max = 77.9574, ratio to two-point 1.000
+#   per-row tangential max, rows 0..5: 2.52e-01 6.21e-04 6.13e-04 6.10e-04 6.09e-04 6.07e-04
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2518  0.0006  0.0006  0.0006 |  3.8e-03  2.1e-02 |  0.3464  0.0003 |  0.0027  0.0006  polar
+#   per-row tangential max, rows 0..5: 2.42e-01 6.57e-04 6.16e-04 5.81e-04 5.52e-04 5.27e-04
+ 64            2pt  0.0e+00   0.50   0.50      nan      0      0 |  0.2415  0.0007  0.0006  0.0006 |  3.6e-03  2.0e-02 |  0.3464  0.0003 |  0.0027  0.0006  tilt30
+#   spectral proxy sigma_max = 79.9166, ratio to two-point 1.025
+#   per-row tangential max, rows 0..5: 6.06e-03 5.97e-04 6.36e-04 6.35e-04 6.09e-04 6.07e-04
+ 64   row0-wide-nf  4.3e-05   0.59  -0.07      nan  26808  67680 |  0.0061  0.0006  0.0006  0.0006 |  4.4e-04  7.6e-04 |  0.0057  0.0003 |  0.0058  0.0006  polar
+#   per-row tangential max, rows 0..5: 1.28e-02 9.09e-04 7.53e-04 6.33e-04 5.52e-04 5.27e-04
+ 64   row0-wide-nf  4.3e-05   0.59  -0.07      nan  26808  67680 |  0.0128  0.0009  0.0008  0.0006 |  5.7e-04  1.3e-03 |  0.0057  0.0003 |  0.0058  0.0006  tilt30
+
+# ---------------------------------------------------------------------------------------------------------------
+reproduce: cd scripts/geometry && CANDS=<list> [SOLVER=lsqr|direct] [BOUND=1.5] [SVD=0] python seam_G_candidates.py 8 16 32 [64]  (SPEC=1 adds the spectral-proxy lines and SVD=1 the sig_min column, both off by default; REG/MU select the regularised solve, used only in section G)
+  (numpy 2.5.5, scipy 1.18.1, python 3.12.16; N = 8/16/32 about 9 min for the five candidates of section A with 8 threads, N = 64 about 15 min);
+  the numbers are those of the last commit that modifies this file: git log -1 --format=%H -- results/geometry/seam_G_candidates.txt
+candidates: 2pt = two-point central flux (w = 1/2, 1/2); row0-wide-nf = weights of every face touching row 0 unknown on a two-ring stencil,
+  constraints (i) sum_c w_fc = 1 and (iii) tangential block of sum_f w_fc l_f n_f (x) (x_R - x_L) = V_c I in every touched cell; row0-w3-q2 /
+  row0-w3-qall = three-ring stencil, (i), (iii) and exactness on the six quadratic forms x^T Q x for rows <= 2 / for every touched cell;
+  row0-w3-qall-fe = qall plus (ii) sum_c w_fc (x_c - x_f) tangential = 0 (face velocity linear-exact at the face midpoint); row0-w4-qall = four rings;
+  gridline-cubic/lin = closed form, face velocity = average of the two one-sided two-point interpolations between the adjacent cell and the ghost on
+  the continuation of its own grid line (cubic or linear Lagrange along the neighbour's edge row), w = 1/4, 1/4 plus 1/4 x ghost weights each side.
+  The pair jump (psi_R - psi_L) is fixed in every candidate (the planetary-AAM budget telescopes to it).
+objective: minimum-norm change from the two-point weights (lsqr on the row-normalised system, empty rows floored at 1e-3 of the largest row norm,
+  NOT dropped; the "direct" solve is the ridge-regularised normal equations and breaks down at N >= 16); with BOUND set, bounded least squares
+  (scipy lsq_linear, trf) with |w| <= BOUND.  feas = ||A w - b|| / ||b|| on the normalised system; the "constraint residual" lines give max |A w - b|
+  on the unnormalised rows (tensor rows are O(h^2) in size).
+columns: |e|t = tangential part of V^-1 G^T dpsi - grad psi per unit max_c |grad psi_c| = Omega a, max over row 0 / 1 / 2 / rows >= 3, polar axis and
+  an axis tilted 30 deg about x; L1 = sum V |e|t / sum V, L2 likewise; |E| = tangential norm of the error tensor on linear functions (chapter 02);
+  rad = the radial part n_f . x_c of the deposited force (O(h), projected out by any solver, reported for completeness); wmax/wmin over all
+  modified weights; sig_min not computed by this script (svds fails on the rank-deficient system; see the quoted sigma_min+ values in the footer); deposit-point offset = max over modified faces of |sum_c w_fc x_c - x_f| / h in cells.
+earlier runs (not reproduced here, kept in aam/aambench/logs on the author's host): unscaled direct solve (seamG_d_unscaled.log) gave the same
+  N = 8 rows and wmax 2.52 / 6.23 at N = 16 / 32 for qall; a row-normalised solve without the floor diverged (weights 1e15) at N = 16.
+quoted (not this script): wave-pair spectral radius against the two-point flux (Jiheng Hu): the early-stopped bounded iterate at N = 16 gives
+  1.62 (reproduced exactly on snapy and native geometry; it also misses sum w = 1 by up to 1e-2), the loose N = 32 iterate 2.69; a near-optimal
+  ADMM iterate at N = 16 (cost 2.032e-2, KKT 1.5e-7, 1640 weights on the bound, deposit point 1.8 cells) gives 9.4 for a row-0 gain 5.3e-3 -> 3.8e-3;
+  the unconstrained minimiser at N = 16 needs |w| up to 18.7 (its spectral ratio was not measured) and at N = 32 up to 122; the N = 8 bounded
+  solution gives 3.25.  sigma_min+ of the unbounded three-ring quadratic constraint matrix (snapy #376 geometry, x^T x = 1 lift removed):
+  1.60e-3 at N = 8, 3.77e-5 at N = 16, with at least 600 further null directions at N = 16 (quoted, Jiheng Hu).
+  Scope check (Tianhao Le): the iteration-zero iterates do not demonstrate second-order convergence nor an asymptotic floor; the deposit offsets
+  in cell units do not decay; the 1-D obstruction does not transfer to the gnomonic seam without a derivation.
+quoted (not this script): on snapy's own #376 panel geometry Jiheng Hu reproduced the two-point rows to four digits and the N = 8 qall row, found
+  the three-ring exact system consistent at N = 8 and inconsistent from N = 16 (converged residual 3.5e-3, an O(1) tangential error on row 4 at the
+  edge of the stencil band, weights -73..+93 at N = 32), and measured the spectral radius of the linear wave pair built on G: x5.4 (N = 8) and x64
+  (N = 16) for qall against the two-point flux, x406 with (ii) (thread p1796285048883329, 2026-12-03).  Tianhao Le's 1-D metric-jump model:
+  compact (i)+(ii)+(iii) infeasible with an h-independent floor; on the 2-D gnomonic seam the leading invariants vanish by mirror symmetry.

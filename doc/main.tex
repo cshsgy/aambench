@@ -1,14 +1,19 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,bm}
-\usepackage{booktabs,graphicx,hyperref,siunitx}
+\usepackage{booktabs,graphicx,siunitx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
 \newcommand{\derived}{\textbf{[derived]}}\newcommand{\measured}{\textbf{[measured]}}
 \newcommand{\hyp}{\textbf{[hypothesis]}}
 \title{aambench: axial angular momentum on the cubed sphere}
-\author{athena-snap group}
+\author{Sihe Chen, Cheng Li, Jiheng Hu, Zoey Hu, Linfeng Li, Isaac Malsky, Tianhao (TBD), Xinyue Wang, Xi Zhang, Jiachen (TBD); affiliations in doc/aas/main.tex}
 \date{\today}
-\begin{document}\maketitle\tableofcontents
+\begin{document}\maketitle
+\input{chapters/abstract}
+\tableofcontents
+\input{chapters/intro}
 \input{chapters/00_conventions}
 \input{chapters/01_continuous}
 \input{chapters/02_discrete_pinning}
@@ -16,4 +21,6 @@
 \input{chapters/04_budget}
 \input{chapters/05_energy}
 \input{chapters/06_open}
+\bibliographystyle{plainnat}
+\bibliography{refs}
 \end{document}
