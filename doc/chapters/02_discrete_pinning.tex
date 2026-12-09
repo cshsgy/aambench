@@ -2,7 +2,7 @@
 \label{sec:pinning}
 
 \paragraph{Setting.} A finite-volume grid with cells $c$ of volume $V_c>0$ and faces $f$; $\bm v_c\in\mathbb R^3$ the
-cell velocity (every cell vector in this chapter is a vector of $\mathbb R^3$ attached to the cell centre, not a
+cell velocity (every cell vector in this section is a vector of $\mathbb R^3$ attached to the cell centre, not a
 tangential vector; the lemma therefore pins all three components of $C\bm K$), $\bm K_c$ the solid-body velocity
 $\hat{\bm z}\times\bm x_c$ (so $|\bm K_c|=s_c$), $\psi_c=\Omega s_c^2$ the planetary AAM per unit mass at the centre.
 $G$ is a linear map from cell velocities to face mass fluxes, $(G\bm v)_f=\sum_c \bm g_{fc}\cdot\bm v_c$ (mass flux
@@ -161,7 +161,7 @@ clearly convergent: $9.8\times10^{-4},2.4\times10^{-5},4.6\times10^{-5},2.0\time
 $1.7\times10^{-3},4.1\times10^{-4},1.2\times10^{-4},3.2\times10^{-5}$ for the six-point flux with linear ghosts (cubic
 ghosts $6$--$13\,\%$ lower), $N=8$--$64$. Xinyue's check on the same operators (review of PR~1; two-point flux, $N=16$ and $64$)
 gave the two-point values above. So the pinned force fails (c) by a seam-local defect of $O(1)$ amplitude, mostly a
-couple across the seam, whose net force and first moment over the pair of seam rows are $O(h^2)$ (the order of an $O(1)$ couple, and dependent on $G$; see the last paragraph of this chapter) and no
+couple across the seam, whose net force and first moment over the pair of seam rows are $O(h^2)$ (the order of an $O(1)$ couple, and dependent on $G$; see the paragraph beginning `What this means' after the moment table below) and no
 net AAM on the polar axis (on the tilted axis at most $2\times10^{-3}$ in the table's unit, order unresolved); a global
 closure can hide it in a budget while the local field stays wrong.
 
@@ -190,7 +190,7 @@ deposited by one seam's faces are the same for every kernel that keeps the weigh
 not to $O(h^3)$: the $h^3$ above is the ghost forms' own deviation from an exactly admissible kernel), those moments are
 $O(h)$, and the moments of $V\bm e$ over a strip depend on $G$. They do not bound the pointwise size of the defect and say
 nothing about its zero-moment part. \hyp\ Whether a compact re-weighting exists that removes the row-0 defect is therefore
-open on this evidence; the moments do not forbid it (the re-weighting experiments at the end of this chapter test it).
+open on this evidence; the moments do not forbid it (the re-weighting experiments at the end of this section test it).
 The measured fact is only that the six-point flux moves part of the defect from row 0 into row 1 (row-1 max
 $0.045$--$0.067$, Section~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
 
