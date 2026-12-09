@@ -9,8 +9,8 @@
 \newcommand{\tablecaption}[1]{\caption{#1}}
 \newcommand{\tablehead}[1]{\def\dthead{#1}}
 \newcommand{\colhead}[1]{#1}
-\def\startdata{\begin{tabular}{\dtcols}\toprule\dthead\\\midrule}
-\def\enddata{\bottomrule\end{tabular}}
+\def\startdata{\begingroup\edef\dtbegin{\noexpand\begin{tabular}{\dtcols}}\dtbegin\toprule\dthead\\\midrule}
+\def\enddata{\bottomrule\end{tabular}\endgroup}
 \newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
 \newcommand{\derived}{\textbf{[derived]}}\newcommand{\measured}{\textbf{[measured]}}
 \newcommand{\hyp}{\textbf{[hypothesis]}}
