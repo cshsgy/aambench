@@ -24,9 +24,11 @@ jump into the mirror cell, while the \texttt{sten 2} rows of \texttt{seam\_pin\_
 (Section~\ref{sec:pinning}) deposit it through the ghost interpolation along the neighbour's edge, the panel-local form
 snapy uses. Rows~1 and inward coincide; row 0 differs: max 0.2039 vs 0.2044 at $N=8$ and equal to three digits from
 $N=16$; rms 0.0906 vs 0.1020 at $N=8$ and 0.0873 vs 0.0893 at $N=16$, equal to three digits from $N=32$. The table
-above reports the mirror-cell form. Wider linear-exact seam stencil
-(\texttt{seam\_pin\_reweight.py}, \texttt{results/geometry/seam\_pin\_reweight.txt}): row-0 0.28 ($0.276$--$0.285$ at
-$N=8$--$32$), row-1 0.14, the defect moves into row 1.
+above reports the mirror-cell form. A wider seam stencil whose face-velocity interpolation is linear-exact (least-squares weights over the own cell,
+the mirror neighbour and their along-seam neighbours; \texttt{seam\_pin\_reweight.py},
+\texttt{results/geometry/seam\_pin\_reweight.txt}; this is not the linear exactness of $V^{-1}G^Td$ of
+Section~\ref{sec:pinning}) makes the defect worse: row-0 max 0.28 ($0.276$--$0.285$ at $N=8$--$32$, against
+$0.204$--$0.231$) and row-1 max 0.14 (against $0.034$--$0.0025$).
 
 \paragraph{Six-point central flux.}\measured\ (\texttt{seam\_pin6.py}, \texttt{results/geometry/seam\_pin\_6pt.txt}):
 with the cp5-central face weights (the central part of snapy's weno5 velocity reconstruction with
