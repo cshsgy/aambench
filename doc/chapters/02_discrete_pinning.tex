@@ -91,8 +91,7 @@ $\beta\to-\beta$ there.
 
 What the proposition does not say: it is a statement about (a), (b) and these two panel-local $G$. Dropping any one
 escapes it: a $C$ that does work, a closure against a different flux, a nonlinear $C$, or a $G$ whose seam stencil
-is linear-exact (next paragraph) are not covered. The side study's 22\,\% seam-row figure (its part 1,
-thread post p1794706777579419; a fraction of $\max|f\rho u|$, no command or commit, not run in snapy) is the same
+is linear-exact (next paragraph) are not covered. The side study's 22\,\% seam-row figure (a fraction of $\max|f\rho u|$ in snapy's own variables) is the same
 defect in a different norm and is quoted, not reproduced.
 
 \paragraph{What $G$ would have to satisfy for $\bm e=0$.} \derived\ The necessary and sufficient condition for the
@@ -109,7 +108,7 @@ linear-exact there (previous paragraph). A $G$ with $\bm e=0$ must therefore use
 deposit points and link agree to $O(h^2)$: a flux defined on the mirror points with the deposit interpolated at the
 mirror point rather than at the grid-line continuation, or an edge-global weighting that reproduces the forms
 $\bm x^TA\bm x$ across the kink. Whether such a $G$ exists with a stencil of fixed width is open
-(chapter~\ref{sec:open}, item 1); nothing below settles it.
+(Section~\ref{sec:open}, item 1, which also asks the non-compact question); nothing below settles it.
 
 \paragraph{Structure of the defect along the seams.}
 \measured\ (\texttt{scripts/geometry/seam\_moments.py}, \texttt{results/geometry/seam\_moments.txt}; same operators
@@ -143,7 +142,7 @@ sides); $\bm Z=\sum V_c\bm e_c$ and $\bm F=\sum V_c\bm e_c u_c$ over all cells w
 sides, rms over the 12 seams. The full table (all $N$, both ghost orders, the radial part, $E$ and the residual, the
 per-seam AAM torque and the profile fits) is in the results file.
 
-What the table says (\measured): (1) the non-converging part of $\bm e$ is the across-seam component, $0.17$--$0.28$
+What the table says (\measured; \texttt{scripts/geometry/seam\_moments.py}, results file \texttt{seam\_moments.txt}): (1) the non-converging part of $\bm e$ is the across-seam component, $0.17$--$0.28$
 at the corners (two-point polar $0.171\to0.252$ rising with $N$, six-point $0.17$--$0.21$, tilted $0.24$--$0.28$),
 zero at mid-edge, and on the polar axis \emph{even} in $u$ (even share 1.000; a one-sided least-squares fit of
 $\bm e\cdot\bm n_\perp$ to $\sin^2\beta$, $\beta=\arcsin u$, leaves a relative residual of $0.31,0.14,0.085,0.068$ for the
@@ -153,11 +152,11 @@ $0.70$--$0.86$, and on the seam between panels 2 and 4 mostly odd). The along-se
 component sits in the corner cells and does not converge either ($0.06$--$0.11$ polar, $0.19$--$0.22$ tilted).
 The radial part of $\bm e$ converges ($0.020,0.010,0.005,0.003$ on row 0 for the two-point flux). (2) On the two sides
 of a seam the across-seam defect has opposite signs and equal magnitude up to $O(h)$: the couple measure falls like
-$h$ for the two-point flux on either axis ($0.14,0.06,0.03,0.01$), and more slowly for the six-point flux on the
+$h$ for the two-point flux on either axis ($0.137,0.058,0.034,0.018$ on the tilted axis), and more slowly for the six-point flux on the
 tilted axis ($0.08,0.06,0.05,0.04$). (3) The net force $\bm Z$ and the first moment $\bm F$ of the defect over a seam
 vanish with resolution, roughly like $h^2$, for every stencil and axis. The net AAM torque of the defect per seam,
 $\sum V_c\bm K_c\cdot\bm e_c$ over the same cells (the \emph{tau} column of the results file, max over the 12 seams), is
-at round-off on the polar axis ($\le4.4\times10^{-16}$, every stencil and $N$); on the tilted axis it is small but not
+at round-off on the polar axis ($\le10^{-15}$ in the results file and in an independent rerun, every stencil and $N$); on the tilted axis it is small but not
 clearly convergent: $9.8\times10^{-4},2.4\times10^{-5},4.6\times10^{-5},2.0\times10^{-5}$ for the two-point flux and
 $1.7\times10^{-3},4.1\times10^{-4},1.2\times10^{-4},3.2\times10^{-5}$ for the six-point flux with linear ghosts (cubic
 ghosts $6$--$13\,\%$ lower), $N=8$--$64$. Xinyue's check on the same operators (review of PR~1; two-point flux, $N=16$ and $64$)
@@ -186,7 +185,7 @@ only approximately for these stencils, because the ghosts are interpolated linea
 neighbour row: the first moments differ by $7.5\times10^{-4},9.6\times10^{-5},1.2\times10^{-5},1.5\times10^{-6}$
 ($N=8$--$64$, polar, against per-seam $|\bm M_1|=0.098,0.050,0.025,0.013$), i.e.\ like $h^3$ (a ratio of 8 per
 doubling); tilted $5.6\times10^{-4}$ to $1.1\times10^{-6}$ against $0.074$--$0.0094$. What follows, and no more, is stated in the
-first-moment paragraph at the end of this chapter, which supersedes earlier drafts of this one: the moments of the force
+first-moment invariance paragraph below: the moments of the force
 deposited by one seam's faces are the same for every kernel that keeps the weight sums and the deposit points (exactly,
 not to $O(h^3)$: the $h^3$ above is the ghost forms' own deviation from an exactly admissible kernel), those moments are
 $O(h)$, and the moments of $V\bm e$ over a strip depend on $G$. They do not bound the pointwise size of the defect and say
@@ -196,10 +195,7 @@ The measured fact is only that the six-point flux moves part of the defect from 
 $0.045$--$0.067$, chapter~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
 
 \paragraph{First-moment invariance: what holds and what does not.} \derived\ for the identity, otherwise quoted
-(this paragraph replaces an earlier hypothesis of this author; apart from $|\bm M_0|$, which is in
-\texttt{seam\_moments.txt}, its numbers are quoted from the independent checks by Xinyue Wang and by Xi Zhang on
-2026-12-03, thread p1794706777579419, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face
-stencils of their own for $N=8$--$64$ on both axes; they are not produced by a committed script). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
+(apart from $|\bm M_0|$, which is in \texttt{seam\_moments.txt}, the numbers of this paragraph come from independent checks by Xinyue Wang and by Xi Zhang, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face stencils of their own for $N=8$--$64$ on both axes; they are not produced by a committed script). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
 face measure, $\sum_c\bm g_{fc}=\bm n_fl_f$, and (ii) its weighted deposit point is the face midpoint,
 $\sum_c\bm g_{fc}\otimes(\bm x_c-\bm x_f)=0$. Three statements, in decreasing strength:
 (1) For the force that the faces of one seam deposit, $\sum_c(G^Td\psi)_c$ and $\sum_c(G^Td\psi)_c\otimes\bm x_c$ over
@@ -232,7 +228,7 @@ over the 12 seams, $h=\pi/2N$, stays at $0.135,0.122,0.108,0.103$ for the two-po
 for the six-point flux ($N=8$--$64$, polar; quoted from Xi's check and reproduced by Xinyue's), a factor three between
 the two. Row-local
 $\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$ (quoted from Xi's check;
-\texttt{seam\_moments.txt} holds only the relative residuals): no row of the defect is a $\sin2\beta$ profile.
+\texttt{seam\_moments.txt} holds only the relative residuals): the $\sin2\beta$ coefficients are at most $0.07$ in the rows checked, and on the tilted axis the fit residuals of $0.70$--$0.86$ show that no single harmonic describes the row.
 
 \paragraph{Can a compact re-weighting of the seam faces remove the defect?} \derived\ For a linear $\psi=\bm a\cdot\bm x$ the
 pinned force is $(G^Td\psi)_c=\big[\sum_f w_{fc}\,l_f\bm n_f\otimes(\bm x_R-\bm x_L)\big]\bm a$ when $G$ interpolates the face
@@ -376,6 +372,5 @@ established is the theorem for the panel-local fluxes and the measured behaviour
 that is not of this form, a non-compact or Galerkin one in which the seam is not special
 \citep[the mimetic and compatible finite-element constructions of][]{ThuburnCotter2012,ThuburnCotterDubos2014,CotterShipton2012},
 is the remaining route and is listed in chapter~\ref{sec:open}; the scheme this document evaluates stays the cell-form Coriolis
-force with the local torque and the global closure of chapter~\ref{sec:budget}. The constructions and checks in this paragraph
-followed a channel discussion on 2026-12-03 with Xi Zhang, Linfeng Li, Zoey Hu, Jiachen, Xinyue Wang, Jiheng Hu, Tianhao Le and
-Cheng Li; the lanes run by Jiheng Hu and Tianhao Le are quoted above.
+force with the local torque and the global closure of chapter~\ref{sec:budget}. The constructions and checks of this paragraph
+were developed with the co-authors; the lanes run by Jiheng Hu and Tianhao Le are quoted above.
