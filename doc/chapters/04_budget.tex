@@ -130,7 +130,7 @@ stays near second order while \texttt{off} and \texttt{transport} reach 2.59 and
 end drift $+6.5\times10^{-8}$), \texttt{transport} stays at 1.9x (\measured).
 With the global closure of \#365 on top (\texttt{conserve-axial-momentum-closure: true}, same runs): the absolute AAM
 drift is at round-off, $2.4\times10^{-13}$ / $5.0\times10^{-13}$ / $7.5\times10^{-13}$ / $1.0\times10^{-12}$ by per-step maximum at
-C16/C32/C48/C64, and the $\phi$ error is within 0.4\% ($L^\infty$) and 1.01\% ($L^2$) of \texttt{full}'s ($L^\infty$ $2.098\times10^{-3}$ /
+C16/C32/C48/C64 (matching the mass round-off $\delta M/M$ of each run, Table~\ref{tab:w2}), and the $\phi$ error is within 0.4\% ($L^\infty$) and 1.01\% ($L^2$) of \texttt{full}'s ($L^\infty$ $2.098\times10^{-3}$ /
 $6.097\times10^{-4}$ / $2.599\times10^{-4}$ / $1.399\times10^{-4}$, at C64 within 0.04\% and 0.01\%; C48$\to$C64 orders 2.15 / 2.03, the same as
 \texttt{full}'s), so the uniform solid-body increment costs no accuracy on this flow
 (\measured; the C64 closure row was run on 2026-12-03 from a fresh CPU build of the same snapy commit, see the results README).
