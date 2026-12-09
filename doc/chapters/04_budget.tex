@@ -36,7 +36,7 @@ trend, and \texttt{full} with the global closure stays at round-off ($5\times10^
 \caption{Williamson-2 flow at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
 panel (\texttt{results/snapy/w2/}). (a) $L^\infty$ error of $\phi$ against the steady state, relative to $\phi_0$;
 the grey line is second order. (b) Largest absolute-AAM drift over the run, as a fraction of the initial AAM. \texttt{full} keeps that per-step maximum 80--281
-times below \texttt{off} (132--540 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution; the global closure (open markers) removes the
+times below \texttt{off} (132--540 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution (\texttt{off} at \texttt{interp\_order} 2, \texttt{full} at 4); the global closure (open markers) removes the
 drift to round-off at the same height error.}
 \label{fig:w2}\end{figure*}
 \begin{deluxetable*}{lrrrrrrrr}
