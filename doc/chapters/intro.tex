@@ -19,7 +19,10 @@ scheme can close its AAM budget while its local force field is wrong by a quarte
 The same section asks whether a compact re-weighting of the seam-face flux can remove the defect: it can lower it with bounded
 weights, make it first-order convergent over $N=8$--$64$ with a regularised linear-exact flux whose constraint weight grows as $N^2$, and remove it exactly only at $N=8$; beyond that the exact solves leave nonzero residuals and their least-squares
 substitutes are unusable as a face velocity, and the experiments neither reach second-order seam accuracy nor rule it out
-for the class.
+for the class. The defect is not a matter of formal order: the fourth-order multiblock finite-volume scheme of
+\citet{McCorquodale2015}, which reaches fourth-order solution accuracy on the cubed sphere with formally third-order
+truncation at the panel boundaries, leaves the same non-converging row-0 defect when its ghost fill and symmetric
+seam-face average are rebuilt in the testbed (Section~\ref{sec:seam}).
 
 The second half is about snapy, the GPU rewrite of the SNAP model \citep{LiChen2019SNAP} on the gnomonic cubed sphere \citep{Ronchi1996}. Section~\ref{sec:budget} writes the per-stage AAM change of the three modes
 \texttt{off}, \texttt{transport} and \texttt{full} as $R_c-D+T$, $R_c-D$ and $R_c$, with $R_c=\langle\bm m,\bm e\rangle_V$
