@@ -9,3 +9,4 @@
 *.synctex.gz
 doc/main.pdf
 __pycache__/
+doc/aas/main.pdf
