@@ -6,7 +6,7 @@ cell velocity (every cell vector in this chapter is a vector of $\mathbb R^3$ at
 tangential vector; the lemma therefore pins all three components of $C\bm K$), $\bm K_c$ the solid-body velocity
 $\hat{\bm z}\times\bm x_c$ (so $|\bm K_c|=s_c$), $\psi_c=\Omega s_c^2$ the planetary AAM per unit mass at the centre.
 $G$ is a linear map from cell velocities to face mass fluxes, $(G\bm v)_f=\sum_c \bm g_{fc}\cdot\bm v_c$ (mass flux
-through $f$ along the face normal $\bm n_f$, per unit density; the density is uniform below and drops out), and
+through $f$ along the face normal $\bm n_f$, per unit density; the density is uniform in this chapter. With a variable density the same statements hold with $V_c$ replaced by $V_c\rho_c$ in the inner product and in (b), and the pinned force below is unchanged), and
 $(d\psi)_f=\psi_{R(f)}-\psi_{L(f)}$ the jump of $\psi$ across $f$ in that direction. $G$ is \emph{compact} when
 $\bm g_{fc}\ne0$ only for cells within a fixed number of layers of $f$. $C$ is the discrete Coriolis operator,
 $(C\bm v)_c$ the force per unit mass on cell $c$; the inner product is $\langle\bm u,\bm w\rangle_V=\sum_c V_c\,
@@ -21,7 +21,7 @@ The right side is the planetary AAM carried through the faces by the mass flux $
 torque on the relative AAM equals minus that transport, the discrete form of $DL/Dt$ having no Coriolis part
 (chapter~\ref{sec:continuous}).
 \item[(c)] Consistency: $C\bm K$ is the cell-form Coriolis force on solid-body rotation, which on the sphere is
-$C\bm K=\nabla\psi$ at the cell centres ($-2\bm\Omega\times\bm K_c$ with the metric term).
+$C\bm K=\nabla\psi$ at the cell centres, with $\nabla$ the surface gradient, i.e.\ $C\bm K_c=\bm P_c(-2\bm\Omega\times\bm K_c)$ where $\bm P_c$ is the projector onto the tangent plane at $\bm x_c$ (the radial part it removes is the metric term).
 \end{enumerate}
 
 \begin{lemma}[pinning]\label{lem:pin}\derived\
@@ -29,14 +29,13 @@ Let $C$ be linear and satisfy (a) and (b). Then
 \[ C\bm K=V^{-1}G^{T}d\psi ,\quad\text{i.e.}\quad
    (C\bm K)_c=\frac{1}{V_c}\sum_f \bm g_{fc}\,(d\psi)_f . \]
 ($\psi=\Omega s^2$ already carries the rotation rate; the pinned force is linear in $\psi$ and no further factor of
-$\Omega$ appears. Earlier drafts wrote $\Omega V^{-1}G^Td\psi$, which is the same expression at the $\Omega=1$ of every
-script here but double-counts $\Omega$ otherwise.)
+$\Omega$ appears.)
 The force on solid-body rotation is fixed by the grid, $G$ and $\psi$ alone; $C$ has no freedom left on that state.
 \end{lemma}
 \begin{proof}
 (a) for the states $\bm v$, $\bm K$ and $\bm v+\bm K$ gives, by linearity of $C$,
 $\langle\bm v,C\bm K\rangle_V+\langle\bm K,C\bm v\rangle_V=0$: a zero-work operator is skew in the $V$-inner
-product. (b) is a statement about $\langle\bm K,C\bm v\rangle_V$, so
+product, the argument used for the energy-conserving Coriolis discretisations of \citet{ArakawaLamb1981} and of the C-grid schemes of \citet{Thuburn2009} and \citet{Ringler2010}. (b) is a statement about $\langle\bm K,C\bm v\rangle_V$, so
 \begin{align*} \langle\bm v,C\bm K\rangle_V&=\sum_f (G\bm v)_f(d\psi)_f\\
    &=\sum_f\sum_c (\bm g_{fc}\cdot\bm v_c)(d\psi)_f\\
    &=\sum_c \bm v_c\cdot\Big(\sum_f \bm g_{fc}(d\psi)_f\Big)\\
@@ -47,7 +46,7 @@ and (b) for all $\bm v$ are used.
 \end{proof}
 
 \paragraph{The defect.} Define $\bm e=V^{-1}G^T d\psi-\nabla\psi$ (cell by cell, $\nabla\psi$ the exact
-gradient at the cell centre). By the lemma, (c) can hold only if $\bm e=0$. $\bm e$ is a property of the grid
+surface gradient at the cell centre, a tangential vector of $\mathbb R^3$; the difference is taken component by component in $\mathbb R^3$). By the lemma, (c) can hold only if $\bm e=0$. $\bm e$ is a property of the grid
 and $G$ alone; chapter~\ref{sec:seam} and the table below measure it.
 
 \begin{proposition}[no consistent zero-work exact closure with the panel-local fluxes, $N=8$--$64$]\label{thm:imp}
