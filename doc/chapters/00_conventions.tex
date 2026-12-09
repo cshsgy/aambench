@@ -20,7 +20,9 @@ the L cell and $-1$ for the R cell. $G$ is the linear map from cell velocities (
 flux, $C$ the linear Coriolis operator, $\langle\cdot,\cdot\rangle_V$ the $V$-weighted inner product. Mode names
 follow snapy's \citep[the cubed-sphere, GPU successor of SNAP,][]{LiChen2019SNAP} \texttt{dynamics/conserve-axial-momentum} key: \texttt{off} (advective transport, cell Coriolis),
 \texttt{transport} (flux-form relative AAM and metric source, cell Coriolis) and \texttt{full} (\texttt{transport}
-plus the local torque of the dissipative mass flux); \texttt{closure} is the global solid-body increment of \#365.
+plus the local torque of the dissipative mass flux); \texttt{closure} is the global solid-body increment of \#365. snapy pull requests are cited by number: \#357
+(\url{https://github.com/chengcli/snapy/pull/357}, the flux-form AAM and its review discussion) and \#365
+(\url{https://github.com/chengcli/snapy/pull/365}, the global closure).
 
 \paragraph{Units of the numbers.} Geometry errors of the pinned force are per unit $\Omega a=\max_c|\nabla\psi_c|$
 (Sections~\ref{sec:pinning} and~\ref{sec:seam}); budget terms per unit $\Omega\sum_cV_ch_c|\bm v_c|$

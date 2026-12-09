@@ -15,7 +15,7 @@ $\mathcal L=\sum_cV_c(\bm a_c\cdot\bm m_c+h_c\psi_c)$ then has, within each stag
 \[ \texttt{off}=R_c-D+T,\quad \texttt{transport}=R_c-D,\quad \texttt{full}=R_c , \]
 for \texttt{off} (advective transport, cell Coriolis), \texttt{transport} (flux-form relative AAM, cell Coriolis) and
 \texttt{full} (\texttt{transport} plus the local torque $\bm K_c\,\mathrm{rate}(M^d)_c/s_c$ of the dissipative mass
-flux, variant C2 of the \#357 thread). The three lines are identities, not approximations: each follows by summing the
+flux, the form adopted in snapy \#357). The three lines are identities, not approximations: each follows by summing the
 mode's cell tendencies against $\bm a_c$ and $\psi_c$ and using the telescoping of $\mathrm{rate}$. Moreover, by the
 same telescoping, $\sum_cV_c\,\mathrm{rate}(M^c)_c=-\sum_f(G\bm m)_f(d\psi)_f=-\langle\bm m,V^{-1}G^Td\psi\rangle_V$, so
 \[ R_c=\langle\bm m,\bm e\rangle_V \]
@@ -133,12 +133,12 @@ The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy
 8\,min\,45\,s) passes with identical figures on every arm above round-off except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6; different
 device noise); the round-off arms differ in the last digits (e.g.\ arm (a) \texttt{transport} 9.5e-16 vs 1.5e-15), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
-\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}, Table~\ref{tab:w2}; \texttt{w2\_convergence.py} in \texttt{scripts/snapy/},
+\paragraph{W2 convergence to 62 days (CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}, Table~\ref{tab:w2}; \texttt{w2\_convergence.py} in \texttt{scripts/snapy/},
 \texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$, $\phi_0=2.94\times10^4$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with
-\texttt{interp\_order: 4}). Every figure reproduces the thread's gap-3 rows (Jiheng, 11-14, measured on
-\texttt{xiz/full-on-357 1be61abd}; copied to \texttt{results/snapy/w2/thread\_gap3\_rows.txt}) to the printed digits. $L^\infty$ error of $\phi$ against the steady state,
+\texttt{interp\_order: 4}). Every figure reproduces the C16--C48 rows posted by J.~Hu in the \#357 discussion on 2026-11-14 (measured on the branch
+\texttt{xiz/full-on-357} at \texttt{1be61abd}; copied to \texttt{results/snapy/w2/thread\_gap3\_rows.txt}) to the printed digits. $L^\infty$ error of $\phi$ against the steady state,
 relative to $\phi_0$: \texttt{off} $7.361\times10^{-3}$ / $1.453\times10^{-3}$ / $5.214\times10^{-4}$ (orders 2.34, 2.53);
 \texttt{transport} $5.363\times10^{-3}$ / $1.114\times10^{-3}$ / $4.204\times10^{-4}$ (2.27, 2.40);
 \texttt{full} $2.106\times10^{-3}$ / $6.091\times10^{-4}$ / $2.598\times10^{-4}$ (1.79, 2.10; $L^2$ 1.91, 2.02),
@@ -146,8 +146,8 @@ i.e.\ \texttt{full} stays below \texttt{off} at every tested resolution (0.29, 0
 Absolute AAM drift at 62 d, $\texttt{off}/\texttt{full}$: 132x / 271x / 414x by end value and 80x / 146x / 215x by
 per-step maximum (\texttt{full} end drift $+2.2\times10^{-5}$, $+1.1\times10^{-6}$, $+2.1\times10^{-7}$, no sign
 change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. Mass is conserved to $1.0\times10^{-12}$ or better (C16--C64); all
-runs finite; wall time 53--245 s per run on 12 CPU threads (snapy sha, command and norms in \texttt{results/snapy/w2/README.md}). \hyp\ (from the thread, untested here): the
-second-order behaviour of \texttt{full} comes from the C2-type local torque it shares with the testbed scheme, not
+runs finite; wall time 53--245 s per run on 12 CPU threads (snapy sha, command and norms in \texttt{results/snapy/w2/README.md}). \hyp\ (from the \#357 discussion, untested here): the
+second-order behaviour of \texttt{full} comes from the local torque it shares with the testbed scheme, not
 from the cubic ghost rule, since \texttt{transport} with the same ghosts keeps order 2.3--2.4.
 A C64 row (same runs, \texttt{OMP\_NUM\_THREADS=16}, 16{,}567 steps, 249--391 s; the \texttt{closure} C64 row, run separately, 482 s) extends the ladder:
 $L^\infty$ \texttt{off} $2.476\times10^{-4}$, \texttt{transport} $2.062\times10^{-4}$, \texttt{full}

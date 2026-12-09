@@ -18,7 +18,7 @@ $N$ & row-0 max & row-0 rms & row-1 max & interior max\\\midrule
 Row 0 does not converge; interior is second order. Across a seam the neighbour centre is the exact mirror of the
 own centre (offset $\le 2\times10^{-14}$ cell); relative to the continuation of the own grid line it is offset by
 $\tfrac12\sin 2\beta$ cells (max 0.40/0.43/0.45/0.46 at $N=8\ldots64$), zero at mid-edge, largest at the corners.
-Agrees with Jiheng's check on snapy main \texttt{cbf86830}. Two forms of the two-point flux appear in the results
+The mirror and grid-line offsets agree with a check by J.~Hu on snapy \texttt{cbf86830} (quoted). Two forms of the two-point flux appear in the results
 files: \texttt{seam\_pin.py} (the table above, \texttt{seam\_pin\_2pt.txt}) deposits the neighbour half of a seam-face
 jump into the mirror cell, while the \texttt{sten 2} rows of \texttt{seam\_pin\_6pt.txt} and \texttt{seam\_moments.py}
 (Section~\ref{sec:pinning}) deposit it through the ghost interpolation along the neighbour's edge, the panel-local form
@@ -38,6 +38,6 @@ $0.006$--$0.007$ and stays there (0.024/0.011/0.0064/0.0074), the interior conve
 (0.012/0.0032/0.0008/0.0002). Linear and cubic panel-edge ghosts differ by under 10\% in row 0 for $N\ge16$
 ($+24\%$ at $N=8$), by at most 6\% in row 2 ($+6.0\%$, $-5.3\%$, $+0.5\%$, $0$ at $N=8\ldots64$) and not at all in
 the interior (rows $\ge3$). So the wider stencil spreads the non-converging defect into row 1 and does not remove it,
-and the ghost order is not the cause. This agrees with the side study (linear or cubic alike). Jiheng's five-point
-row-0 0.18--0.21 is numerically close, but the norms differ (max over the row here, a fraction of $\max|f\rho u|$
+and the ghost order is not the cause. This agrees with the side study (linear or cubic alike). J.~Hu's five-point
+row-0 value of 0.18--0.21 (quoted) is numerically close, but the norms differ (max over the row here, a fraction of $\max|f\rho u|$
 there), so the agreement in value is not a like-for-like check.
