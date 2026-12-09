@@ -11,7 +11,7 @@ pointwise) and $\dot{\bm m}^{\rm cell}_c$ the advective (cell-form) momentum tra
 \begin{align*} R_c&=\sum_c V_c\big(\bm a_c\cdot\bm F^{\rm cor}_c-\mathrm{rate}(M^c)_c\big),\\
    D&=\sum_c V_c\,\mathrm{rate}(M^d)_c,\qquad T=\sum_c V_c\,\bm a_c\cdot\dot{\bm m}^{\rm cell}_c , \end{align*}
 the flux-form relative AAM transport contributing exactly zero to $T$ by construction. The total AAM
-$\mathcal L=\sum_cV_c(\bm a_c\cdot\bm m_c+h_c\psi_c)$ then changes per stage, with no pressure gradient, by
+$\mathcal L=\sum_cV_c(\bm a_c\cdot\bm m_c+h_c\psi_c)$ then has, within each stage and with no pressure gradient, the rate $d\mathcal L/dt$ equal to
 \[ \texttt{off}=R_c-D+T,\quad \texttt{transport}=R_c-D,\quad \texttt{full}=R_c , \]
 for \texttt{off} (advective transport, cell Coriolis), \texttt{transport} (flux-form relative AAM, cell Coriolis) and
 \texttt{full} (\texttt{transport} plus the local torque $\bm K_c\,\mathrm{rate}(M^d)_c/s_c$ of the dissipative mass
@@ -24,7 +24,7 @@ cannot remove is the projection of the momentum field onto the seam defect, whic
 about an axis in a mirror plane of the cube: the seam defect is even under reflection in that plane (the grid and $\psi$ are invariant under it) while the zonal flow about the axis is odd (a reflection $P$ gives $P(\hat{\bm\Omega}\times\bm x)=-\hat{\bm\Omega}\times P\bm x$), so their inner product cancels pair by pair (the per-seam torque of Section~\ref{sec:pinning} is not zero in general, so symmetry, not a vanishing torque, is the reason); about a generic axis the projection is small but not zero (\measured, \texttt{rc\_generic\_axis.py} in \texttt{scripts/geometry/} with its results file in
 \texttt{results/geometry/}: the jet of \texttt{budget\_dissipative.py}, one Rusanov stage at $c_0=1$, gives $R_c=1.3\times10^{-6}$, $-1.5\times10^{-6}$ and $-1.3\times10^{-6}$ at $N=8$ for the axes $(1,2,3)/\sqrt{14}$, $(0.2,-0.5,0.84)/|\cdot|$ and $(0.150,-0.500,0.853)$, which lie in no mirror plane of the cube, falling to $5.6$--$6.3\times10^{-9}$ at $N=64$ with local order $2.5$--$2.8$, about $3.6\times10^{-5}$ of $|D|$ at $N=8$; and at most $3.3\times10^{-16}$ for the polar, $30^\circ$ and $(1,1,2)/\sqrt6$ axes, which lie in mirror planes), and it is set by the across-seam
 structure of the flow otherwise. The global closure (snapy \#365) removes $R_c$ as a solid-body increment each stage.
-snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D; quoted from the \#357 thread, not reproduced here).
+snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D; quoted from the discussion of snapy \#357, not reproduced here; the normalisation of that figure is not stated in the source).
 
 
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_aam_series}
