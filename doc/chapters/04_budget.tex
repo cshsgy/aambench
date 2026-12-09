@@ -93,15 +93,42 @@ across the seams, not the identity. \hyp\ (untested) the $N$ dependence of $R_c$
 across-seam component of the noise times the row-0 defect, $0.05\times0.2\times(\text{row-0 fraction }\sim4/N)$ up to
 random cancellation; the rows are consistent with that order but four resolutions of one seed do not establish it.
 
-\paragraph{snapy cross-check (lane T, CPU).}\measured\ (\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}): the
-full test file at snapy main \texttt{cbf86830} passes on CPU and reproduces the thread's figures to the printed digits:
-arm (a) \texttt{off} $1.68\times10^{-6}$ vs \texttt{transport} $1.5\times10^{-15}$ (solid body, 20 steps);
-(f) explicit Coriolis at the wind's rate: \texttt{off} $8.29\times10^{-7}$, \texttt{transport} $6.48\times10^{-9}$ (128x),
-\texttt{full} $4.05\times10^{-10}$; (g)/(h) 88x/83x for \texttt{transport}, \texttt{full} 917x/951x; at 14 wind rates
-\texttt{transport} is 2--12x worse than \texttt{off} and \texttt{full} 6.5--17x better, as documented; (i) W2 gain 1.7x at
-$\Omega=u_0/a$, 1.08x at Earth's rate; (j) noise KE ratio 1.056 / 1.371; (k) \texttt{full} 29.8x below \texttt{off};
-(l) closure $\le 2.4\times10^{-13}$ (traditional arm g) and $\sim10^{-15}$ elsewhere. NetCDF was disabled in this build;
-the test does not use it.
+\paragraph{snapy cross-check (CPU).}\measured\ (\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}): the
+full test file at snapy main \texttt{cbf86830} passes on CPU and reproduces the figures posted in the \#357 discussion to
+the printed digits. Table~\ref{tab:arms} defines the arms of that test and lists the values; arm letters follow the test's
+own output. In words: with no rotation the flux form conserves the AAM to round-off where the advective form drifts at
+$10^{-6}$ (arms a, c, e); with a Coriolis force, at $\Omega$ equal to the wind's rotation rate, \texttt{transport} is 128x
+below \texttt{off} and \texttt{full} a further 16x (f), 88x/83x and 917x/951x with the traditional force and with the
+implicit scheme (g, h); at 14 wind rates \texttt{transport} is 2--12x worse than \texttt{off} and \texttt{full}
+6.5--17x better, as documented; in shallow water over 20 steps \texttt{transport} is below \texttt{off} by 1.7x at
+$\Omega=u_0/a$ and 1.08x at the Earth's rate (i; the 62-day ladder below gives 1.8--1.9x), over 200 steps \texttt{full}
+is 29.8x below \texttt{off} (k), the noise energy of \texttt{transport} stays within 1.06--1.37 of \texttt{off}'s (j), and
+the closure removes the drift to round-off (l). NetCDF was disabled in this build; the test does not use it.
+\begin{deluxetable*}{llllll}
+\tablecaption{Arms of snapy's \texttt{tests/test\_axial\_momentum\_flux\_form.py} at \texttt{cbf86830}, CPU
+(\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}). Drift $=\max_t|\mathcal L(t)-\mathcal L_0|/|\mathcal L_0|$ over
+the steps; 3-D arms use the test's shell with the perturbed zonal jet (a: also solid body), the Coriolis force in cell
+form; shallow-water (SW) arms use the six-panel Williamson-2 steady flow, one cell deep, traditional Coriolis by construction. ``wind rate'' is the jet's own
+rotation rate; ``14 rates'' is $\Omega=7.0\times10^{-5}$.\label{tab:arms}}
+\tablehead{\colhead{arm} & \colhead{state, force} & \colhead{$\Omega$} & \colhead{steps} & \colhead{quantity} & \colhead{values}}
+\startdata
+a & 3-D solid body / jet, no rotation & 0 & 20 & drift & \texttt{off} $1.68\times10^{-6}$; \texttt{transport} $1.5\times10^{-15}$ / $1.1\times10^{-15}$\\
+b & 3-D rest, \texttt{transport} & 0 & 20 & $\max|\bm v|/c_s$; $|\mathcal L|/|\mathcal L_{\rm solid}|$ & $4.1\times10^{-11}$; $1.1\times10^{-18}$\\
+c & 3-D jet, \texttt{transport} & 0 & 200 & drift & $1.1\times10^{-14}$\\
+e & 3-D $9\times9$ noisy wind & 0 & 20 & drift & \texttt{off} $1.34\times10^{-6}$; \texttt{transport} $1.1\times10^{-15}$\\
+f & 3-D jet, explicit Coriolis, deep & wind rate & 20 & drift \texttt{off}/\texttt{transport}/\texttt{full} & $8.29\times10^{-7}$ / $6.48\times10^{-9}$ / $4.05\times10^{-10}$\\
+  &  & 14 rates & 20 &  & $9.94\times10^{-9}$ / $1.16\times10^{-7}$ / $1.54\times10^{-9}$\\
+g & 3-D jet, traditional Coriolis, 8 m shell & wind rate & 20 & drift \texttt{off}/\texttt{transport}/\texttt{full} & $1.27\times10^{-5}$ / $1.44\times10^{-7}$ / $1.39\times10^{-8}$\\
+  &  & 14 rates & 20 &  & $1.14\times10^{-6}$ / $2.46\times10^{-6}$ / $8.17\times10^{-8}$\\
+h & 3-D jet, implicit 9, Coriolis, vertical wind (with and without vapour) & wind rate & 20 & drift \texttt{off}/\texttt{transport}/\texttt{full} & $1.26\times10^{-5}$ / $1.52\times10^{-7}$ / $1.33\times10^{-8}$\\
+  &  & 14 rates & 20 &  & $1.22\times10^{-6}$ / $2.52\times10^{-6}$ / $7.19\times10^{-8}$\\
+i & SW W2 & 0; $u_0/a$; Earth & 20 & drift \texttt{off} / \texttt{transport} & $9.3\times10^{-7}$ / $1.2\times10^{-15}$; $1.58\times10^{-6}$ / $9.49\times10^{-7}$; $1.45\times10^{-5}$ / $1.34\times10^{-5}$\\
+j & SW rest plus noise, \texttt{transport} & Earth; $4\times$Earth & 4000 & KE$/$KE$_0$, ratio to \texttt{off} & 1.056; 1.371\\
+k & SW W2 & Earth & 200 & drift \texttt{off} / \texttt{full} & $1.45\times10^{-4}$ / $4.88\times10^{-6}$ (29.8x)\\
+l & f, g, h and SW W2 with the closure & as above & 20 & drift & $\le2.4\times10^{-13}$ (g), $\le1.5\times10^{-15}$ elsewhere\\
+d & configuration & -- & -- & default \texttt{off}; \texttt{full} without \texttt{interp\_order} 4 refused & pass\\
+\enddata
+\end{deluxetable*}
 The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy/aam\_test\_cbf86830\_cuda.txt}, CUDA source build
 8\,min\,45\,s) passes with identical figures on every arm above round-off except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6; different
 device noise); the round-off arms differ in the last digits (e.g.\ arm (a) \texttt{transport} 9.5e-16 vs 1.5e-15), so the CPU and CUDA paths agree on all AAM claims at this pin.
