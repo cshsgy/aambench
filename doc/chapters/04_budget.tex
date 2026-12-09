@@ -29,7 +29,7 @@ snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D; quoted f
 
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_aam_series}
 \caption{Global AAM over the Williamson-2 run at C32, snapy main \texttt{cbf86830} (\texttt{results/snapy/w2/*\_C32.json},
-sampled every 100 steps): relative change $(L(t)-L_0)/L_0$ on a linear scale (a) and its magnitude on a log scale (b)
+sampled every 100 steps): relative change $(\mathcal L(t)-\mathcal L_0)/\mathcal L_0$ on a linear scale (a) and its magnitude on a log scale (b)
 for the four modes. \texttt{off} and \texttt{transport} drift monotonically, \texttt{full} oscillates at $10^{-6}$ without a
 trend, and \texttt{full} with the global closure stays at round-off ($5\times10^{-13}$ after 8186 steps).}
 \label{fig:series}\end{figure*}
@@ -42,7 +42,7 @@ drift to round-off at the same height error.}
 \label{fig:w2}\end{figure*}
 \begin{deluxetable*}{lrrrrrrrr}
 \tablecaption{Williamson-2 ladder at the Earth's rate to 62 days on snapy \texttt{cbf86830} (\texttt{results/snapy/w2/summary.txt}): $\phi$ error against the steady state relative to $\phi_0$, absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the per-step maximum, mass change, and wall time on 12 (C16--C48) or 16 (C64) CPU threads; the \texttt{full+closure} C64 row is a separate run on 16 threads. \texttt{transport} and \texttt{full} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:w2}}
-\tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{$\phi$ $L^\infty$} & \colhead{$\phi$ $L^2$} & \colhead{$\delta L/L$ end} & \colhead{$\delta L/L$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
+\tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{$\phi$ $L^\infty$} & \colhead{$\phi$ $L^2$} & \colhead{$\delta\mathcal L/\mathcal L_0$ end} & \colhead{$\delta\mathcal L/\mathcal L_0$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
 \startdata
 off & 16 & 4000 & $7.361\times10^{-3}$ & $4.111\times10^{-3}$ & $-2.923\times10^{-3}$ & $2.923\times10^{-3}$ & $-2.4\times10^{-13}$ & 53\\
 off & 32 & 8185 & $1.453\times10^{-3}$ & $5.367\times10^{-4}$ & $-3.040\times10^{-4}$ & $3.040\times10^{-4}$ & $-4.9\times10^{-13}$ & 103\\
