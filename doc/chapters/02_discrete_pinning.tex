@@ -6,7 +6,7 @@ cell velocity (every cell vector in this section is a vector of $\mathbb R^3$ at
 tangential vector; the lemma therefore pins all three components of $C\bm K$), $\bm K_c$ the solid-body velocity
 $\hat{\bm z}\times\bm x_c$ (so $|\bm K_c|=s_c$), $\psi_c=\Omega s_c^2$ the planetary AAM per unit mass at the centre.
 $G$ is a linear map from cell velocities to face mass fluxes, $(G\bm v)_f=\sum_c \bm g_{fc}\cdot\bm v_c$ (mass flux
-through $f$ along the face normal $\bm n_f$, per unit density; the density is uniform in this section. With a variable density $\rho_c$ the same statements hold with $V_c$ replaced by $V_c\rho_c$: the inner product becomes $\langle\bm u,\bm w\rangle_{V\rho}=\sum_cV_c\rho_c\,\bm u_c\cdot\bm w_c$, (b) reads $\sum_cV_c\rho_c\,\bm K_c\cdot(C\bm v)_c=-\sum_f(G\bm v)_f(d\psi)_f$ with $G\bm v$ the mass flux, and the pinned force has the same form, $C\bm K=(V\rho)^{-1}G^{T}d\psi$), and
+through $f$ along the face normal $\bm n_f$, per unit density; the density is uniform in this section. With a variable density $\rho_c$ the same statements hold with $V_c$ replaced by $V_c\rho_c$: the inner product $\langle\cdot,\cdot\rangle_V$ defined below becomes $\langle\bm u,\bm w\rangle_{V\rho}=\sum_cV_c\rho_c\,\bm u_c\cdot\bm w_c$, (b) reads $\sum_cV_c\rho_c\,\bm K_c\cdot(C\bm v)_c=-\sum_f(G\bm v)_f(d\psi)_f$ with $G\bm v$ the mass flux, and the pinned force has the same form, $C\bm K=(V\rho)^{-1}G^{T}d\psi$), and
 $(d\psi)_f=\psi_{R(f)}-\psi_{L(f)}$ the jump of $\psi$ across $f$ in that direction. $G$ is \emph{compact} when
 $\bm g_{fc}\ne0$ only for cells within a fixed number of layers of $f$. $C$ is the discrete Coriolis operator,
 $(C\bm v)_c$ the force per unit mass on cell $c$; the inner product is $\langle\bm u,\bm w\rangle_V=\sum_c V_c\,
