@@ -50,13 +50,13 @@ and (b) for all $\bm v$ are used.
 gradient at the cell centre). By the lemma, (c) can hold only if $\bm e=0$. $\bm e$ is a property of the grid
 and $G$ alone; chapter~\ref{sec:seam} and the table below measure it.
 
-\begin{theorem}[no consistent zero-work exact closure with the panel-local fluxes]\label{thm:imp}
+\begin{proposition}[no consistent zero-work exact closure with the panel-local fluxes, $N=8$--$64$]\label{thm:imp}
 Assume (i) $C$ linear, (ii) (a) exactly, (iii) (b) exactly against the two-point central $G$ or the six-point
 cp5-central $G$ of chapter~\ref{sec:seam}, built panel by panel on the gnomonic cubed-sphere grid with the
 panel-edge ghosts filled by linear or cubic interpolation along the neighbour panel's edge (the two ghost orders
 tested). Then (c) fails: $\bm e\ne0$ in the cells adjacent to a panel seam, and $\max_{\text{row }0}|\bm e|$ does
-not go to zero as the resolution increases.
-\end{theorem}
+not decrease with resolution over $N=8$--$64$ (measured; a closed-form leading-order $E_c$ at a seam corner is not derived here).
+\end{proposition}
 \noindent Status: \derived\ for the reduction (i)--(iii) $\Rightarrow$ ((c) $\Leftrightarrow\bm e=0$), by
 Lemma~\ref{lem:pin}; \measured\ for $\bm e\ne0$ on row 0 and its non-convergence (chapter~\ref{sec:seam} and the
 table below: row-0 max $0.19$--$0.32$ for $N=8$--$64$, both fluxes, both ghost orders, both axes, in units of
@@ -90,7 +90,7 @@ ghosts change the row-0 max by under a tenth for $N\ge16$ and by $+24\,\%$ at $N
 on the polar axis (next paragraph) because both the mirror offset and the deposit weights are symmetric under
 $\beta\to-\beta$ there.
 
-What the theorem does not say: it is a statement about (a), (b) and these two panel-local $G$. Dropping any one
+What the proposition does not say: it is a statement about (a), (b) and these two panel-local $G$. Dropping any one
 escapes it: a $C$ that does work, a closure against a different flux, a nonlinear $C$, or a $G$ whose seam stencil
 is linear-exact (next paragraph) are not covered. The side study's 22\,\% seam-row figure (its part 1,
 thread post p1794706777579419; a fraction of $\max|f\rho u|$, no command or commit, not run in snapy) is the same
