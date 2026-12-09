@@ -19,7 +19,7 @@ $(C\bm v)_c$ the force per unit mass on cell $c$; the inner product is $\langle\
 \[ \sum_c V_c\,\bm K_c\cdot(C\bm v)_c=-\sum_f (G\bm v)_f\,(d\psi)_f .\]
 The right side is the planetary AAM carried through the faces by the mass flux $G\bm v$; (b) says the Coriolis
 torque on the relative AAM equals minus that transport, the discrete form of $DL/Dt$ having no Coriolis part
-(chapter~\ref{sec:continuous}).
+(Section~\ref{sec:continuous}).
 \item[(c)] Consistency: $C\bm K$ is the cell-form Coriolis force on solid-body rotation, which on the sphere is
 $C\bm K=\nabla\psi$ at the cell centres, with $\nabla$ the surface gradient, i.e.\ $C\bm K_c=\bm P_c(-2\bm\Omega\times\bm K_c)$ where $\bm P_c$ is the projector onto the tangent plane at $\bm x_c$ (the radial part it removes is the metric term).
 \end{enumerate}
@@ -47,17 +47,17 @@ and (b) for all $\bm v$ are used.
 
 \paragraph{The defect.} Define $\bm e=V^{-1}G^T d\psi-\nabla\psi$ (cell by cell, $\nabla\psi$ the exact
 surface gradient at the cell centre, a tangential vector of $\mathbb R^3$; the difference is taken component by component in $\mathbb R^3$). By the lemma, (c) can hold only if $\bm e=0$. $\bm e$ is a property of the grid
-and $G$ alone; chapter~\ref{sec:seam} and the table below measure it.
+and $G$ alone; Section~\ref{sec:seam} and the table below measure it.
 
 \begin{proposition}[no consistent zero-work exact closure with the panel-local fluxes, $N=8$--$64$]\label{thm:imp}
 Assume (i) $C$ linear, (ii) (a) exactly, (iii) (b) exactly against the two-point central $G$ or the six-point
-cp5-central $G$ of chapter~\ref{sec:seam}, built panel by panel on the gnomonic cubed-sphere grid with the
+cp5-central $G$ of Section~\ref{sec:seam}, built panel by panel on the gnomonic cubed-sphere grid with the
 panel-edge ghosts filled by linear or cubic interpolation along the neighbour panel's edge (the two ghost orders
 tested). Then (c) fails: $\bm e\ne0$ in the cells adjacent to a panel seam, and $\max_{\text{row }0}|\bm e|$ does
 not decrease with resolution over $N=8$--$64$ (measured; a closed-form leading-order $E_c$ at a seam corner is not derived here).
 \end{proposition}
 \noindent Status: \derived\ for the reduction (i)--(iii) $\Rightarrow$ ((c) $\Leftrightarrow\bm e=0$), by
-Lemma~\ref{lem:pin}; \measured\ for $\bm e\ne0$ on row 0 and its non-convergence (chapter~\ref{sec:seam} and the
+Lemma~\ref{lem:pin}; \measured\ for $\bm e\ne0$ on row 0 and its non-convergence (Section~\ref{sec:seam} and the
 table below: row-0 max $0.19$--$0.32$ for $N=8$--$64$, both fluxes, both ghost orders, both axes, in units of
 $\Omega a$). The mechanism is the next paragraph; it is derived in its structure and measured in its size.
 
@@ -77,13 +77,13 @@ $0.37$--$0.42$ for every stencil, and the residual $|\bm e-E\nabla\psi|$ on row 
 the linear-function error of the seam stencil, the quadratic part of $\psi$ contributes $O(h)$. \hyp\ Why the seam
 stencil is not linear-exact (an explanation that neither the derivation nor the script tests): at a seam face the jump $(d\psi)_f$ is taken between the two mirror cells across the seam
 (the neighbour's centre is the exact mirror of the own centre through the seam great circle,
-chapter~\ref{sec:seam}), while the weights that deposit the jump are those of the panel-local stencil, which
+Section~\ref{sec:seam}), while the weights that deposit the jump are those of the panel-local stencil, which
 reaches the neighbour panel at the continuation of the own grid line and is interpolated along the neighbour's
-edge; the link and the deposit point differ by the $\tfrac12\sin2\beta$-cell offset of chapter~\ref{sec:seam}
+edge; the link and the deposit point differ by the $\tfrac12\sin2\beta$-cell offset of Section~\ref{sec:seam}
 and by the kink of the coordinate lines, an $O(h)$ mismatch divided by $h$. Linear interpolation along the
 neighbour's edge (linear or cubic in the index) reproduces linear functions along that edge, but that is not the
 property that the gradient needs; the mismatch is between where the jump is measured and where it is deposited.
-The six-point flux spreads the same mismatch over two rows (chapter~\ref{sec:seam}), which lowers the row-0 max by
+The six-point flux spreads the same mismatch over two rows (Section~\ref{sec:seam}), which lowers the row-0 max by
 $9$--$17\,\%$ on the polar axis ($0.252\to0.209$ at $N=64$) and by about $9\,\%$ tilted, and raises row 1; the cubic
 ghosts change the row-0 max by under a tenth for $N\ge16$ and by $+24\,\%$ at $N=8$ polar ($0.186\to0.231$). The profile that results is even along the edge
 on the polar axis (next paragraph) because both the mirror offset and the deposit weights are symmetric under
@@ -112,10 +112,10 @@ $\bm x^TA\bm x$ across the kink. Whether such a $G$ exists with a stencil of fix
 
 \paragraph{Structure of the defect along the seams.}
 \measured\ (\texttt{scripts/geometry/seam\_moments.py}, \texttt{results/geometry/seam\_moments.txt}; same operators
-as chapter~\ref{sec:seam}; $\psi=\Omega s^2$ on the unit sphere; unit $\Omega a=\max_c|\nabla\psi_c|=1$; polar axis
+as Section~\ref{sec:seam}; $\psi=\Omega s^2$ on the unit sphere; unit $\Omega a=\max_c|\nabla\psi_c|=1$; polar axis
 and an axis tilted $30^\circ$ about $x$). Each physical seam gets the edge coordinate $u=(\bm x_c-\bm m)\cdot\bm t$
 ($\bm m$ the mid-edge point, $\bm t$ the seam tangent, fixed in space for both sides) and the across-seam direction
-$\bm n_\perp=\bm t\times\bm x_c$. Chapter~\ref{sec:seam} uses the same unit.
+$\bm n_\perp=\bm t\times\bm x_c$. Section~\ref{sec:seam} uses the same unit.
 \begin{table*}[t]\centering\small
 \caption{Structure of the pinned-force defect along the seams (\texttt{results/geometry/seam\_moments.txt}); the
 columns are defined in the text.}\label{tab:moments}
@@ -192,7 +192,7 @@ $O(h)$, and the moments of $V\bm e$ over a strip depend on $G$. They do not boun
 nothing about its zero-moment part. \hyp\ Whether a compact re-weighting exists that removes the row-0 defect is therefore
 open on this evidence; the moments do not forbid it (the re-weighting experiments at the end of this chapter test it).
 The measured fact is only that the six-point flux moves part of the defect from row 0 into row 1 (row-1 max
-$0.045$--$0.067$, chapter~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
+$0.045$--$0.067$, Section~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
 
 \paragraph{First-moment invariance: what holds and what does not.} \derived\ for the identity, otherwise quoted
 (apart from $|\bm M_0|$, which is in \texttt{seam\_moments.txt}, the numbers of this paragraph come from independent checks by Xinyue Wang and by Xi Zhang, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face stencils of their own for $N=8$--$64$ on both axes; they are not produced by a committed script). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
@@ -236,10 +236,10 @@ velocity with weights $w_{fc}$ ($\bm g_{fc}=w_{fc}l_f\bm n_f$), so $\bm e=0$ on 
 equals $V_c\bm P_c$ in every cell, the discrete Gauss identity $\sum_f l_f\bm n_f\otimes(\bm x_f-\bm x_c)=V_c\bm P_c$ of
 \citet{Perot2000} with the face midpoint replaced by the weighted link. With $w=\tfrac12$ on the two adjacent cells the
 tensor is $V_c\bm P_c-\sum_f l_f\bm n_f\otimes\bm\delta_f$, $\bm\delta_f$ the offset of the link midpoint from the face
-midpoint: $O(h^2)$ in the interior, $O(h)$ and tangential at a seam face (chapter~\ref{sec:seam}), which is the row-0
+midpoint: $O(h^2)$ in the interior, $O(h)$ and tangential at a seam face (Section~\ref{sec:seam}), which is the row-0
 defect. Since $\psi=\Omega s^2=\Omega(1-(\hat{\bm\Omega}\cdot\bm x)^2)$ is itself a quadratic form in $\mathbb R^3$, a $G$ whose
 transposed operator is exact on all six $\bm x^TQ\bm x$ makes the tangential defect vanish for every axis, not merely
-converge. The pair jump $(d\psi)_f$ cannot be changed (chapter~\ref{sec:budget}: the planetary budget telescopes to it), so the
+converge. The pair jump $(d\psi)_f$ cannot be changed (Section~\ref{sec:budget}: the planetary budget telescopes to it), so the
 only freedom is $w_{fc}$. Two consequences follow before any computation. First, sampling $\psi$ on the continuation of the
 own grid line (a closed-form re-weighting through the neighbour's ghost interpolation) cannot help: every seam face
 contributes a dipole $\propto\bm n_f\otimes\bm n_f$ because the pair link is normal to the seam, whereas the needed correction
@@ -247,7 +247,7 @@ is $\bm n_f\otimes\bm t_f$; only coupling across faces can supply it. Second, th
 in rows 0--1 alone pushes the quadratic remainder into the first unconstrained row.
 
 \measured\ (\texttt{scripts/geometry/seam\_G\_candidates.py}, \texttt{results/geometry/seam\_G\_candidates.txt}; the grid
-of chapter~\ref{sec:seam}; weights of every face touching row 0 are unknowns on a stencil of one to four rings of face
+of Section~\ref{sec:seam}; weights of every face touching row 0 are unknowns on a stencil of one to four rings of face
 neighbours, solved as the minimum-norm change from $\tfrac12,\tfrac12$ or as bounded least squares, under
 (i) $\sum_cw_{fc}=1$, (iii) the tensor condition in every touched cell, optionally the six quadratic forms (``qall'') and
 optionally (ii) face-midpoint linear exactness of the velocity; tangential errors per unit $\Omega a$, polar axis, the tilted
@@ -277,7 +277,7 @@ their deposit offsets are recorded in cell units and do not decay with $N$. (4) 
 closed-form grid-line sampling gives row-0 $0.25$--$0.30$ and $|E|=0.30$, as derived. Independent 1-D check (Tianhao Le, quoted):
 in a metric-jump model the compact conditions (i)+(ii)+(iii) are infeasible with an $h$-independent floor; on the 2-D seam the
 leading obstruction vanishes by mirror symmetry, which is why $N=8$ is consistent and the question is only decided at $N\ge16$.
-\begin{table*}[t]\centering\small
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \caption{Row-0 maximum of the tangential defect per unit $\Omega a$ (polar axis) for the re-weighted seam fluxes, with the
 $L^1$ norm over all cells and the range of the modified weights (\texttt{results/geometry/seam\_G\_candidates.txt}). Entries
 marked s are solver-limited; -- not run.}\label{tab:seamG}
@@ -371,6 +371,6 @@ gnomonic seam, so it does not transfer without a derivation; the refinement poin
 established is the theorem for the panel-local fluxes and the measured behaviour of every candidate tried. A flux map
 that is not of this form, a non-compact or Galerkin one in which the seam is not special
 \citep[the mimetic and compatible finite-element constructions of][]{ThuburnCotter2012,ThuburnCotterDubos2014,CotterShipton2012},
-is the remaining route and is listed in chapter~\ref{sec:open}; the scheme this document evaluates stays the cell-form Coriolis
-force with the local torque and the global closure of chapter~\ref{sec:budget}. The constructions and checks of this paragraph
+is the remaining route and is listed in Section~\ref{sec:open}; the scheme this document evaluates stays the cell-form Coriolis
+force with the local torque and the global closure of Section~\ref{sec:budget}. The constructions and checks of this paragraph
 were developed with the co-authors; the lanes run by Jiheng Hu and Tianhao Le are quoted above.

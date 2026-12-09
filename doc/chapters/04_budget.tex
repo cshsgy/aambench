@@ -1,6 +1,6 @@
 \section{Integrated AAM budget}\label{sec:budget}
 \paragraph{Terms.} \derived\ Let $M_f$ be the face mass flux of a stage, split into the central part $M^c=G\bm m$ of
-chapter~\ref{sec:pinning} and the rest $M^d=M-M^c$ (the dissipative part of an upwind or Rusanov flux). With
+Section~\ref{sec:pinning} and the rest $M^d=M-M^c$ (the dissipative part of an upwind or Rusanov flux). With
 $\sigma_{cf}=\pm1$ for the two sides of $f$ and $\psi_f$ any face value of $\psi$, define per cell
 \[ \mathrm{rate}(M)_c=-\frac1{V_c}\sum_f\sigma_{cf}M_f(\psi_f-\psi_c), \]
 the planetary AAM advected into $c$ by $M$ (the discrete $-h\bm v\cdot\nabla\psi$: the conservative tendency of
@@ -19,9 +19,9 @@ flux, variant C2 of the \#357 thread). The three lines are identities, not appro
 mode's cell tendencies against $\bm a_c$ and $\psi_c$ and using the telescoping of $\mathrm{rate}$. Moreover, by the
 same telescoping, $\sum_cV_c\,\mathrm{rate}(M^c)_c=-\sum_f(G\bm m)_f(d\psi)_f=-\langle\bm m,V^{-1}G^Td\psi\rangle_V$, so
 \[ R_c=\langle\bm m,\bm e\rangle_V \]
-with $\bm e$ the pinned-force defect of chapter~\ref{sec:pinning} ($\psi=\Omega s^2$ on both sides, so the identity holds for every $\Omega$): the residual that \texttt{full}
+with $\bm e$ the pinned-force defect of Section~\ref{sec:pinning} ($\psi=\Omega s^2$ on both sides, so the identity holds for every $\Omega$): the residual that \texttt{full}
 cannot remove is the projection of the momentum field onto the seam defect, which is why it vanishes on zonal flows
-(the defect is a couple across each seam with no net torque, chapter~\ref{sec:pinning}) and is set by the across-seam
+(the defect is a couple across each seam with no net torque, Section~\ref{sec:pinning}) and is set by the across-seam
 structure of the flow otherwise. The global closure (snapy \#365) removes $R_c$ as a solid-body increment each stage.
 snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D, Jiachen's agent, checked by Xinyue).
 
@@ -69,7 +69,7 @@ set by the noise, not by the resolution.}
 \label{fig:budget}\end{figure}
 \paragraph{Reproduction in the numpy testbed with a dissipative flux.}\measured\ (Figure~\ref{fig:budget};
 (\texttt{scripts/geometry/budget\_dissipative.py}, \texttt{results/geometry/budget\_dissipative.txt}; the grid of
-chapter~\ref{sec:seam}, unit sphere, $\Omega=1$, polar and $30^\circ$ tilted axes, $N=8$--$64$; two-point central mass
+Section~\ref{sec:seam}, unit sphere, $\Omega=1$, polar and $30^\circ$ tilted axes, $N=8$--$64$; two-point central mass
 flux plus the Rusanov part $-\tfrac12\lambda_f(h_R-h_L)l_f$, $\lambda_f=|\bm v_f\cdot\bm n_f|+c_0$, $c_0\in\{0,1\}$;
 $\psi_f=\tfrac12(\psi_L+\psi_R)$; one stage, no time stepping, no pressure gradient; every figure per unit
 $\Omega\sum_cV_ch_c|\bm v_c|$). Each mode assembles its own per-cell tendencies, including the zonal replacement
