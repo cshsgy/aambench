@@ -8,20 +8,17 @@ with equality exactly when $\bm v_c=\omega\bm a_c$ for one $\omega$, i.e.\ for s
 floor on the kinetic energy of a state with a given AAM; it does not order two different states.
 
 \paragraph{A solid-body increment.} \derived\ The global closure of \#365 adds $\delta\bm v_c=\omega\bm a_c$ with one
-$\omega$ per stage, chosen so that the AAM residual $R$ of the stage is removed: $\delta\mathcal L=\omega I=-R$. At
+$\omega$ per stage, chosen so that the AAM residual $R$ of the stage is removed: $\delta\mathcal L=\omega I=-R$. Here $R$ is the change of the relative AAM $\mathcal L$ over the stage that the discrete torque does not account for, evaluated on the stage's own state after its time step and stage weight have been applied, so no further factor of $\Delta t$ or stage weight enters. At
 frozen $\rho$ and $V$ the kinetic energy changes by
 \begin{align*} \delta\mathrm{KE}&=\langle\bm v,\delta\bm v\rangle+\tfrac12\langle\delta\bm v,\delta\bm v\rangle
    =\omega\mathcal L+\tfrac12\omega^2I\\&=\frac{(\mathcal L+\delta\mathcal L)^2-\mathcal L^2}{2I}=\delta\Big(\frac{\mathcal L^2}{2I}\Big), \end{align*}
 exactly, not only to leading order: the closure moves the state along the solid-body direction, and along that
-direction the kinetic energy \emph{is} the bound. Its sign is the sign of $\mathcal L\,\delta\mathcal L$: the closure
+direction the kinetic energy \emph{is} the bound. Its sign is the sign of $\mathcal L\,\delta\mathcal L$ whenever $|R|<2|\mathcal L|$ (the only case met in the runs below, where $|R|\ll|\mathcal L|$): the closure
 raises KE where the scheme has lost AAM of the sign of $\mathcal L$ and lowers it where the scheme has gained it. Over a
 run the increments accumulate with $\rho$, $V$ and $I$ evolving, so the identity holds step by step and only
-approximately for the sum. Quoted (Xinyue, \#365 at \texttt{0e240e15}, noisy W2 jet, 8000 steps, four cases C16/C32 at
-$\Omega$ and $4\Omega$; not reproduced here): $\Delta\mathrm{KE}$ of the closure equals $\Delta(\mathcal L^2/2I)$ to about
-three digits in all four cases; KE falls by up to $0.35\,\%$ where \texttt{full} alone gained AAM ($+4.2\times10^{-5},
-+2.4\times10^{-5},+3.3\times10^{-7}$) and rises by $0.12\,\%$ in the one case where it lost AAM (C32, $4\Omega$,
-$-3.0\times10^{-6}$); \texttt{closure}/\texttt{off} KE stays at 1.064 and 1.063 at C16, so the closure does not
-change \texttt{full}'s KE advantage. Per unit of removed residual the cost is $|\delta\mathrm{KE}|\simeq|\mathcal L R|/I$,
+approximately for the sum. Quoted (Xinyue Wang, the description of snapy \#365 at its merge commit \texttt{0e240e15}; a noisy W2 jet, 8000 steps, C16 and C32 at $\Omega$ and $4\Omega$; no committed driver reproduces these figures and only the description is public, so they are quoted and not reproduced here): $\Delta\mathrm{KE}$ of the closure equals $\Delta(\mathcal L^2/2I)$ to about
+three digits in all four cases; KE falls by $0.35\,\%$ where \texttt{full} alone gained AAM and rises by $0.12\,\%$ in the one case where it lost AAM (C32, $4\Omega$); \texttt{closure}/\texttt{off} KE stays at about 1.06 at C16, so the closure does not
+change \texttt{full}'s KE advantage. In the shallow-water runs of Section~\ref{sec:budget} there is no energy row, so this kinetic-energy change is not compensated anywhere. Per unit of removed residual the cost is $|\delta\mathrm{KE}|\simeq|\mathcal L R|/I$,
 second order in $R$ only when $\mathcal L=0$.
 
 \paragraph{Work-free alternative.} \derived\ Any increment $\delta\bm v$ with $\langle\bm v,\delta\bm v\rangle=0$ and
@@ -30,11 +27,10 @@ only; the smallest such increment is the projection of $\bm a$ orthogonal to $\b
 \tfrac{\langle\bm a,\bm v\rangle}{\langle\bm v,\bm v\rangle}\bm v)$, with $\omega'=-R/(I-\mathcal L^2/2\mathrm{KE})$.
 Its denominator is $I(1-\mathcal L^2/2\mathrm{KE}\,I)$, which vanishes exactly at solid-body rotation: on a flow close
 to solid body the work-free closure degenerates and needs a fallback (Zoey's proposal in the \#357 thread; not
-implemented in snapy, not tested here). \hyp\ On the W2 jet, where $\mathcal L^2\approx2\,\mathrm{KE}\,I$ to a few
-percent, that denominator is small and the work-free increment would be large and non-uniform; the solid-body
+implemented in snapy, not tested here). On the clean W2 flow, which is solid-body rotation, $\mathcal L^2=2\,\mathrm{KE}\,I$ exactly and the work-free increment is undefined; \hyp\ on the noisy jet the gap is second order in the noise amplitude, so that denominator is small and the work-free increment would be large and non-uniform; the solid-body
 increment is the safer of the two on nearly balanced zonal flows, at the price of the $\mathcal L R/I$ work above.
 
-\paragraph{Three dimensions.} \hyp\ (snapy's implementation, quoted from the \#357 thread, not measured here) the
+\paragraph{Three dimensions.} \hyp\ (snapy's implementation as described in the \#357 thread; not measured here, though it can be checked against the \#365 code, where the closure touches the momentum rows only) the
 closure and the local torque enter the momentum equations only; the total-energy equation is untouched, so total
 energy is conserved and the kinetic-energy change of the increment is taken from, or given to, the internal energy
 cell by cell, with the local sign of $\bm v_c\cdot\delta\bm v_c$. Whether the torque work should instead appear as an
