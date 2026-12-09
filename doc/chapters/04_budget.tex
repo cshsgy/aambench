@@ -125,7 +125,7 @@ from the cubic ghost rule, since \texttt{transport} with the same ghosts keeps o
 A C64 row (same runs, \texttt{OMP\_NUM\_THREADS=16}, 16{,}567 steps, 249--391 s; the \texttt{closure} C64 row, run separately, 482 s) extends the ladder:
 $L^\infty$ \texttt{off} $2.476\times10^{-4}$, \texttt{transport} $2.062\times10^{-4}$, \texttt{full}
 $1.398\times10^{-4}$, i.e.\ C48$\to$C64 orders 2.59 / 2.48 / 2.15 ($L^2$ 2.76 / 2.43 / 2.03), so \texttt{full}
-stays near second order while \texttt{off} and \texttt{transport} climb towards 2.5; \texttt{full}'s error is 0.56 of
+stays near second order while \texttt{off} and \texttt{transport} reach 2.59 and 2.48; \texttt{full}'s error is 0.56 of
 \texttt{off}'s at C64 and its AAM gain over \texttt{off} grows to 540x by end value (281x by per-step maximum;
 end drift $+6.5\times10^{-8}$), \texttt{transport} stays at 1.9x (\measured).
 With the global closure of \#365 on top (\texttt{conserve-axial-momentum-closure: true}, same runs): the absolute AAM
