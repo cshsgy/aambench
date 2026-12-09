@@ -134,7 +134,7 @@ The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy
 device noise); the round-off arms differ in the last digits (e.g.\ arm (a) \texttt{transport} 9.5e-16 vs 1.5e-15), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
 \paragraph{W2 convergence to 62 days (CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}, Table~\ref{tab:w2}; \texttt{w2\_convergence.py} in \texttt{scripts/snapy/},
-\texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$, $\phi_0=2.94\times10^4$,
+\texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$~m\,s$^{-1}$, $\phi_0=2.94\times10^4$~m$^2$\,s$^{-2}$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with
 \texttt{interp\_order: 4}). Every figure reproduces the C16--C48 rows posted by J.~Hu in the \#357 discussion on 2026-11-14 (measured on the branch
