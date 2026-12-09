@@ -142,7 +142,7 @@ sides); $\bm Z=\sum V_c\bm e_c$ and $\bm F=\sum V_c\bm e_c u_c$ over all cells w
 sides, rms over the 12 seams. The full table (all $N$, both ghost orders, the radial part, $E$ and the residual, the
 per-seam AAM torque and the profile fits) is in the results file.
 
-What the table says (\measured; \texttt{scripts/geometry/seam\_moments.py}, results file \texttt{seam\_moments.txt}): (1) the non-converging part of $\bm e$ is the across-seam component, $0.17$--$0.28$
+What the table says (\measured; \texttt{seam\_moments.py} in \texttt{scripts/geometry/}, results file \texttt{seam\_moments.txt}): (1) the non-converging part of $\bm e$ is the across-seam component, $0.17$--$0.28$
 at the corners (two-point polar $0.171\to0.252$ rising with $N$, six-point $0.17$--$0.21$, tilted $0.24$--$0.28$),
 zero at mid-edge, and on the polar axis \emph{even} in $u$ (even share 1.000; a one-sided least-squares fit of
 $\bm e\cdot\bm n_\perp$ to $\sin^2\beta$, $\beta=\arcsin u$, leaves a relative residual of $0.31,0.14,0.085,0.068$ for the
@@ -246,7 +246,7 @@ contributes a dipole $\propto\bm n_f\otimes\bm n_f$ because the pair link is nor
 is $\bm n_f\otimes\bm t_f$; only coupling across faces can supply it. Second, the condition couples the rows: fixing the tensor
 in rows 0--1 alone pushes the quadratic remainder into the first unconstrained row.
 
-\measured\ (\texttt{scripts/geometry/seam\_G\_candidates.py}, \texttt{results/geometry/seam\_G\_candidates.txt}; the grid
+\measured\ (\texttt{seam\_G\_candidates.py} in \texttt{scripts/geometry/}, \texttt{results/geometry/seam\_G\_candidates.txt}; the grid
 of Section~\ref{sec:seam}; weights of every face touching row 0 are unknowns on a stencil of one to four rings of face
 neighbours, solved as the minimum-norm change from $\tfrac12,\tfrac12$ or as bounded least squares, under
 (i) $\sum_cw_{fc}=1$, (iii) the tensor condition in every touched cell, optionally the six quadratic forms (``qall'') and
@@ -277,7 +277,7 @@ their deposit offsets are recorded in cell units and do not decay with $N$. (4) 
 closed-form grid-line sampling gives row-0 $0.25$--$0.30$ and $|E|=0.30$, as derived. Independent 1-D check (Tianhao Le, quoted):
 in a metric-jump model the compact conditions (i)+(ii)+(iii) are infeasible with an $h$-independent floor; on the 2-D seam the
 leading obstruction vanishes by mirror symmetry, which is why $N=8$ is consistent and the question is only decided at $N\ge16$.
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2pt}
 \caption{Row-0 maximum of the tangential defect per unit $\Omega a$ (polar axis) for the re-weighted seam fluxes, with the
 $L^1$ norm over all cells and the range of the modified weights (\texttt{results/geometry/seam\_G\_candidates.txt}). Entries
 marked s are solver-limited; -- not run.}\label{tab:seamG}
