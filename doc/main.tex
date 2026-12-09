@@ -4,6 +4,13 @@
 \usepackage{booktabs,graphicx,siunitx}
 \usepackage[authoryear,round]{natbib}
 \usepackage{hyperref}
+% deluxetable* emulation for this article build; the AAS build in doc/aas uses the real environment
+\newenvironment{deluxetable*}[1]{\begin{table*}[t]\centering\small\def\dtcols{#1}}{\end{table*}}
+\newcommand{\tablecaption}[1]{\caption{#1}}
+\newcommand{\tablehead}[1]{\def\dthead{#1}}
+\newcommand{\colhead}[1]{#1}
+\newcommand{\startdata}{\begin{tabular}{\dtcols}\toprule\dthead\\\midrule}
+\newcommand{\enddata}{\bottomrule\end{tabular}}
 \newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
 \newcommand{\derived}{\textbf{[derived]}}\newcommand{\measured}{\textbf{[measured]}}
 \newcommand{\hyp}{\textbf{[hypothesis]}}
