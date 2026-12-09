@@ -39,6 +39,28 @@ the grey line is second order. (b) Largest absolute-AAM drift over the run, as a
 times below \texttt{off} (132--540 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution; the global closure (open markers) removes the
 drift to round-off at the same height error.}
 \label{fig:w2}\end{figure*}
+\begin{deluxetable*}{lrrrrrrrr}
+\tablecaption{Williamson-2 ladder at the Earth's rate to 62 days on snapy \texttt{cbf86830} (\texttt{results/snapy/w2/summary.txt}): $\phi$ error against the steady state relative to $\phi_0$, absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the per-step maximum, mass change, and wall time on 12 (C16--C48) or 16 (C64) CPU threads. \texttt{transport} and \texttt{full} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:w2}}
+\tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{$\phi$ $L^\infty$} & \colhead{$\phi$ $L^2$} & \colhead{$\delta L/L$ end} & \colhead{$\delta L/L$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
+\startdata
+off & 16 & 4000 & $7.361\times10^{-3}$ & $4.111\times10^{-3}$ & $-2.923\times10^{-3}$ & $2.923\times10^{-3}$ & $-2.4\times10^{-13}$ & 53\\
+off & 32 & 8185 & $1.453\times10^{-3}$ & $5.367\times10^{-4}$ & $-3.040\times10^{-4}$ & $3.040\times10^{-4}$ & $-4.9\times10^{-13}$ & 103\\
+off & 48 & 12376 & $5.214\times10^{-4}$ & $1.695\times10^{-4}$ & $-8.527\times10^{-5}$ & $8.527\times10^{-5}$ & $-7.4\times10^{-13}$ & 161\\
+off & 64 & 16567 & $2.476\times10^{-4}$ & $7.663\times10^{-5}$ & $-3.503\times10^{-5}$ & $3.503\times10^{-5}$ & $-9.9\times10^{-13}$ & 249\\
+transport & 16 & 4002 & $5.363\times10^{-3}$ & $2.811\times10^{-3}$ & $-1.622\times10^{-3}$ & $1.622\times10^{-3}$ & $-2.4\times10^{-13}$ & 56\\
+transport & 32 & 8185 & $1.114\times10^{-3}$ & $4.158\times10^{-4}$ & $-1.587\times10^{-4}$ & $1.587\times10^{-4}$ & $-4.9\times10^{-13}$ & 119\\
+transport & 48 & 12376 & $4.204\times10^{-4}$ & $1.483\times10^{-4}$ & $-4.466\times10^{-5}$ & $4.466\times10^{-5}$ & $-7.4\times10^{-13}$ & 191\\
+transport & 64 & 16567 & $2.062\times10^{-4}$ & $7.372\times10^{-5}$ & $-1.853\times10^{-5}$ & $1.853\times10^{-5}$ & $-9.9\times10^{-13}$ & 290\\
+full & 16 & 4013 & $2.106\times10^{-3}$ & $8.867\times10^{-4}$ & $+2.218\times10^{-5}$ & $3.649\times10^{-5}$ & $-2.4\times10^{-13}$ & 69\\
+full & 32 & 8186 & $6.091\times10^{-4}$ & $2.363\times10^{-4}$ & $+1.122\times10^{-6}$ & $2.079\times10^{-6}$ & $-4.9\times10^{-13}$ & 143\\
+full & 48 & 12376 & $2.598\times10^{-4}$ & $1.043\times10^{-4}$ & $+2.059\times10^{-7}$ & $3.966\times10^{-7}$ & $-7.4\times10^{-13}$ & 245\\
+full & 64 & 16567 & $1.398\times10^{-4}$ & $5.821\times10^{-5}$ & $+6.485\times10^{-8}$ & $1.247\times10^{-7}$ & $-9.9\times10^{-13}$ & 391\\
+full+closure & 16 & 4013 & $2.098\times10^{-3}$ & $8.777\times10^{-4}$ & $-2.4\times10^{-13}$ & $2.4\times10^{-13}$ & $-2.4\times10^{-13}$ & 60\\
+full+closure & 32 & 8186 & $6.097\times10^{-4}$ & $2.362\times10^{-4}$ & $-5.0\times10^{-13}$ & $5.0\times10^{-13}$ & $-4.9\times10^{-13}$ & 140\\
+full+closure & 48 & 12376 & $2.599\times10^{-4}$ & $1.043\times10^{-4}$ & $-7.5\times10^{-13}$ & $7.5\times10^{-13}$ & $-7.4\times10^{-13}$ & 244\\
+full+closure & 64 & 16567 & $1.399\times10^{-4}$ & $5.821\times10^{-5}$ & $-1.0\times10^{-12}$ & $1.0\times10^{-12}$ & $-9.9\times10^{-13}$ & 482\\
+\enddata
+\end{deluxetable*}
 \begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_budget}
 \caption{The budget terms of the numpy testbed on the zonal jet with $5\,\%$ noise, Rusanov flux with $c_0=1$, polar
 (solid) and $30^\circ$ tilted (dashed) axes, per unit $\Omega\sum_cV_ch_c|\bm v_c|$
@@ -84,7 +106,7 @@ The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy
 8\,min\,45\,s) passes with identical figures on every arm except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6; different
 device noise), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
-\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}; \texttt{scripts/snapy/w2\_convergence.py},
+\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}, Table~\ref{tab:w2}; \texttt{scripts/snapy/w2\_convergence.py},
 \texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$, $\phi_0=2.94\times10^4$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with
