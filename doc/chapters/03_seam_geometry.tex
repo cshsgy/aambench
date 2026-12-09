@@ -46,7 +46,9 @@ by a least-squares cubic Taylor fit on their 13-cell neighbour-panel stencil, wh
 accurate here, $2.4\times10^{-2}\to3.6\times10^{-6}$ on $e^{x+2y}$ over $N=8$--$64$ against first order for the edge-line
 cubic; and the seam-face value averaged from the two panels' own reconstructions), gives row-0 max
 0.27/0.29/0.29/0.30 (polar) and 0.34/0.35/0.35/0.35 (tilted) at $N=8/16/32/64$, 0.44--0.53 without the averaging,
-and its wide stencil carries the non-converging defect out to rows 3--4 (rows $\ge3$ max 0.009--0.036, flat in $N$, against the $O(h^2)$ interior of the edge-line ghosts).
+and its wide stencil carries the non-converging defect into the rows it reaches beyond row 2 (rows $\ge3$ max
+0.009--0.017 with the averaging and 0.019--0.036 without, flat in $N$, against the $O(h^2)$ interior of the edge-line
+ghosts).
 A fourth-order solution scheme is not adjoint-consistent for $\psi$ at the seam by itself: the defect is a property
 of $G^T$, not of the truncation order of $G$. J.~Hu's five-point
 row-0 value of 0.18--0.21 (quoted) is numerically close, but the norms differ (max over the row here, a fraction of $\max|f\rho u|$
