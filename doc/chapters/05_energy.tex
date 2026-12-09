@@ -15,7 +15,7 @@ frozen $\rho$ and $V$ the kinetic energy changes by
 exactly, not only to leading order: the closure moves the state along the solid-body direction, and along that
 direction the kinetic energy \emph{is} the bound. Its sign is the sign of $\mathcal L\,\delta\mathcal L$ whenever $|R|<2|\mathcal L|$ (the only case met in the runs below, where $|R|\ll|\mathcal L|$): the closure
 raises KE where the scheme has lost AAM of the sign of $\mathcal L$ and lowers it where the scheme has gained it. Over a
-run the increments accumulate with $\rho$, $V$ and $I$ evolving, so the identity holds step by step and only
+run the increments accumulate with $\rho$ and $I$ evolving, so the identity holds for each application of the increment (each RK stage) and only
 approximately for the sum. Quoted (Xinyue Wang, the description of snapy \#365 at its merge commit \texttt{0e240e15}; a noisy W2 jet, 8000 steps, C16 and C32 at $\Omega$ and $4\Omega$; no committed driver reproduces these figures and only the description is public, so they are quoted and not reproduced here): $\Delta\mathrm{KE}$ of the closure equals $\Delta(\mathcal L^2/2I)$ to about
 three digits in all four cases; KE falls by $0.35\,\%$ where \texttt{full} alone gained AAM and rises by $0.12\,\%$ in the one case where it lost AAM (C32, $4\Omega$); \texttt{closure}/\texttt{off} KE stays at about 1.06 at C16, so the closure does not
 change \texttt{full}'s KE advantage. In the shallow-water runs of Section~\ref{sec:budget} there is no energy row, so this kinetic-energy change is not compensated anywhere. Per unit of removed residual the cost is $|\delta\mathrm{KE}|\simeq|\mathcal L R|/I$,
