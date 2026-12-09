@@ -29,8 +29,7 @@ to solid body the work-free closure degenerates and needs a fallback (proposed b
 implemented in snapy, not tested here). On the clean W2 flow, which is solid-body rotation, $\mathcal L^2=2\,\mathrm{KE}\,I$ exactly and the work-free increment is undefined; \hyp\ on the noisy jet the gap is second order in the noise amplitude, so that denominator is small and the work-free increment would be large and non-uniform; the solid-body
 increment is the safer of the two on nearly balanced zonal flows, at the price of the $\mathcal L R/I$ work above.
 
-\paragraph{Three dimensions.} \hyp\ (snapy's implementation as described in the \#357 thread; not measured here, though it can be checked against the \#365 code, where the closure touches the momentum rows only) the
-closure and the local torque enter the momentum equations only; the total-energy equation is untouched, so total
+\paragraph{Three dimensions.} Quoted from the code (snapy \texttt{25db1215}: \texttt{apply\_axial\_closure} modifies only the two horizontal momentum components): the closure enters the momentum equations only. \hyp\ (the local torque of \#363 and snapy's energy variable are not checked here) the local torque likewise enters the momentum equations only and the total-energy equation is untouched, so total
 energy is conserved and the kinetic-energy change of the increment is taken from, or given to, the internal energy
 cell by cell, with the local sign of $\bm v_c\cdot\delta\bm v_c$. Whether the torque work should instead appear as an
 explicit term of the energy row, so that the closure is thermodynamically neutral rather than energetically
