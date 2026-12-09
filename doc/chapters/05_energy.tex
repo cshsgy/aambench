@@ -8,7 +8,7 @@ with equality exactly when $\bm v_c=\omega\bm a_c$ for one $\omega$, i.e.\ for s
 floor on the kinetic energy of a state with a given AAM; it does not order two different states.
 
 \paragraph{A solid-body increment.} \derived\ The global closure of \#365 adds $\delta\bm v_c=\omega\bm a_c$ with one
-$\omega$ per stage, chosen so that the AAM residual $R$ of the stage is removed: $\delta\mathcal L=\omega I=-R$. Here $R$ is the change of the relative AAM $\mathcal L$ over the stage that the discrete torque does not account for, evaluated on the stage's own state after its time step and stage weight have been applied, so no further factor of $\Delta t$ or stage weight enters. At
+$\omega$ per stage, chosen so that the AAM residual of the stage is removed: $\delta\mathcal L=\omega I=-R$ with $R=w_2\,\Delta t\,R_c$, where $R_c$ is the residual rate of Section~\ref{sec:budget} evaluated on the stage's own state and $w_2$ the stage weight (snapy applies $\delta(\rho u_{\rm east})=-\rho s\,w_2\Delta t\,R_c/I$). At
 frozen $\rho$ and $V$ the kinetic energy changes by
 \begin{align*} \delta\mathrm{KE}&=\langle\bm v,\delta\bm v\rangle+\tfrac12\langle\delta\bm v,\delta\bm v\rangle
    =\omega\mathcal L+\tfrac12\omega^2I\\&=\frac{(\mathcal L+\delta\mathcal L)^2-\mathcal L^2}{2I}=\delta\Big(\frac{\mathcal L^2}{2I}\Big), \end{align*}
