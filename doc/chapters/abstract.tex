@@ -6,10 +6,10 @@ force has an $O(1)$, non-convergent defect along every seam, mostly a couple acr
 of the seam-face velocity lowers the defect ten- to hundredfold; a regularised linear-exact
 flux makes it first-order convergent for $N=8$--$64$ (constraint weight growing as $N^2$) at under 12\,\% time-step
 cost; exact removal succeeded only at the coarsest resolution and is open for compact flux maps.
-We write the AAM budget of snapy's three modes as exact identities, reproduce them to round-off, and verify
+We write snapy's three AAM budgets as exact identities, reproduce them to round-off and verify
 snapy's closure figures on CPU and CUDA. On 62-day Williamson-2 runs, flux-form transport with a local torque keeps
 the maximum over the run of the AAM drift 80--410 times below the default's, with a height error 0.29 rising to 0.68
-of the default's at C16--C96 (partly from a higher interpolation order). On the Galewsky jet, where no symmetry removes the residual, the gain is still 18--38-fold. A global closure removes the remaining drift
+of the default's at C16--C96 (partly the interpolation order). On the Galewsky jet, without that symmetry, the 20-day maximum drift at C32--C64 is 18--38 times below the default's, shrinking with resolution. A global closure removes the remaining drift
 to round-off at no measurable accuracy cost, changing kinetic energy per stage by the bound's change
 $\mathcal L^2/2I$ on the relative AAM (run check quoted from \#365).
 \end{abstract}

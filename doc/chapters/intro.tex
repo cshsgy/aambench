@@ -32,7 +32,7 @@ The second half is about snapy, the GPU rewrite of the SNAP model \citep{LiChen2
 the projection of the momentum onto the seam defect, $D$ the planetary AAM carried by the dissipative part of the mass
 flux and $T$ the error of the advective transport form; it reproduces the identities in the numpy testbed with a
 Rusanov flux, checks snapy's \texttt{aam} test on CPU and CUDA at a pinned revision, and runs the Williamson-2 flow \citep{Williamson1992} to
-62 days at C16--C96 and the Galewsky jet, where no symmetry removes $R_c$, to 20 days at C32--C64. Section~\ref{sec:energy} gives the energy bookkeeping of the global closure. Section~\ref{sec:open}
+62 days at C16--C96 and the Galewsky jet, where the symmetry argument does not apply, to 20 days at C32--C64. Section~\ref{sec:energy} gives the energy bookkeeping of the global closure. Section~\ref{sec:open}
 lists what is not settled, first among them whether a compact flux map with $\bm e=0$ exists at all.
 
 Two conventions run through the text. Each claim is tagged \derived, \measured\ or \hyp\ (Section~\ref{sec:conventions}),
