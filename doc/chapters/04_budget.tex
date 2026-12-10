@@ -34,20 +34,21 @@ for the four modes. \texttt{off} and \texttt{transport} drift monotonically, \te
 trend, and \texttt{full} with the global closure stays at round-off ($5\times10^{-13}$ after 8186 steps).}
 \label{fig:series}\end{figure*}
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_w2_ladder}
-\caption{Williamson-2 flow ($\alpha=0$) at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
+\caption{Williamson-2 flow ($\alpha=0$) at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C96, one block per
 panel (\texttt{results/snapy/w2/}). (a) $L^\infty$ error of $\phi$ against the steady state, relative to $\phi_0$;
-the grey line is second order. (b) Largest absolute-AAM drift over the run, as a fraction of the initial AAM. \texttt{full} keeps that maximum over the run (sampled every step) 80--281
-times below \texttt{off} (132--540 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution (\texttt{off} at \texttt{interp\_order} 2, \texttt{full} at 4); the global closure (open markers) removes the
+the grey line is second order. (b) Largest absolute-AAM drift over the run, as a fraction of the initial AAM. \texttt{full} keeps that maximum over the run (sampled every step) 80--410
+times below \texttt{off} (132--775 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution (\texttt{off} at \texttt{interp\_order} 2, \texttt{full} at 4); the global closure (open markers) removes the
 drift to round-off at the same height error.}
 \label{fig:w2}\end{figure*}
 \begin{deluxetable*}{lrrrrrrrr}
-\tablecaption{Williamson-2 ladder at the Earth's rate to 62 days on snapy \texttt{cbf86830} (\texttt{results/snapy/w2/summary.txt}): $\phi$ error against the steady state relative to $\phi_0$, absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the maximum over the run (sampled every step), mass change, and wall time on 12 (C16--C48) or 16 (C64) CPU threads; the \texttt{full+closure} C64 row is a separate run on 16 threads. \texttt{transport} and \texttt{full} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:w2}}
+\tablecaption{Williamson-2 ladder at the Earth's rate to 62 days on snapy \texttt{cbf86830} (\texttt{results/snapy/w2/summary.txt}): $\phi$ error against the steady state relative to $\phi_0$, absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the maximum over the run (sampled every step), mass change, and wall time on 12 (C16--C48) or 16 (C64, C96) CPU threads; the \texttt{full+closure} C64 row and the two C96 rows are separate runs on 16 threads (\texttt{transport} and \texttt{full+closure} were not run at C96). \texttt{transport} and \texttt{full} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:w2}}
 \tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{$\phi$ $L^\infty$} & \colhead{$\phi$ $L^2$} & \colhead{$\delta\mathcal L/\mathcal L_0$ end} & \colhead{$\delta\mathcal L/\mathcal L_0$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
 \startdata
 off & 16 & 4000 & $7.361\times10^{-3}$ & $4.111\times10^{-3}$ & $-2.923\times10^{-3}$ & $2.923\times10^{-3}$ & $-2.4\times10^{-13}$ & 53\\
 off & 32 & 8185 & $1.453\times10^{-3}$ & $5.367\times10^{-4}$ & $-3.040\times10^{-4}$ & $3.040\times10^{-4}$ & $-4.9\times10^{-13}$ & 103\\
 off & 48 & 12376 & $5.214\times10^{-4}$ & $1.695\times10^{-4}$ & $-8.527\times10^{-5}$ & $8.527\times10^{-5}$ & $-7.4\times10^{-13}$ & 161\\
 off & 64 & 16567 & $2.476\times10^{-4}$ & $7.663\times10^{-5}$ & $-3.503\times10^{-5}$ & $3.503\times10^{-5}$ & $-9.9\times10^{-13}$ & 249\\
+off & 96 & 24952 & $8.842\times10^{-5}$ & $2.657\times10^{-5}$ & $-1.013\times10^{-5}$ & $1.013\times10^{-5}$ & $-1.5\times10^{-12}$ & 614\\
 transport & 16 & 4002 & $5.363\times10^{-3}$ & $2.811\times10^{-3}$ & $-1.622\times10^{-3}$ & $1.622\times10^{-3}$ & $-2.4\times10^{-13}$ & 56\\
 transport & 32 & 8185 & $1.114\times10^{-3}$ & $4.158\times10^{-4}$ & $-1.587\times10^{-4}$ & $1.587\times10^{-4}$ & $-4.9\times10^{-13}$ & 119\\
 transport & 48 & 12376 & $4.204\times10^{-4}$ & $1.483\times10^{-4}$ & $-4.466\times10^{-5}$ & $4.466\times10^{-5}$ & $-7.4\times10^{-13}$ & 191\\
@@ -56,6 +57,7 @@ full & 16 & 4013 & $2.106\times10^{-3}$ & $8.867\times10^{-4}$ & $+2.218\times10
 full & 32 & 8186 & $6.091\times10^{-4}$ & $2.363\times10^{-4}$ & $+1.122\times10^{-6}$ & $2.079\times10^{-6}$ & $-4.9\times10^{-13}$ & 143\\
 full & 48 & 12376 & $2.598\times10^{-4}$ & $1.043\times10^{-4}$ & $+2.059\times10^{-7}$ & $3.966\times10^{-7}$ & $-7.4\times10^{-13}$ & 245\\
 full & 64 & 16567 & $1.398\times10^{-4}$ & $5.821\times10^{-5}$ & $+6.485\times10^{-8}$ & $1.247\times10^{-7}$ & $-9.9\times10^{-13}$ & 391\\
+full & 96 & 24952 & $6.012\times10^{-5}$ & $2.564\times10^{-5}$ & $+1.307\times10^{-8}$ & $2.471\times10^{-8}$ & $-1.5\times10^{-12}$ & 1155\\
 full+closure & 16 & 4013 & $2.098\times10^{-3}$ & $8.777\times10^{-4}$ & $-2.4\times10^{-13}$ & $2.4\times10^{-13}$ & $-2.4\times10^{-13}$ & 60\\
 full+closure & 32 & 8186 & $6.097\times10^{-4}$ & $2.362\times10^{-4}$ & $-5.0\times10^{-13}$ & $5.0\times10^{-13}$ & $-4.9\times10^{-13}$ & 140\\
 full+closure & 48 & 12376 & $2.599\times10^{-4}$ & $1.043\times10^{-4}$ & $-7.5\times10^{-13}$ & $7.5\times10^{-13}$ & $-7.4\times10^{-13}$ & 244\\
@@ -145,7 +147,7 @@ relative to $\phi_0$: \texttt{off} $7.361\times10^{-3}$ / $1.453\times10^{-3}$ /
 i.e.\ \texttt{full} stays below \texttt{off} at every tested resolution (0.29, 0.42, 0.50 of it) but with a lower order. The comparison with \texttt{off} includes the interpolation order: \texttt{off} runs at the default \texttt{interp\_order} 2 while \texttt{transport} and \texttt{full} use 4, and \texttt{transport} at order 4 alone is at 0.73--0.83 of \texttt{off}'s error, so part of \texttt{full}'s height-error gain is the interpolation order rather than the torque.
 Absolute AAM drift at 62 d, $\texttt{off}/\texttt{full}$: 132x / 271x / 414x by end value and 80x / 146x / 215x by
 the maximum over the run (\texttt{full} end drift $+2.2\times10^{-5}$, $+1.1\times10^{-6}$, $+2.1\times10^{-7}$, no sign
-change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. This is the favourable case for \texttt{full}: with $\alpha=0$ the flow is zonal about the polar axis, which lies in a mirror plane of the cube, so the residual $R_c$ that \texttt{full} cannot remove vanishes on the initial state by the symmetry argument above and stays small as the solution departs from it; the 80--281x is not a general figure. On a flow that is not zonal about such an axis, for instance the barotropic jet of \citet{Galewsky2004} once its instability has developed, symmetry does not remove $R_c$ and the drift of \texttt{full} would be set by it (not run here; Section~\ref{sec:open}). Mass is conserved to $1.0\times10^{-12}$ or better (C16--C64); all
+change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. This is the favourable case for \texttt{full}: with $\alpha=0$ the flow is zonal about the polar axis, which lies in a mirror plane of the cube, so the residual $R_c$ that \texttt{full} cannot remove vanishes on the initial state by the symmetry argument above and stays small as the solution departs from it; the 80--410x is not a general figure. On a flow that is not zonal about such an axis, for instance the barotropic jet of \citet{Galewsky2004} once its instability has developed, symmetry does not remove $R_c$ and the drift of \texttt{full} would be set by it (not run here; Section~\ref{sec:open}). Mass is conserved to $1.5\times10^{-12}$ or better (C16--C96); all
 runs finite; wall time 53--245 s per run on 12 CPU threads (snapy sha, command and norms in \texttt{results/snapy/w2/README.md}). \hyp\ (from the \#357 discussion, untested here): the
 second-order behaviour of \texttt{full} comes from the local torque it shares with the testbed scheme, not
 from the cubic ghost rule, since \texttt{transport} with the same ghosts keeps order 2.3--2.4.
@@ -155,6 +157,7 @@ $1.398\times10^{-4}$, i.e.\ C48$\to$C64 orders 2.59 / 2.48 / 2.15 ($L^2$ 2.76 / 
 stays near second order while \texttt{off} and \texttt{transport} reach 2.59 and 2.48; \texttt{full}'s error is 0.56 of
 \texttt{off}'s at C64 and its AAM gain over \texttt{off} grows to 540x by end value (281x by the maximum over the run;
 end drift $+6.5\times10^{-8}$), \texttt{transport} stays at 1.9x (\measured).
+A C96 row for \texttt{off} and \texttt{full} (16 threads, 24952 steps, 614 and 1155 s) answers whether the lower order of \texttt{full} closes the gap: C64$\to$C96 orders are 2.54 / 2.08 ($L^\infty$, \texttt{off} / \texttt{full}) and 2.61 / 2.02 ($L^2$), \texttt{full}'s error at C96 is $6.012\times10^{-5}$ ($L^\infty$) and $2.564\times10^{-5}$ ($L^2$), i.e.\ 0.68 and 0.97 of \texttt{off}'s ($8.842\times10^{-5}$, $2.657\times10^{-5}$), so \texttt{full} is still below \texttt{off} in both norms at C96, but the gap is closing: in $L^2$ the two have nearly met, and if the C64$\to$C96 orders persist the curves cross at about C100 in $L^2$ and about C220 in $L^\infty$; its AAM gain over \texttt{off} is 775x by end value and 410x by the maximum over the run (end drift $+1.3\times10^{-8}$) (\measured).
 With the global closure of \#365 on top (\texttt{conserve-axial-momentum-closure: true}, same runs): the absolute AAM
 drift is at round-off, $2.4\times10^{-13}$ / $5.0\times10^{-13}$ / $7.5\times10^{-13}$ / $1.0\times10^{-12}$ by the maximum over the run at
 C16/C32/C48/C64 (matching the mass round-off $\delta M/M$ of each run, Table~\ref{tab:w2}), and the $\phi$ error is within 0.4\% ($L^\infty$) and 1.01\% ($L^2$) of \texttt{full}'s ($L^\infty$ $2.098\times10^{-3}$ /

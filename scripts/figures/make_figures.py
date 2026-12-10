@@ -62,9 +62,9 @@ for i, m in enumerate(modes):
         a2.plot(nx, dr, ls='none', marker='o', markerfacecolor='white', markeredgecolor=C[i], label=names[m], zorder=5)
     else:
         a1.plot(nx, e, '-o', **mk); a2.plot(nx, dr, '-o', **mk)
-ref = np.array([16, 64]); a1.plot(ref, 7.36e-3 * (16 / ref) ** 2, color=INK2, lw=0.8); a1.text(45, 1.5e-3, r'$C^{-2}$', color=INK2, fontsize=8)
+ref = np.array([16, 96]); a1.plot(ref, 7.36e-3 * (16 / ref) ** 2, color=INK2, lw=0.8); a1.text(45, 1.5e-3, r'$C^{-2}$', color=INK2, fontsize=8)
 for ax, yl, t in ((a1, r'$L^\infty$ error of $\phi$ at 62 d  [$\phi_0$]', '(a) height error'), (a2, r'max$_t\,|L(t)-L_0|/|L_0|$', '(b) AAM drift')):
-    ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xticks([16, 32, 48, 64]); ax.set_xticklabels(['C16', 'C32', 'C48', 'C64'])
+    ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xticks([16, 32, 48, 64, 96]); ax.set_xticklabels(['C16', 'C32', 'C48', 'C64', 'C96'])
     ax.set_xlabel('resolution'); ax.set_ylabel(yl); ax.set_title(t, loc='left', fontsize=9, color=INK)
 a1.legend(loc='lower left', fontsize=7.5)
 a2.set_ylim(1e-14, 1e-1)
