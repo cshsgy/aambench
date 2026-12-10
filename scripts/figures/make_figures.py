@@ -2,6 +2,7 @@
   fig_seam_defect  : row-0 / row-1 / interior max of the pinned-force defect vs N, three stencils (seam_pin_6pt.txt)
   fig_w2_ladder    : Williamson-2 at 62 d, phi Linf error and per-step-max AAM drift vs C, four modes (results/snapy/w2/*.json)
   fig_budget       : |R_c|, |D|, |T| vs N on the noisy jet, polar axis, c0 = 1 (budget_dissipative.txt)
+  fig_galewsky     : Galewsky jet at C64, zonal asymmetry and |dL/L| vs time, four modes (results/snapy/galewsky/*.json)
 Usage: python scripts/figures/make_figures.py <out_dir_pdf> [<out_dir_png>]"""
 import sys, os, json, glob, re, numpy as np
 import matplotlib; matplotlib.use('Agg')
@@ -131,3 +132,20 @@ ax.text(9, 2e-12, 'exact (solver precision)', color=INK2, fontsize=7.5, va='bott
 ax.text(18, 3e-7, 'N >= 16: inconsistent system,\nsolver-limited values', color=INK2, fontsize=7.5)
 ax.legend(loc='lower right', fontsize=7)
 save(fig, 'fig_seam_G')
+
+# ---------------------------------------------------------------- fig 6: Galewsky jet at C64, asymmetry and AAM drift vs time
+gruns = {}
+for fjs in glob.glob(os.path.join(ROOT, 'results/snapy/galewsky/galewsky_*.json')):
+    d = json.load(open(fjs)); gruns.setdefault(d['mode'], {})[d['nx']] = d
+fig, (g1, g2) = plt.subplots(1, 2, figsize=(7.0, 3.0), constrained_layout=True)
+nxg = 64
+for i, m in enumerate(modes):
+    if m not in gruns or nxg not in gruns[m]: continue
+    se = gruns[m][nxg]['series']; t = np.array([r['t_days'] for r in se]); asym = np.array([r['asym'] for r in se]); y = np.array([abs(r['dL_over_L']) for r in se])
+    st = dict(ls='none', marker='o', markersize=3, markerfacecolor='white', markeredgecolor=C[i]) if m == 'full+closure' else dict(color=C[i])
+    g1.plot(t, asym, label=names[m], **st); g2.plot(t, y, label=names[m], **st)
+g1.set_yscale('log'); g1.set_ylabel(r'rms$(\phi-\bar\phi)/gh_0$'); g1.set_title('(a) C64, departure from zonal', loc='left', fontsize=9, color=INK)
+g2.set_yscale('log'); g2.set_ylim(1e-15, 1e-2); g2.set_ylabel(r'$|L(t)-L_0|/|L_0|$'); g2.set_title('(b) C64, AAM drift', loc='left', fontsize=9, color=INK)
+for ax in (g1, g2): ax.set_xlabel('time [days]'); ax.set_xlim(0, 20)
+g2.legend(loc='center right', fontsize=7.5)
+save(fig, 'fig_galewsky')
