@@ -91,7 +91,7 @@ $\beta\to-\beta$ there.
 
 What the proposition does not say: it is a statement about (a), (b) and these two panel-local $G$. Dropping any one
 escapes it: a $C$ that does work, a closure against a different flux, a nonlinear $C$, or a $G$ whose seam stencil
-is linear-exact (next paragraph) are not covered. The side study's 22\,\% seam-row figure (its part 1; a fraction of $\max|f\rho u|$, no command or commit, not run in snapy) is the same
+is linear-exact (next paragraph) are not covered. The \#357 side study's 22\,\% seam-row figure (Section~\ref{sec:conventions}; its part 1; a fraction of $\max|f\rho u|$, no command or commit, not run in snapy) is the same
 defect in a different norm and is quoted, not reproduced.
 
 \paragraph{What $G$ would have to satisfy for $\bm e=0$.} \derived\ The necessary and sufficient condition for the
@@ -159,8 +159,8 @@ $\sum V_c\bm K_c\cdot\bm e_c$ over the same cells (the \emph{tau} column of the 
 at round-off on the polar axis ($\le10^{-15}$ in the results file and in an independent rerun, every stencil and $N$); on the tilted axis it is small but not
 clearly convergent: $9.8\times10^{-4}$, $2.4\times10^{-5}$, $4.6\times10^{-5}$, $2.0\times10^{-5}$ for the two-point flux and
 $1.7\times10^{-3}$, $4.1\times10^{-4}$, $1.2\times10^{-4}$, $3.2\times10^{-5}$ for the six-point flux with linear ghosts (cubic
-ghosts $6$--$13\,\%$ lower), $N=8$--$64$. Xinyue's check on the same operators (review of PR~1; two-point flux, $N=16$ and $64$)
-gave the two-point values above. So the pinned force fails (c) by a seam-local defect of $O(1)$ amplitude, mostly a
+ghosts $6$--$13\,\%$ lower), $N=8$--$64$. An independent co-author check of the same operators (two-point flux, $N=16$ and $64$; quoted, contributions
+note) gave the two-point values above. So the pinned force fails (c) by a seam-local defect of $O(1)$ amplitude, mostly a
 couple across the seam, whose net force and first moment over the pair of seam rows are $O(h^2)$ (the order of an $O(1)$ couple, and dependent on $G$; see the paragraph beginning `What this means' after the moment table below) and no
 net AAM on the polar axis (on the tilted axis at most $2\times10^{-3}$ in the table's unit, order unresolved); a global
 closure can hide it in a budget while the local field stays wrong.
@@ -195,7 +195,7 @@ The measured fact is only that the six-point flux moves part of the defect from 
 $0.045$--$0.067$, Section~\ref{sec:seam}, not converging) and lowers the row-0 max by $9$--$17\,\%$.
 
 \paragraph{First-moment invariance: what holds and what does not.} \derived\ for the identity, otherwise quoted
-(apart from $|\bm M_0|$, which is in \texttt{seam\_moments.txt}, the numbers of this paragraph come from independent checks by Xinyue Wang and by Xi Zhang, which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face stencils of their own for $N=8$--$64$ on both axes; they are not produced by a committed script). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
+(apart from $|\bm M_0|$, which is in \texttt{seam\_moments.txt}, the numbers of this paragraph come from two independent co-author checks, A and B (contributions note), which rerun \texttt{seam\_moments.py} byte-identically and test ten seam-face stencils of their own for $N=8$--$64$ on both axes; they are not produced by a committed script). Call a compact $G$ \emph{admissible} if (i) its weights for every face sum to the
 face measure, $\sum_c\bm g_{fc}=\bm n_fl_f$, and (ii) its weighted deposit point is the face midpoint,
 $\sum_c\bm g_{fc}\otimes(\bm x_c-\bm x_f)=0$. Three statements, in decreasing strength:
 (1) For the force that the faces of one seam deposit, $\sum_c(G^Td\psi)_c$ and $\sum_c(G^Td\psi)_c\otimes\bm x_c$ over
@@ -204,12 +204,12 @@ $10^{-16}$, including a kernel with $O(1)$ random weights). These moments are $O
 0.075,0.038,0.019$ per seam. (2) The moments of the full defect $V\bm e$ over a fixed strip of rows around a seam are
 $O(h^2)$, but they are \emph{not} $G$-independent in general: on the literal footprint of one seam's faces, admissible
 kernels that agree exactly on (1) differ on the $V\bm e$ moments by as much as the moments themselves
-($4.5\times10^{-3}$ to $1.4\times10^{-4}$ against $1.5\times10^{-2}$ to $2.7\times10^{-4}$, Xinyue's check), and over the
-strip of rows $\le3$ on both sides of a seam Xi's check finds $|\Delta\bm Z|$ of $1.6\times10^{-4}$ to $1.3\times10^{-3}$
+($4.5\times10^{-3}$ to $1.4\times10^{-4}$ against $1.5\times10^{-2}$ to $2.7\times10^{-4}$, check A), and over the
+strip of rows $\le3$ on both sides of a seam check B finds $|\Delta\bm Z|$ of $1.6\times10^{-4}$ to $1.3\times10^{-3}$
 against $|\bm Z|=1.5\times10^{-3}$ at $N=32$ (polar); over a fixed region large enough to contain every modified stencil
 the moments agree between exactly admissible kernels to about $h^3$ ($7.3\times10^{-5}$ and $1.6\times10^{-4}$ at
 $N=32$ against a size of $2\times10^{-3}$, $4.5\times10^{-6}$ and $1.1\times10^{-5}$ at $N=64$ against $3.3\times10^{-4}$;
-Xinyue's check), the
+check A), the
 residue coming from neighbouring seams' faces at the cube corners. The table's $\bm Z$, $\bm F$ and $\tau$ therefore
 characterise the two-point flux, not a class.
 (3) Neither two-point form is exactly admissible: the ghost form deposits $0.165h^2$ off the face radially (and
@@ -225,9 +225,9 @@ $O(1)$ couple, not a statement that the couple is small or $G$-independent; the 
 $\sum V(\bm e\cdot\bm n_\perp)(\bm x\cdot\bm\nu)/h^2$, with $\bm\nu=\bm m\times\bm t/|\bm m\times\bm t|$ the seam-plane
 normal (so $\bm x\cdot\bm\nu$ is the across-seam lever), summed over rows $\le3$ on both sides and taken as the maximum
 over the 12 seams, $h=\pi/2N$, stays at $0.135,0.122,0.108,0.103$ for the two-point flux and $0.040,0.036,0.037,0.036$
-for the six-point flux ($N=8$--$64$, polar; quoted from Xi's check and reproduced by Xinyue's), a factor three between
+for the six-point flux ($N=8$--$64$, polar; quoted from check B and reproduced by check A), a factor three between
 the two. Row-local
-$\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$ (quoted from Xi's check;
+$\sin2\beta$ fits of $\bm e\cdot\bm n_\perp$ and $\bm e\cdot\bm t$ give coefficients of $0$--$0.07$ (quoted from check B;
 \texttt{seam\_moments.txt} holds only the relative residuals): the $\sin2\beta$ coefficients are at most $0.07$ in the rows checked, and on the tilted axis the fit residuals of $0.70$--$0.86$ show that no single harmonic describes the row.
 
 \paragraph{Can a compact re-weighting of the seam faces remove the defect?} \derived\ For a linear $\psi=\bm a\cdot\bm x$ the
@@ -256,25 +256,26 @@ $[-0.36,0.63]$: the row-0 max falls from $0.204$ to $0.085,0.066,0.053$ ($N=8,16
 falls at orders $1.6$--$1.9$ ($3.6\times10^{-2}$, $1.2\times10^{-2}$, $3.3\times10^{-3}$); the defect is lowered, not removed, and
 spreads into rows 1--2 ($0.036$, $0.021$ at $N=16$). (2) Full quadratic exactness on three rings is consistent at $N=8$: the
 tangential defect is $10^{-13}$ in every row on both axes with weights in $\pm2.95$. From $N=16$ the tested solves leave nonzero constraint residuals
-(converged residual $3.5\times10^{-3}$ on snapy's own panel geometry, Jiheng Hu's lane; incompatibility of the system is not
+(converged residual $3.5\times10^{-3}$ in a co-author's solves on snapy's own panel geometry, quoted here and below as the
+snapy-geometry solves, contributions note; incompatibility of the system is not
 proved, see the count below): a least-squares solution with weights
 $\pm3.5$ leaves rows 0--2 at $3\times10^{-5}$ and rows 3--5 at $2$--$5\times10^{-3}$ ($L^1$ $8.4\times10^{-4}$), a converged one
 puts an $O(1)$ error on row 4 at the edge of the stencil with weights $-73$ to $+93$. The weights alternate in sign and the
 weighted deposit point of a seam face sits $6$, $13$ and $44$ cells from the face midpoint ($N=8,16,64$); the spectral radius of
 the linear wave pair built on this $G$, which sets the explicit time step, grows by $5.4\times$ at $N=8$ and $64\times$ at $N=16$
-(quoted, same lane), $406\times$ with (ii) imposed. (3) Imposing (ii) exactly drives the weights to $\pm18$ at $N=16$; bounding
+(quoted, snapy-geometry solves), $406\times$ with (ii) imposed. (3) Imposing (ii) exactly drives the weights to $\pm18$ at $N=16$; bounding
 them, $|w|\le1.5$, gives early-stopped least-squares iterates (the trust-region solver stops at its first step for
 $N\ge16$) with weights within $\pm1.2$, the deposit point $0.2$--$0.5$ cells from the face midpoint, and the row-0 defect at
 $4.7\times10^{-3}$, $1.6\times10^{-3}$, $4.1\times10^{-3}$ for $N=16,32,64$ (tilted axis $3.8$, $3.7$, $5.7\times10^{-3}$), rows
 1--2 at the same level and rows $\ge3$ at the two-point interior level: reductions of $46\times$, $144\times$ and $61\times$
 at these $N$, with no order visible in the three points. These iterates are not the bounded optimum: a near-optimal ADMM iterate of the same problem at $N=16$
-(KKT residual $1.5\times10^{-7}$, quoted, Jiheng Hu's lane) lowers the cost by $2.6\,\%$ against the mid-tolerance
+(KKT residual $1.5\times10^{-7}$, quoted, snapy-geometry solves) lowers the cost by $2.6\,\%$ against the mid-tolerance
 iterate of the table ($2.032\times10^{-2}$ against $2.087\times10^{-2}$; $6.6\,\%$ against the loose one) with 1640 weights on the bound, its deposit point $1.8$ cells from
 the face, and a wave-pair spectral radius $9.4\times$ the two-point value, for a row-0 gain from $5.3$ to $3.8\times10^{-3}$;
 the early-stopped iterates give $1.6\times$ ($N=16$) and $2.7\times$ ($N=32$). The near-centred weights are therefore a
 property of the early stop, not of the bounded optimum, and the face-velocity accuracy of these iterates is not established:
 their deposit offsets are recorded in cell units and do not decay with $N$. (4) The
-closed-form grid-line sampling gives row-0 $0.25$--$0.30$ and $|E|=0.30$, as derived. Independent 1-D check (Tianhao Le, quoted):
+closed-form grid-line sampling gives row-0 $0.25$--$0.30$ and $|E|=0.30$, as derived. Independent one-dimensional check (a co-author's, quoted; contributions note):
 in a metric-jump model the compact conditions (i)+(ii)+(iii) are infeasible with an $h$-independent floor; on the 2-D seam the
 leading obstruction vanishes by mirror symmetry, which is why $N=8$ is consistent and the question is only decided at $N\ge16$.
 \begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2pt}
@@ -308,10 +309,10 @@ $N$ because at small $N$ the bands of a panel's four seams overlap and share tou
 count between $N=32$ and $64$. The same system without (ii), whose solves leave nonzero residuals from $N=16$ above, has
 $6552/12576$, $22008/27936$, $53688/58656$ and $117048/120096$: fewer equations than unknowns at every measured $N$, so
 the count does not explain those residuals. The committed least-squares residual of that system at $N=16$ is
-$5.8\times10^{-5}$ on the unnormalised rows; the $3.5\times10^{-3}$ is Jiheng Hu's converged residual on the de-duplicated
+$5.8\times10^{-5}$ on the unnormalised rows; the $3.5\times10^{-3}$ is the converged residual of the snapy-geometry solves on the de-duplicated
 system (quoted). The system is also strongly rank-deficient: beyond the $2$ null directions per touched cell from $\bm x^T\bm x=1$ it has at least 600
 further null directions at $N=16$, and its smallest non-zero singular value falls from $1.60\times10^{-3}$ at $N=8$ to
-$3.77\times10^{-5}$ at $N=16$ (quoted, Jiheng Hu's lane, on snapy's panel geometry). \hyp\ The counts and the rank
+$3.77\times10^{-5}$ at $N=16$ (quoted, snapy-geometry solves). \hyp\ The counts and the rank
 deficiency motivate a fixed-ring feasibility hypothesis: that exact quadratic consistency on a stencil of fixed ring
 count holds only up to a resolution set by that count, and that linear exactness alone ($4$ equations per touched cell,
 $\approx41$ per row-0 cell) remains feasible because its system stays underdetermined. Neither is established by the
@@ -335,7 +336,7 @@ doublings on both axes, against the non-convergent $0.20$--$0.25$ of the two-poi
 4.4\times10^{-4}$ (orders $1.9$, $1.8$, $1.9$), the weights stay in $[-0.07,0.59]$ at every $N$, the deposit point of a
 seam face is $0.33$--$0.35$ cells from the face midpoint (two-point: $0.20$--$0.23$), and the spectral proxy, the largest
 singular value of the scaled divergence operator that sets the explicit time step of the wave pair (calibrated against
-Jiheng Hu's eigenvalues to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. The constraint residuals
+the eigenvalues of the snapy-geometry solves to three digits), is $1.12,1.08,1.05,1.03$ times the two-point value. The constraint residuals
 of these solves, the largest entry of $A\bm w-\bm b$ over the unnormalised consistency and linear-exactness rows, are
 $1.9\times10^{-2},1.2\times10^{-2},3.9\times10^{-3}$ at $\mu=10^3$ ($N=8,16,32$) and $1.1\times10^{-4}$ at $\mu=10^5$
 ($N=64$); on the row-normalised system they are $1.2\times10^{-2},4.2\times10^{-3},1.8\times10^{-3},4.3\times10^{-5}$. They
@@ -373,4 +374,5 @@ that is not of this form, a non-compact or Galerkin one in which the seam is not
 \citep[the mimetic and compatible finite-element constructions of][]{ThuburnCotter2012,ThuburnCotterDubos2014,CotterShipton2012},
 is the remaining route and is listed in Section~\ref{sec:open}; the scheme this document evaluates stays the cell-form Coriolis
 force with the local torque and the global closure of Section~\ref{sec:budget}. The constructions and checks of this paragraph
-were developed with the co-authors; the lanes run by Jiheng Hu and Tianhao Le are quoted above.
+were developed with the co-authors; the snapy-geometry solves and the one-dimensional model quoted above are credited in the
+contributions note.

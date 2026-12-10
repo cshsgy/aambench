@@ -19,7 +19,7 @@ Row 0 does not converge; interior is second order. Across a seam the neighbour c
 own centre (offset $\le 2\times10^{-14}$ cell); relative to the continuation of the own grid line it is offset by
 approximately $\tfrac12\sin 2\beta$ cells, $\beta$ the panel-local along-seam angle of the face (measured max 0.40/0.43/0.45/0.46
 and mean 0.24--0.26 at $N=8\ldots64$), zero at mid-edge, largest at the corners.
-The mirror and grid-line offsets agree with a check by J.~Hu on snapy \texttt{cbf86830} (quoted). Two forms of the two-point flux appear in the results
+The mirror and grid-line offsets agree with a co-author's check on snapy \texttt{cbf86830} (quoted; contributions note). Two forms of the two-point flux appear in the results
 files: \texttt{seam\_pin.py} (the table above, \texttt{seam\_pin\_2pt.txt}) deposits the neighbour half of a seam-face
 jump into the mirror cell, while the \texttt{sten 2} rows of \texttt{seam\_pin\_6pt.txt} and \texttt{seam\_moments.py}
 (Section~\ref{sec:pinning}) deposit it through the ghost interpolation along the neighbour's edge, the panel-local form
@@ -39,7 +39,7 @@ $0.006$--$0.007$ and stays there (0.024/0.011/0.0064/0.0074), the interior conve
 (0.012/0.0032/0.0008/0.0002). Linear and cubic panel-edge ghosts differ by under 10\% in row 0 for $N\ge16$
 ($+24\%$ at $N=8$), by at most 6\% in row 2 ($+6.0\%$, $-5.3\%$, $+0.5\%$, $0$ at $N=8\ldots64$) and not at all in
 the interior (rows $\ge3$). So the wider stencil spreads the non-converging defect into row 1 and does not remove it,
-and the ghost order is not the cause. This agrees with the side study (linear or cubic alike). Nor is the formal
+and the ghost order is not the cause. This agrees with the \#357 side study (Section~\ref{sec:conventions}; linear or cubic alike). Nor is the formal
 order of the scheme: the panel-boundary treatment of the fourth-order multiblock scheme of \citet{McCorquodale2015},
 rebuilt in the testbed (\measured, \texttt{seam\_pin\_ls.py}, \texttt{results/geometry/seam\_pin\_ls.txt}; ghosts filled
 by a least-squares cubic Taylor fit on their 13-cell neighbour-panel stencil, which makes the ghost values fourth-order
@@ -50,6 +50,6 @@ and its wide stencil carries the non-converging defect into the rows it reaches 
 0.009--0.017 with the averaging and 0.019--0.036 without, flat in $N$, against the $O(h^2)$ interior of the edge-line
 ghosts).
 A fourth-order solution scheme is not adjoint-consistent for $\psi$ at the seam by itself: the defect is a property
-of $G^T$, not of the truncation order of $G$. J.~Hu's five-point
-row-0 value of 0.18--0.21 (quoted) is numerically close, but the norms differ (max over the row here, a fraction of $\max|f\rho u|$
+of $G^T$, not of the truncation order of $G$. A co-author's five-point
+row-0 value of 0.18--0.21 (quoted; contributions note) is numerically close, but the norms differ (max over the row here, a fraction of $\max|f\rho u|$
 there), so the agreement in value is not a like-for-like check.
