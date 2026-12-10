@@ -34,7 +34,7 @@ for the four modes. \texttt{off} and \texttt{transport} drift monotonically, \te
 trend, and \texttt{full} with the global closure stays at round-off ($5\times10^{-13}$ after 8186 steps).}
 \label{fig:series}\end{figure*}
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_w2_ladder}
-\caption{Williamson-2 flow at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
+\caption{Williamson-2 flow ($\alpha=0$) at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
 panel (\texttt{results/snapy/w2/}). (a) $L^\infty$ error of $\phi$ against the steady state, relative to $\phi_0$;
 the grey line is second order. (b) Largest absolute-AAM drift over the run, as a fraction of the initial AAM. \texttt{full} keeps that maximum over the run (sampled every step) 80--281
 times below \texttt{off} (132--540 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution (\texttt{off} at \texttt{interp\_order} 2, \texttt{full} at 4); the global closure (open markers) removes the
@@ -134,7 +134,7 @@ The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy
 device noise); the round-off arms differ in the last digits (e.g.\ arm (a) \texttt{transport} 9.5e-16 vs 1.5e-15), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
 \paragraph{W2 convergence to 62 days (CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}, Table~\ref{tab:w2}; \texttt{w2\_convergence.py} in \texttt{scripts/snapy/},
-\texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$~m\,s$^{-1}$, $\phi_0=2.94\times10^4$~m$^2$\,s$^{-2}$,
+\texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate (rotation axis $\alpha=0$, i.e.\ zonal flow about the polar axis; $u_0=38.6$~m\,s$^{-1}$, $\phi_0=2.94\times10^4$~m$^2$\,s$^{-2}$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with
 \texttt{interp\_order: 4}). Every figure reproduces the C16--C48 rows posted in the \#357 discussion on 2026-11-14 (measured on the branch
@@ -145,7 +145,7 @@ relative to $\phi_0$: \texttt{off} $7.361\times10^{-3}$ / $1.453\times10^{-3}$ /
 i.e.\ \texttt{full} stays below \texttt{off} at every tested resolution (0.29, 0.42, 0.50 of it) but with a lower order. The comparison with \texttt{off} includes the interpolation order: \texttt{off} runs at the default \texttt{interp\_order} 2 while \texttt{transport} and \texttt{full} use 4, and \texttt{transport} at order 4 alone is at 0.73--0.83 of \texttt{off}'s error, so part of \texttt{full}'s height-error gain is the interpolation order rather than the torque.
 Absolute AAM drift at 62 d, $\texttt{off}/\texttt{full}$: 132x / 271x / 414x by end value and 80x / 146x / 215x by
 the maximum over the run (\texttt{full} end drift $+2.2\times10^{-5}$, $+1.1\times10^{-6}$, $+2.1\times10^{-7}$, no sign
-change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. Mass is conserved to $1.0\times10^{-12}$ or better (C16--C64); all
+change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. This is the favourable case for \texttt{full}: with $\alpha=0$ the flow is zonal about the polar axis, which lies in a mirror plane of the cube, so the residual $R_c$ that \texttt{full} cannot remove vanishes on the initial state by the symmetry argument above and stays small as the solution departs from it; the 80--281x is not a general figure. On a flow that is not zonal about such an axis, for instance the barotropic jet of \citet{Galewsky2004} once its instability has developed, symmetry does not remove $R_c$ and the drift of \texttt{full} would be set by it (not run here; Section~\ref{sec:open}). Mass is conserved to $1.0\times10^{-12}$ or better (C16--C64); all
 runs finite; wall time 53--245 s per run on 12 CPU threads (snapy sha, command and norms in \texttt{results/snapy/w2/README.md}). \hyp\ (from the \#357 discussion, untested here): the
 second-order behaviour of \texttt{full} comes from the local torque it shares with the testbed scheme, not
 from the cubic ghost rule, since \texttt{transport} with the same ghosts keeps order 2.3--2.4.
