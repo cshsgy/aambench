@@ -21,7 +21,8 @@ flux, $C$ the linear Coriolis operator, $\langle\cdot,\cdot\rangle_V$ the $V$-we
 follow snapy's \citep[the cubed-sphere, GPU successor of SNAP,][]{LiChen2019SNAP} \texttt{dynamics/conserve-axial-momentum} key: \texttt{off} (advective transport, cell Coriolis),
 \texttt{transport} (flux-form relative AAM and metric source, cell Coriolis) and \texttt{full} (\texttt{transport}
 plus the local torque of the dissipative mass flux); \texttt{closure} is the global solid-body increment of \#365. snapy pull requests are cited by number: \#357
-(\url{https://github.com/chengcli/snapy/pull/357}, the flux-form AAM and its review discussion) and \#365
+(\url{https://github.com/chengcli/snapy/pull/357}, the flux-form AAM and its review discussion), \#363
+(\url{https://github.com/chengcli/snapy/pull/363}, the local torque: \texttt{full} on top of \#357) and \#365
 (\url{https://github.com/chengcli/snapy/pull/365}, the global closure).
 
 \paragraph{Units of the numbers.} Geometry errors of the pinned force are per unit $\Omega a=\max_c|\nabla\psi_c|$
