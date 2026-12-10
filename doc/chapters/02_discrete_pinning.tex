@@ -99,7 +99,9 @@ given axis is $G^T d\psi=V\nabla\psi$ for that one $\psi$. If $\bm e=0$ is requi
 ranges over $\Omega(a^2-(\hat{\bm\Omega}\cdot\bm x)^2)$, so the condition becomes exactness of $V^{-1}G^T d$ on the
 homogeneous quadratic forms $\bm x^T A\bm x$ (the span of $(\bm a\cdot\bm x)^2$); it does not ask for exactness on
 linear functions, and exactness on all quadratics of position is sufficient but more than needed. With the
-discrete divergence $\mathrm{Div}=-G^T$ this is the discrete gradient theorem holding cell by cell on those forms. On a
+discrete divergence $(\mathrm{Div}\,\bm v)_c=V_c^{-1}\sum_f\sigma_{cf}(G\bm v)_f$, i.e.\ $\mathrm{Div}=-V^{-1}d^TG$, so that
+$\langle\mathrm{Div}\,\bm v,\psi\rangle_V=-\langle\bm v,V^{-1}G^Td\psi\rangle_V$ and the pinned-force operator $V^{-1}G^Td$ is minus the
+$\langle\cdot,\cdot\rangle_V$-adjoint of $\mathrm{Div}$, this is the discrete gradient theorem holding cell by cell on those forms. On a
 lat--lon grid the two-point flux has it for $\psi$ because $\psi$ depends on latitude alone and the faces are
 aligned with its level lines; $\psi$ is then an exact invariant of discrete solid-body advection,
 $(G\bm K)_f(d\psi)_f=0$ face by face, and the right side of (b) vanishes on $\bm K$ as the left side does by (a).
