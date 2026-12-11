@@ -17,27 +17,27 @@ $N$ & row-0 max & row-0 rms & row-1 max & rows $\ge3$ max\\\midrule
 32 & 0.231 & 0.088 & 0.0025 & 0.0024\\ 64 & 0.252 & 0.089 & 0.0006 & 0.0006\\\bottomrule\end{tabular}\end{center}
 Row 0 does not converge; interior is second order. Across a seam the neighbour centre is the exact mirror of the
 own centre (offset $\le 2\times10^{-14}$ cell); relative to the continuation of the own grid line it is offset by
-approximately $\tfrac12\sin 2\beta$ cells, $\beta$ the panel-local along-seam angle of the face (measured max 0.40/0.43/0.45/0.46
+the leading-order estimate $\tfrac12\sin 2\beta$ cells, $\beta$ the panel-local along-seam angle of the face (measured max 0.40/0.43/0.45/0.46
 and mean 0.24--0.26 at $N=8\ldots64$), zero at mid-edge, largest at the corners.
 The mirror and grid-line offsets agree with a co-author's check on snapy \texttt{cbf86830} (quoted; contributions note). Two forms of the two-point flux appear in the results
 files: \texttt{seam\_pin.py} (the table above, \texttt{seam\_pin\_2pt.txt}) deposits the neighbour half of a seam-face
 jump into the mirror cell, while the \texttt{sten 2} rows of \texttt{seam\_pin\_6pt.txt} and \texttt{seam\_moments.py}
 (Section~\ref{sec:pinning}) deposit it through the ghost interpolation along the neighbour's edge, the panel-local form
 snapy uses. Rows~1 and inward coincide; row 0 differs: max 0.2039 vs 0.2044 at $N=8$ and equal to three digits from
-$N=16$; rms 0.0906 vs 0.1020 at $N=8$ and 0.0873 vs 0.0893 at $N=16$, equal to three digits from $N=32$. The table
+$N=16$; rms 0.0906 vs 0.1020 at $N=8$ and 0.0873 vs 0.0893 at $N=16$, within 0.2--0.5\,\% (0.0884 vs 0.0882, 0.0893 vs 0.0889) from $N=32$. The table
 above reports the mirror-cell form. A wider seam stencil whose face-velocity interpolation is linear-exact (least-squares weights over the own cell,
 the mirror neighbour and their along-seam neighbours; \texttt{seam\_pin\_reweight.py},
 \texttt{results/geometry/seam\_pin\_reweight.txt}; this is not the linear exactness of $V^{-1}G^Td$ of
 Section~\ref{sec:pinning}) makes the defect worse: row-0 max 0.28 ($0.276$--$0.285$ at $N=8$--$32$, against
-$0.204$--$0.231$) and row-1 max 0.14 (against $0.034$--$0.0025$).
+$0.204$--$0.231$) and row-1 max 0.136--0.139 at $N=8$--$32$ (against $0.034$--$0.0025$).
 
 \paragraph{Six-point central flux.}\measured\ (\texttt{seam\_pin6.py}, \texttt{results/geometry/seam\_pin\_6pt.txt}):
 with the cp5-central face weights (the central part of snapy's weno5 velocity reconstruction with
 \texttt{shock: false}) and the ghost weights transposed back onto the neighbour panel, row-0 max is
 0.186/0.196/0.205/0.209 at $N=8/16/32/64$ and row-1 max 0.064/0.055/0.045/0.049, neither converging; row 2 falls to
-$0.006$--$0.007$ and stays there (0.024/0.011/0.0064/0.0074), the interior converges at second order
+$0.0064$ and stays at $0.0064$--$0.0074$ (0.024/0.011/0.0064/0.0074), the interior converges at second order
 (0.012/0.0032/0.0008/0.0002). Linear and cubic panel-edge ghosts differ by under 10\% in row 0 for $N\ge16$
-($+24\%$ at $N=8$), by at most 6\% in row 2 ($+6.0\%$, $-5.3\%$, $+0.5\%$, $0$ at $N=8\ldots64$) and not at all in
+($+24\%$ at $N=8$), by at most 7\% in row 2 ($+6.3\%$, $-5.4\%$, $+1.6\%$, $0$ at $N=8\ldots64$, from the four-digit entries of the results file) and not at all in
 the interior (rows $\ge3$). So the wider stencil spreads the non-converging defect into row 1 and does not remove it,
 and the ghost order is not the cause. This agrees with the \#357 side study (Section~\ref{sec:conventions}; linear or cubic alike). Nor is the formal
 order of the scheme: the panel-boundary treatment of the fourth-order multiblock scheme of \citet{McCorquodale2015},
@@ -45,7 +45,7 @@ rebuilt in the testbed (\measured, \texttt{seam\_pin\_ls.py}, \texttt{results/ge
 by a least-squares cubic Taylor fit on their 13-cell neighbour-panel stencil, which makes the ghost values fourth-order
 accurate here, $2.4\times10^{-2}\to3.6\times10^{-6}$ on $e^{x+2y}$ over $N=8$--$64$ against first order for the edge-line
 cubic; and the seam-face value averaged from the two panels' own reconstructions), gives row-0 max
-0.27/0.29/0.29/0.30 (polar) and 0.34/0.35/0.35/0.35 (tilted) at $N=8/16/32/64$, 0.44--0.53 without the averaging,
+0.27/0.29/0.29/0.30 (polar) and 0.34/0.35/0.35/0.35 (tilted) at $N=8/16/32/64$, 0.44--0.45 (polar) and 0.45--0.53 (tilted) without the averaging at $N=8$--$64$,
 and its wide stencil carries the non-converging defect into the rows it reaches beyond row 2 (rows $\ge3$ max
 0.009--0.017 with the averaging and 0.019--0.036 without, flat in $N$, against the $O(h^2)$ interior of the edge-line
 ghosts).
