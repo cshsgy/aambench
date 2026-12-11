@@ -40,6 +40,7 @@ the grey line is second order. (b) Largest absolute-AAM drift over the run, as a
 times below \texttt{off} (132--775 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution (\texttt{off} at \texttt{interp\_order} 2, \texttt{full} at 4); the global closure (open markers) removes the
 drift to round-off at the same height error.}
 \label{fig:w2}\end{figure*}
+
 \begin{deluxetable*}{lrrrrrrrr}
 \tablecaption{Williamson-2 ladder at the Earth's rate to 62 days on snapy \texttt{cbf86830} (\texttt{results/snapy/w2/summary.txt}): $\phi$ error against the steady state relative to $\phi_0$, absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the maximum over the run (sampled every step), mass change, and wall time on 12 (C16--C48) or 16 (C64, C96) CPU threads; the \texttt{full+closure} C64 row and the two C96 rows are separate runs on 16 threads (\texttt{transport} and \texttt{full+closure} were not run at C96). \texttt{transport} and \texttt{full} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:w2}}
 \tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{$\phi$ $L^\infty$} & \colhead{$\phi$ $L^2$} & \colhead{$\delta\mathcal L/\mathcal L_0$ end} & \colhead{$\delta\mathcal L/\mathcal L_0$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
@@ -95,7 +96,7 @@ across the seams, not the identity. \hyp\ (untested) the $N$ dependence of $R_c$
 across-seam component of the noise times the row-0 defect, $0.05\times0.2\times(\text{row-0 fraction }\sim4/N)$ up to
 random cancellation; that estimate ($5.0\times10^{-3}$ to $6.3\times10^{-4}$ at $N=8$--$64$) is an upper bound, 12--132 times above the polar rows and 7.6--174 times above the tilted ones, and the measured sequence is not proportional to $1/N$ (it falls 21x from $N=8$ to 16, is flat to 32 and changes sign at 64), so four resolutions of one seed do not establish it.
 
-\paragraph{snapy cross-check (CPU).}\measured\ (\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}): the
+\paragraph{snapy cross-check (CPU).}\measured\ (\texttt{results/snapy/\allowbreak aam\_test\_cbf86830\_cpu.txt}): the
 full test file at snapy main \texttt{cbf86830} passes on CPU and reproduces the figures posted in the \#357 discussion to
 the printed digits. Table~\ref{tab:arms} defines the arms of that test and lists the values; arm letters follow the test's
 own output. In words: with no rotation the flux form conserves the AAM to round-off where the advective form drifts at
@@ -106,6 +107,7 @@ implicit scheme (g, h); at 14 wind rates \texttt{transport} is 2--12x worse than
 $\Omega=u_0/a$ and 1.08x at the Earth's rate (i; the 62-day ladder below gives 1.8--1.9x), over 200 steps \texttt{full}
 is 29.8x below \texttt{off} (k), the noise energy of \texttt{transport} stays within 1.06--1.37 of \texttt{off}'s (j), and
 the closure removes the drift to round-off (l).
+
 \begin{deluxetable*}{lp{3.4cm}p{1.4cm}rp{2.2cm}p{5.2cm}}
 \tabletypesize{\scriptsize}
 \tablecaption{Arms of snapy's \texttt{tests/test\_axial\_momentum\_flux\_form.py} at \texttt{cbf86830}, CPU
@@ -168,6 +170,7 @@ $6.097\times10^{-4}$ / $2.599\times10^{-4}$ / $1.399\times10^{-4}$, at C64 withi
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_galewsky}
 \caption{Galewsky jet at C64 on snapy main \texttt{cbf86830} (\texttt{results/snapy/galewsky/*\_C64.json}, sampled every 100 steps): (a) rms departure of $\phi$ from its zonal mean, per $gh_0$, for the four modes (they differ by 5--20\,\% at day 20, since the modes change the flow once the instability has developed; \texttt{full} and \texttt{full+closure} coincide); (b) magnitude of the relative AAM change on a log scale. \texttt{off} and \texttt{transport} drift monotonically, \texttt{full} stays 18 times lower by the maximum over the run, and \texttt{full} with the global closure stays at round-off.}
 \label{fig:galewsky}\end{figure*}
+
 \begin{deluxetable*}{lrrrrrrr}
 \tablecaption{Galewsky jet to 20 days on snapy \texttt{cbf86830} (\texttt{results/snapy/galewsky/summary.txt}): rms departure of $\phi$ from its zonal mean at day 20 (per $gh_0$), absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the maximum over the run (sampled every step), mass change, and wall time on 16 CPU threads. \texttt{transport}, \texttt{full} and \texttt{full+closure} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:galewsky}}
 \tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{asym, 20 d} & \colhead{$\delta\mathcal L/\mathcal L_0$ end} & \colhead{$\delta\mathcal L/\mathcal L_0$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
