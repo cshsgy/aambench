@@ -1,8 +1,9 @@
 % ApJ / ApJL version (AASTeX 6.3.1). The chapters are shared with ../main.tex; build from this directory.
 \documentclass[twocolumn]{aastex631}
 \usepackage{amsmath,amssymb,amsthm,bm,booktabs}
+\usepackage[T1]{fontenc}  % the angle brackets of the Arakawa--Lamb DOI print as such under pdfTeX
 \graphicspath{{../}}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
 \newcommand{\derived}{\textbf{[derived]}}\newcommand{\measured}{\textbf{[measured]}}
 \newcommand{\hyp}{\textbf{[hypothesis]}}
 \shorttitle{Axial angular momentum on the cubed sphere}
@@ -24,7 +25,7 @@
 \author{Tianhao (placeholder, details TBD)}\affiliation{AFFILIATION TBD}
 \author{Xinyue Wang}\affiliation{AFFILIATION TBD}
 \author[0000-0002-8706-6963]{Xi Zhang}\affiliation{Department of Earth and Planetary Sciences, University of California, Santa Cruz, CA 95064, USA}
-\author{Jiachen (family name TBD)}\affiliation{AFFILIATION TBD}
+\author[0000-0001-8981-1798]{Jiachen Liu}\affiliation{Department of Atmospheric and Oceanic Sciences, School of Physics, Peking University, Beijing 100871, China}
 \input{../chapters/abstract}
 \keywords{Hydrodynamics --- Planetary atmospheres --- Computational methods --- Atmospheric circulation}
 \input{../chapters/intro}
@@ -36,16 +37,18 @@
 \input{../chapters/05_energy}
 \input{../chapters/06_open}
 
+\input{../chapters/contributions}
+
 \section*{Data and code availability}
 Every measured number in this paper is produced by a script in the \texttt{aambench} repository
 (\url{https://github.com/cshsgy/aambench}): the geometry experiments in \texttt{scripts/geometry/} (numpy and scipy
 only, minutes on a laptop), the continuous identities in \texttt{scripts/continuous/}, the snapy runs in
 \texttt{scripts/snapy/} and the figures in \texttt{scripts/figures/}. The committed outputs in \texttt{results/} carry
-the commit and command that produced them. The snapy runs use chengcli/snapy at commit \texttt{cbf86830} (CPU, NetCDF
-disabled; package versions in \texttt{results/snapy/w2/README.md}); the F4/F7 checks quoted from the review threads
-refer to the pull requests named in the text.
+the commit and command that produced them. The snapy runs use chengcli/snapy at commit \texttt{cbf86830}, the parent of release v2.14.0
+(\url{https://github.com/chengcli/snapy/releases/tag/v2.14.0}; CPU, NetCDF disabled; package versions in \texttt{results/snapy/w2/README.md}); the numbers quoted from the \#357 and \#365 discussions
+refer to the pull requests named in the text. A frozen copy of \texttt{aambench} at the submission tag will be archived with a DOI.
 
-\software{snapy \citep{LiChen2019SNAP}, numpy, scipy, matplotlib, sympy, pypdf, tectonic}
+\software{snapy v2.14.0 \citep{LiChen2019SNAP}, numpy, scipy, matplotlib, sympy, pypdf, tectonic}
 
 \bibliographystyle{aasjournal}
 \bibliography{../refs}

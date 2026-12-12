@@ -1,53 +1,79 @@
 \section{Integrated AAM budget}\label{sec:budget}
 \paragraph{Terms.} \derived\ Let $M_f$ be the face mass flux of a stage, split into the central part $M^c=G\bm m$ of
-chapter~\ref{sec:pinning} and the rest $M^d=M-M^c$ (the dissipative part of an upwind or Rusanov flux). With
+Section~\ref{sec:pinning} and the rest $M^d=M-M^c$ (the dissipative part of an upwind or Rusanov flux). With
 $\sigma_{cf}=\pm1$ for the two sides of $f$ and $\psi_f$ any face value of $\psi$, define per cell
 \[ \mathrm{rate}(M)_c=-\frac1{V_c}\sum_f\sigma_{cf}M_f(\psi_f-\psi_c), \]
 the planetary AAM advected into $c$ by $M$ (the discrete $-h\bm v\cdot\nabla\psi$: the conservative tendency of
 $h\psi$ minus $\psi_c$ times that of $h$). Its sum telescopes in $\psi$, $\sum_cV_c\,\mathrm{rate}(M)_c=-\sum_fM_f(d\psi)_f$,
 whatever $\psi_f$, and equals minus the change of planetary AAM produced by $M$. With $\bm a_c=\hat{\bm\Omega}\times\bm x_c=s_c\bm K_c$ the lever,
 $\bm F^{\rm cor}_c$ the cell-form Coriolis force (its torque $\bm a_c\cdot\bm F^{\rm cor}_c=-\bm m_c\cdot\nabla\psi_c$
-pointwise) and $\dot{\bm m}^{\rm cell}_c$ the advective (cell-form) momentum transport with the metric projection,
+pointwise for tangential $\bm m_c$, as in the testbed) and $\dot{\bm m}^{\rm cell}_c$ the advective (cell-form) momentum transport with the metric projection,
 \begin{align*} R_c&=\sum_c V_c\big(\bm a_c\cdot\bm F^{\rm cor}_c-\mathrm{rate}(M^c)_c\big),\\
    D&=\sum_c V_c\,\mathrm{rate}(M^d)_c,\qquad T=\sum_c V_c\,\bm a_c\cdot\dot{\bm m}^{\rm cell}_c , \end{align*}
-the flux-form relative AAM transport contributing exactly zero to $T$ by construction. The total AAM
-$\mathcal L=\sum_cV_c(\bm a_c\cdot\bm m_c+h_c\psi_c)$ then changes per stage, with no pressure gradient, by
+the flux-form relative-AAM transport telescopes and contributes nothing to $d\mathcal L/dt$. The total AAM
+$\mathcal L=\sum_cV_c(\bm a_c\cdot\bm m_c+h_c\psi_c)$ then has, within each stage and with no pressure gradient, the rate $d\mathcal L/dt$ equal to
 \[ \texttt{off}=R_c-D+T,\quad \texttt{transport}=R_c-D,\quad \texttt{full}=R_c , \]
 for \texttt{off} (advective transport, cell Coriolis), \texttt{transport} (flux-form relative AAM, cell Coriolis) and
 \texttt{full} (\texttt{transport} plus the local torque $\bm K_c\,\mathrm{rate}(M^d)_c/s_c$ of the dissipative mass
-flux, variant C2 of the \#357 thread). The three lines are identities, not approximations: each follows by summing the
+flux, the form adopted in snapy \#363). The three lines are identities, not approximations: each follows by summing the
 mode's cell tendencies against $\bm a_c$ and $\psi_c$ and using the telescoping of $\mathrm{rate}$. Moreover, by the
 same telescoping, $\sum_cV_c\,\mathrm{rate}(M^c)_c=-\sum_f(G\bm m)_f(d\psi)_f=-\langle\bm m,V^{-1}G^Td\psi\rangle_V$, so
 \[ R_c=\langle\bm m,\bm e\rangle_V \]
-with $\bm e$ the pinned-force defect of chapter~\ref{sec:pinning} ($\psi=\Omega s^2$ on both sides, so the identity holds for every $\Omega$): the residual that \texttt{full}
+with $\bm e$ the pinned-force defect of Section~\ref{sec:pinning} ($\psi=\Omega s^2$ on both sides, so the identity holds for every $\Omega$): the residual that \texttt{full}
 cannot remove is the projection of the momentum field onto the seam defect, which is why it vanishes on zonal flows
-(the defect is a couple across each seam with no net torque, chapter~\ref{sec:pinning}) and is set by the across-seam
+about an axis in a mirror plane of the cube: the seam defect is even under reflection in that plane (the grid, $\psi$ and the stencil are invariant under it, so $V^{-1}G^Td$ commutes with the reflection) while the zonal flow about the axis is odd (a reflection $P$ gives $P(\hat{\bm\Omega}\times\bm x)=-\hat{\bm\Omega}\times P\bm x$), so their inner product cancels pair by pair (the per-seam torque of Section~\ref{sec:pinning} is not zero in general, so symmetry, not a vanishing torque, is the reason); about a generic axis the projection is small but not zero (\measured, \texttt{rc\_generic\_axis.py} in \texttt{scripts/geometry/} with its results file in
+\texttt{results/geometry/}: the jet of \texttt{budget\_dissipative.py}, one Rusanov stage at $c_0=1$, gives $R_c=1.3\times10^{-6}$, $-1.5\times10^{-6}$ and $-1.3\times10^{-6}$ at $N=8$ for the axes $(1,2,3)/\sqrt{14}$, $(0.2,-0.5,0.84)/|\cdot|$ and $R_y(10^\circ)R_x(30^\circ)\hat{\bm z}=(0.150,-0.500,0.853)$ (the last two differ by $3^\circ$ in the rotation about $y$), which lie in no mirror plane of the cube, falling to $5.6$--$6.3\times10^{-9}$ at $N=64$ with local order $2.5$--$2.8$, $3.6$--$4.0\times10^{-5}$ of $|D|$ at $N=8$; and at most $3.3\times10^{-16}$ for the polar, $30^\circ$ and $(1,1,2)/\sqrt6$ axes, which lie in mirror planes), and it is set by the across-seam
 structure of the flow otherwise. The global closure (snapy \#365) removes $R_c$ as a solid-body increment each stage.
-snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D, Jiachen's agent, checked by Xinyue).
+snapy reports the three lines closed to $10^{-9}$ per stage (SW and 3D; quoted from the discussion of snapy \#357, not reproduced here; the normalisation of that figure is not stated in the source).
 
 
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_aam_series}
 \caption{Global AAM over the Williamson-2 run at C32, snapy main \texttt{cbf86830} (\texttt{results/snapy/w2/*\_C32.json},
-sampled every 100 steps): relative change $(L(t)-L_0)/L_0$ on a linear scale (a) and its magnitude on a log scale (b)
+sampled every 100 steps): relative change $(\mathcal L(t)-\mathcal L_0)/\mathcal L_0$ on a linear scale (a) and its magnitude on a log scale (b)
 for the four modes. \texttt{off} and \texttt{transport} drift monotonically, \texttt{full} oscillates at $10^{-6}$ without a
 trend, and \texttt{full} with the global closure stays at round-off ($5\times10^{-13}$ after 8186 steps).}
 \label{fig:series}\end{figure*}
 \begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_w2_ladder}
-\caption{Williamson-2 flow at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C64, one block per
+\caption{Williamson-2 flow ($\alpha=0$) at the Earth's rate to 62 days on snapy main \texttt{cbf86830}, C16--C96, one block per
 panel (\texttt{results/snapy/w2/}). (a) $L^\infty$ error of $\phi$ against the steady state, relative to $\phi_0$;
-the grey line is second order. (b) Largest relative AAM drift over the run. \texttt{full} keeps the drift 130--540
-times below \texttt{off} with a smaller height error at every resolution; the global closure (open markers) removes the
+the grey line is second order. (b) Largest absolute-AAM drift over the run, as a fraction of the initial AAM. \texttt{full} keeps that maximum over the run (sampled every step) 80--410
+times below \texttt{off} (132--775 times by end value, Table~\ref{tab:w2}) with a smaller height error at every tested resolution (\texttt{off} at \texttt{interp\_order} 2, \texttt{full} at 4); the global closure (open markers) removes the
 drift to round-off at the same height error.}
 \label{fig:w2}\end{figure*}
+
+\begin{deluxetable*}{lrrrrrrrr}
+\tablecaption{Williamson-2 ladder at the Earth's rate to 62 days on snapy \texttt{cbf86830} (\texttt{results/snapy/w2/summary.txt}): $\phi$ error against the steady state relative to $\phi_0$, absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the maximum over the run (sampled every step), mass change, and wall time on 12 (C16--C48) or 16 (C64, C96) CPU threads; the \texttt{full+closure} C64 row and the two C96 rows are separate runs on 16 threads (\texttt{transport} and \texttt{full+closure} were not run at C96). \texttt{transport} and \texttt{full} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:w2}}
+\tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{$\phi$ $L^\infty$} & \colhead{$\phi$ $L^2$} & \colhead{$\delta\mathcal L/\mathcal L_0$ end} & \colhead{$\delta\mathcal L/\mathcal L_0$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
+\startdata
+off & 16 & 4000 & $7.361\times10^{-3}$ & $4.111\times10^{-3}$ & $-2.923\times10^{-3}$ & $2.923\times10^{-3}$ & $-2.4\times10^{-13}$ & 53\\
+off & 32 & 8185 & $1.453\times10^{-3}$ & $5.367\times10^{-4}$ & $-3.040\times10^{-4}$ & $3.040\times10^{-4}$ & $-4.9\times10^{-13}$ & 103\\
+off & 48 & 12376 & $5.214\times10^{-4}$ & $1.695\times10^{-4}$ & $-8.527\times10^{-5}$ & $8.527\times10^{-5}$ & $-7.4\times10^{-13}$ & 161\\
+off & 64 & 16567 & $2.476\times10^{-4}$ & $7.663\times10^{-5}$ & $-3.503\times10^{-5}$ & $3.503\times10^{-5}$ & $-9.9\times10^{-13}$ & 249\\
+off & 96 & 24952 & $8.842\times10^{-5}$ & $2.657\times10^{-5}$ & $-1.013\times10^{-5}$ & $1.013\times10^{-5}$ & $-1.5\times10^{-12}$ & 614\\
+transport & 16 & 4002 & $5.363\times10^{-3}$ & $2.811\times10^{-3}$ & $-1.622\times10^{-3}$ & $1.622\times10^{-3}$ & $-2.4\times10^{-13}$ & 56\\
+transport & 32 & 8185 & $1.114\times10^{-3}$ & $4.158\times10^{-4}$ & $-1.587\times10^{-4}$ & $1.587\times10^{-4}$ & $-4.9\times10^{-13}$ & 119\\
+transport & 48 & 12376 & $4.204\times10^{-4}$ & $1.483\times10^{-4}$ & $-4.466\times10^{-5}$ & $4.466\times10^{-5}$ & $-7.4\times10^{-13}$ & 191\\
+transport & 64 & 16567 & $2.062\times10^{-4}$ & $7.372\times10^{-5}$ & $-1.853\times10^{-5}$ & $1.853\times10^{-5}$ & $-9.9\times10^{-13}$ & 290\\
+full & 16 & 4013 & $2.106\times10^{-3}$ & $8.867\times10^{-4}$ & $+2.218\times10^{-5}$ & $3.649\times10^{-5}$ & $-2.4\times10^{-13}$ & 69\\
+full & 32 & 8186 & $6.091\times10^{-4}$ & $2.363\times10^{-4}$ & $+1.122\times10^{-6}$ & $2.079\times10^{-6}$ & $-4.9\times10^{-13}$ & 143\\
+full & 48 & 12376 & $2.598\times10^{-4}$ & $1.043\times10^{-4}$ & $+2.059\times10^{-7}$ & $3.966\times10^{-7}$ & $-7.4\times10^{-13}$ & 245\\
+full & 64 & 16567 & $1.398\times10^{-4}$ & $5.821\times10^{-5}$ & $+6.485\times10^{-8}$ & $1.247\times10^{-7}$ & $-9.9\times10^{-13}$ & 391\\
+full & 96 & 24952 & $6.012\times10^{-5}$ & $2.564\times10^{-5}$ & $+1.307\times10^{-8}$ & $2.471\times10^{-8}$ & $-1.5\times10^{-12}$ & 1155\\
+full+closure & 16 & 4013 & $2.098\times10^{-3}$ & $8.777\times10^{-4}$ & $-2.4\times10^{-13}$ & $2.4\times10^{-13}$ & $-2.4\times10^{-13}$ & 60\\
+full+closure & 32 & 8186 & $6.097\times10^{-4}$ & $2.362\times10^{-4}$ & $-5.0\times10^{-13}$ & $5.0\times10^{-13}$ & $-4.9\times10^{-13}$ & 140\\
+full+closure & 48 & 12376 & $2.599\times10^{-4}$ & $1.043\times10^{-4}$ & $-7.5\times10^{-13}$ & $7.5\times10^{-13}$ & $-7.4\times10^{-13}$ & 244\\
+full+closure & 64 & 16567 & $1.399\times10^{-4}$ & $5.821\times10^{-5}$ & $-1.0\times10^{-12}$ & $1.0\times10^{-12}$ & $-9.9\times10^{-13}$ & 482\\
+\enddata
+\end{deluxetable*}
 \begin{figure}[t]\centering\includegraphics[width=0.6\linewidth]{figures/fig_budget}
-\caption{The budget terms of the numpy testbed on the zonal jet with $5\,\%$ noise, Rusanov flux with $c_0=1$, polar
+\caption{The budget terms (magnitudes) of the numpy testbed on the zonal jet with $5\,\%$ noise, Rusanov flux with $c_0=1$, polar
 (solid) and $30^\circ$ tilted (dashed) axes, per unit $\Omega\sum_cV_ch_c|\bm v_c|$
 (\texttt{results/geometry/budget\_dissipative.txt}). $D$ and $T$ are first order; $R_c=\langle\bm m,\bm e\rangle_V$ is
-set by the noise, not by the resolution.}
+set by the noise and falls with resolution, about forty-fold from $N=8$ to $64$ on the polar axis.}
 \label{fig:budget}\end{figure}
 \paragraph{Reproduction in the numpy testbed with a dissipative flux.}\measured\ (Figure~\ref{fig:budget};
-(\texttt{scripts/geometry/budget\_dissipative.py}, \texttt{results/geometry/budget\_dissipative.txt}; the grid of
-chapter~\ref{sec:seam}, unit sphere, $\Omega=1$, polar and $30^\circ$ tilted axes, $N=8$--$64$; two-point central mass
+\texttt{scripts/geometry/budget\_dissipative.py}, \texttt{results/geometry/budget\_dissipative.txt}; the grid of
+Section~\ref{sec:seam}, unit sphere, $\Omega=1$, polar and $30^\circ$ tilted axes, $N=8$--$64$; two-point central mass
 flux plus the Rusanov part $-\tfrac12\lambda_f(h_R-h_L)l_f$, $\lambda_f=|\bm v_f\cdot\bm n_f|+c_0$, $c_0\in\{0,1\}$;
 $\psi_f=\tfrac12(\psi_L+\psi_R)$; one stage, no time stepping, no pressure gradient; every figure per unit
 $\Omega\sum_cV_ch_c|\bm v_c|$). Each mode assembles its own per-cell tendencies, including the zonal replacement
@@ -55,60 +81,113 @@ $\bm K_c(\dot{(h\ell)}_c-\bm a_c\cdot\dot{\bm m}^{\rm cell}_c)/s_c$ of the flux 
 from them; the three identities hold to $1.7\times10^{-16}$ or better in all 48 rows (four states, two axes, four
 resolutions; $c_0=1$ for the solid-body and jet states, both $c_0$ for the noisy ones), and the pointwise Coriolis torque identity to $3.6\times10^{-16}$. On solid-body rotation
 with uniform $h$ all three terms are at round-off ($D=0$ exactly: the dissipative flux sees no jump of $h$). On the zonal
-jet $h=1-0.1s^4$, $\bm v=0.3s^2\bm K$ (both axes) $R_c$ is at round-off ($\le3.3\times10^{-16}$, the zonal flow is
-orthogonal to the couple $\bm e$), while $D$ and $T$ are first order and of opposite sign: $D=-3.5\times10^{-2},
+jet $h=1-0.1s^4$, $\bm v=0.3s^2\bm a$ ($=0.3s^3\hat{\bm K}$; both axes, each in a mirror plane of the cube) $R_c$ is at round-off ($\le3.3\times10^{-16}$, by the mirror symmetry above; about a generic axis it is $O(10^{-6})$ at $N=8$, see above), while $D$ and $T$ are first order and of opposite sign: $D=-3.5\times10^{-2},
 -1.8\times10^{-2},-9.1\times10^{-3},-4.6\times10^{-3}$ and $T=3.6\times10^{-3},1.8\times10^{-3},9.2\times10^{-4},
-4.6\times10^{-4}$ at $N=8,16,32,64$ (polar; the tilted axis agrees to two digits), so \texttt{transport} drifts by $-D$,
+4.6\times10^{-4}$ at $N=8,16,32,64$ (polar; the tilted axis agrees within 2\,\%), so \texttt{transport} drifts by $-D$,
 \texttt{off} by $-D+T$ ($1.10\,|D|$ in size, $D<0$ and $T>0$) and \texttt{full} not at all. The dissipative term $D$ scales with
-$\lambda$: on the jet with noise it is $1.3\times10^{-3}$ at $c_0=0$ against $3.4\times10^{-2}$ at $c_0=1$ ($N=8$).
+$\lambda$: on the jet with noise $|D|=1.3\times10^{-3}$ at $c_0=0$ against $3.4\times10^{-2}$ at $c_0=1$ ($N=8$).
 With noise or on random fields $R_c$ is no longer zero: jet plus $5\,\%$ noise gives $4.0\times10^{-4},1.9\times10^{-5},
 1.8\times10^{-5},-9.9\times10^{-6}$ (polar) and $-2.5\times10^{-4},-3.3\times10^{-4},3.8\times10^{-5},3.6\times10^{-6}$
-(tilted); random fields give $10^{-3}$ at $N=8$--$16$ and $10^{-5}$--$10^{-4}$ at $N=32$--$64$, with either sign, and the
-same value at both $c_0$ (as $R_c=\langle\bm m,\bm e\rangle_V$ requires: it does not see the dissipation). For such
-fields $R_c$ is the same size as $D$ and $T$, i.e.\ on a noisy state \texttt{full}'s residual is not smaller than
+(tilted); random fields give $10^{-3}$ at $N=8$--$16$ and $5\times10^{-6}$--$2\times10^{-4}$ at $N=32$--$64$, with either sign, and the
+same value at both $c_0$ (as $R_c=\langle\bm m,\bm e\rangle_V$ requires: it does not see the dissipation). On the random
+fields $R_c$ is within one to two orders of magnitude of $D$ and $T$ (the same size at $N=8$--$16$ and $N=64$, 6--106 times below at $N=32$); on the noisy jet it stays $52$--$1217$ times below $|D|$ at $c_0=1$ and $3$--$80$ times below at $c_0=0$. So only on a field that is rough across the seams is \texttt{full}'s residual not smaller than
 \texttt{transport}'s by construction; what makes \texttt{full} win in the W2 runs below is the smoothness of the flow
 across the seams, not the identity. \hyp\ (untested) the $N$ dependence of $R_c$ on noisy states follows the
 across-seam component of the noise times the row-0 defect, $0.05\times0.2\times(\text{row-0 fraction }\sim4/N)$ up to
-random cancellation; the rows are consistent with that order but four resolutions of one seed do not establish it.
+random cancellation; that estimate ($5.0\times10^{-3}$ to $6.3\times10^{-4}$ at $N=8$--$64$) is an upper bound, 12--132 times above the polar rows and 7.6--174 times above the tilted ones, and the measured sequence is not proportional to $1/N$ (it falls 21x from $N=8$ to 16, is flat to 32 and changes sign at 64), so four resolutions of one seed do not establish it.
 
-\paragraph{snapy cross-check (lane T, CPU).}\measured\ (\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}): the
-full test file at snapy main \texttt{cbf86830} passes on CPU and reproduces the thread's figures to the printed digits:
-arm (a) \texttt{off} $1.68\times10^{-6}$ vs \texttt{transport} $1.5\times10^{-15}$ (solid body, 20 steps);
-(f) explicit Coriolis at the wind's rate: \texttt{off} $8.29\times10^{-7}$, \texttt{transport} $6.48\times10^{-9}$ (128x),
-\texttt{full} $4.05\times10^{-10}$; (g)/(h) 88x/83x for \texttt{transport}, \texttt{full} 917x/951x; at 14 wind rates
-\texttt{transport} is 2--12x worse than \texttt{off} and \texttt{full} 6.5--17x better, as documented; (i) W2 gain 1.7x at
-$\Omega=u_0/a$, 1.08x at Earth's rate; (j) noise KE ratio 1.056 / 1.371; (k) \texttt{full} 29.8x below \texttt{off};
-(l) closure $\le 2.4\times10^{-13}$ (traditional arm g) and $\sim10^{-15}$ elsewhere. NetCDF was disabled in this build;
-the test does not use it.
+\paragraph{snapy cross-check (CPU).}\measured\ (\texttt{results/\allowbreak snapy/\allowbreak aam\_test\_\allowbreak cbf86830\_cpu.txt}): the
+full test file at snapy main \texttt{cbf86830} passes on CPU and reproduces the figures posted in the \#357 discussion to
+the printed digits. Table~\ref{tab:arms} defines the arms of that test and lists the values; arm letters follow the test's
+own output. In words: with no rotation the flux form conserves the AAM to round-off where the advective form drifts at
+$10^{-6}$ (arms a, c, e); with a Coriolis force, at $\Omega$ equal to the wind's rotation rate, \texttt{transport} is 128x
+below \texttt{off} and \texttt{full} a further 16x (f); \texttt{transport} is 88x/83x below \texttt{off} and \texttt{full} 917x/951x below \texttt{off} with the traditional force and with the
+implicit scheme (g, h); at 14 wind rates \texttt{transport} is 2--12x worse than \texttt{off} and \texttt{full}
+6.5--17x better, as documented; in shallow water over 20 steps \texttt{transport} is below \texttt{off} by 1.7x at
+$\Omega=u_0/a$ and 1.08x at the Earth's rate (i; the 62-day ladder below gives 1.8--1.9x), over 200 steps \texttt{full}
+is 29.8x below \texttt{off} (k), the noise energy of \texttt{transport} stays within 1.06--1.37 of \texttt{off}'s (j), and
+the closure removes the drift to round-off (l).
+
+\begin{deluxetable*}{lp{3.4cm}p{1.4cm}rp{2.2cm}p{5.2cm}}
+\tabletypesize{\scriptsize}
+\tablecaption{Arms of snapy's \texttt{tests/test\_axial\_momentum\_flux\_form.py} at \texttt{cbf86830}, CPU
+(\texttt{results/snapy/aam\_test\_cbf86830\_cpu.txt}). Drift $=\max_t|\mathcal L(t)-\mathcal L_0|/|\mathcal L_0|$ over
+the steps; 3-D arms use the test's shell with the perturbed zonal jet (a: also solid body), the Coriolis force in cell
+form; shallow-water (SW) arms use the six-panel Williamson-2 steady flow, one cell deep, traditional Coriolis by construction. ``wind rate'' is the jet's own
+rotation rate; ``14 rates'' is $\Omega=7.0\times10^{-5}$.\label{tab:arms}}
+\tablehead{\colhead{arm} & \colhead{state, force} & \colhead{$\Omega$} & \colhead{steps} & \colhead{quantity} & \colhead{values}}
+\startdata
+a & 3-D solid body / jet, no rotation & 0 & 20 & drift & \texttt{off} $1.68\times10^{-6}$; \texttt{transport} $1.5\times10^{-15}$ / $1.1\times10^{-15}$\\
+b & 3-D rest, \texttt{transport} & 0 & 20 & $\max|\bm v|/c_s$; $|\mathcal L|/|\mathcal L_{\rm solid}|$ & $4.1\times10^{-11}$; $1.1\times10^{-18}$\\
+c & 3-D jet, \texttt{transport} & 0 & 200 & drift & $1.1\times10^{-14}$\\
+e & 3-D $9\times9$ noisy wind & 0 & 20 & drift & \texttt{off} $1.34\times10^{-6}$; \texttt{transport} $1.1\times10^{-15}$\\
+f & 3-D jet, explicit Coriolis, deep & wind rate & 20 & drift \texttt{off}/\texttt{transport}/\texttt{full} & $8.29\times10^{-7}$ / $6.48\times10^{-9}$ / $4.05\times10^{-10}$\\
+  &  & 14 rates & 20 &  & $9.94\times10^{-9}$ / $1.16\times10^{-7}$ / $1.54\times10^{-9}$\\
+g & 3-D jet, traditional Coriolis, 8 m shell & wind rate & 20 & drift \texttt{off}/\texttt{transport}/\texttt{full} & $1.27\times10^{-5}$ / $1.44\times10^{-7}$ / $1.39\times10^{-8}$\\
+  &  & 14 rates & 20 &  & $1.14\times10^{-6}$ / $2.46\times10^{-6}$ / $8.17\times10^{-8}$\\
+h & 3-D jet, implicit 9, Coriolis, vertical wind, $\pm$ vapour & wind rate & 20 & drift \texttt{off}/\texttt{transport}/\texttt{full} & $1.26\times10^{-5}$ / $1.52\times10^{-7}$ / $1.33\times10^{-8}$\\
+  &  & 14 rates & 20 &  & $1.22\times10^{-6}$ / $2.52\times10^{-6}$ / $7.19\times10^{-8}$\\
+i & SW W2 & 0; $u_0/a$; Earth & 20 & drift \texttt{off} / \texttt{transport} & $9.3\times10^{-7}$ / $1.2\times10^{-15}$; $1.58\times10^{-6}$ / $9.49\times10^{-7}$; $1.45\times10^{-5}$ / $1.34\times10^{-5}$\\
+j & SW rest plus noise, \texttt{transport} & Earth; $4\times$Earth & 4000 & KE$/$KE$_0$, ratio to \texttt{off} & 1.056; 1.371\\
+k & SW W2 & Earth & 200 & drift \texttt{off} / \texttt{full} & $1.45\times10^{-4}$ / $4.88\times10^{-6}$ (29.8x)\\
+l & f, g, h and SW W2 with the closure & as above & 20 & drift & $\le2.4\times10^{-13}$ (g), $\le1.6\times10^{-15}$ elsewhere\\
+d & configuration & -- & -- & default \texttt{off}; \texttt{full} without \texttt{interp\_order} 4 refused & pass\\
+\enddata
+\end{deluxetable*}
 The same file run with \texttt{--device cuda} on one H100 (\texttt{results/snapy/aam\_test\_cbf86830\_cuda.txt}, CUDA source build
-8\,min\,45\,s) passes with identical figures on every arm except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6; different
-device noise), so the CPU and CUDA paths agree on all AAM claims at this pin.
+8\,min\,45\,s) passes with identical AAM drift figures on every arm above round-off except the 9x9 noisy-wind \texttt{off} drift (7.6e-7 vs 1.3e-6, with that arm's $dE/E$ and $\max|v|/c_s$ differing by 3--5\%; different
+device noise); the round-off arms differ in the last digits (e.g.\ arm (a) \texttt{transport} 9.5e-16 vs 1.5e-15), so the CPU and CUDA paths agree on all AAM claims at this pin.
 
-\paragraph{W2 convergence to 62 days (lane T, CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}; \texttt{scripts/snapy/w2\_convergence.py},
-\texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate ($u_0=38.6$, $\phi_0=2.94\times10^4$,
+\paragraph{W2 convergence to 62 days (CPU).}\measured\ (Figures~\ref{fig:series} and~\ref{fig:w2}, Table~\ref{tab:w2}; \texttt{w2\_convergence.py} in \texttt{scripts/snapy/},
+\texttt{results/snapy/w2/}): the clean Williamson-2 flow at the Earth's rate (rotation axis $\alpha=0$, i.e.\ zonal flow about the polar axis; $u_0=38.6$~m\,s$^{-1}$, $\phi_0=2.94\times10^4$~m$^2$\,s$^{-2}$,
 shallow-roe, WENO5 without scale or shock, rk3 at CFL 0.5, one block per panel) run to 62.0 d at C16/C32/C48 on snapy
 main \texttt{cbf86830}, with \texttt{off}, \texttt{transport} and \texttt{full} (the latter two with
-\texttt{interp\_order: 4}). Every figure reproduces the thread's gap-3 rows (Jiheng, 11-14, measured on
-\texttt{xiz/full-on-357 1be61abd}; copied to \texttt{results/snapy/w2/thread\_gap3\_rows.txt}) to the printed digits. $L^\infty$ error of $\phi$ against the steady state,
+\texttt{interp\_order: 4}). Every figure reproduces the C16--C48 rows posted in the \#357 discussion on 2026-11-14 (measured on the branch
+\texttt{xiz/full-on-357} at \texttt{1be61abd}; copied to \texttt{results/snapy/w2/thread\_gap3\_rows.txt}) to the printed digits. $L^\infty$ error of $\phi$ against the steady state,
 relative to $\phi_0$: \texttt{off} $7.361\times10^{-3}$ / $1.453\times10^{-3}$ / $5.214\times10^{-4}$ (orders 2.34, 2.53);
 \texttt{transport} $5.363\times10^{-3}$ / $1.114\times10^{-3}$ / $4.204\times10^{-4}$ (2.27, 2.40);
 \texttt{full} $2.106\times10^{-3}$ / $6.091\times10^{-4}$ / $2.598\times10^{-4}$ (1.79, 2.10; $L^2$ 1.91, 2.02),
-i.e.\ \texttt{full} stays below \texttt{off} at every resolution (0.29, 0.42, 0.50 of it) but with a lower order.
+i.e.\ \texttt{full} stays below \texttt{off} at every tested resolution (0.29, 0.42, 0.50 of it) but with a lower order. The comparison with \texttt{off} includes the interpolation order: \texttt{off} runs at the default \texttt{interp\_order} 2 while \texttt{transport} and \texttt{full} use 4, and \texttt{transport} at order 4 alone is at 0.73--0.83 of \texttt{off}'s error, so part of \texttt{full}'s height-error gain is the interpolation order rather than the torque.
 Absolute AAM drift at 62 d, $\texttt{off}/\texttt{full}$: 132x / 271x / 414x by end value and 80x / 146x / 215x by
-per-step maximum (\texttt{full} end drift $+2.2\times10^{-5}$, $+1.1\times10^{-6}$, $+2.1\times10^{-7}$, no sign
-change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. Mass is conserved to $7.4\times10^{-13}$ or better; all
-runs finite; wall time 53--245 s per run on 12 CPU threads (snapy sha, command and norms in \texttt{results/snapy/w2/README.md}). \hyp\ (from the thread, untested here): the
-second-order behaviour of \texttt{full} comes from the C2-type local torque it shares with the testbed scheme, not
+the maximum over the run (\texttt{full} end drift $+2.2\times10^{-5}$, $+1.1\times10^{-6}$, $+2.1\times10^{-7}$, no sign
+change at the 100-step sampling of the series); \texttt{transport} cuts the drift only 1.8--1.9x. This is the favourable case for \texttt{full}: with $\alpha=0$ the flow is zonal about the polar axis, which lies in a mirror plane of the cube, so the residual $R_c$ that \texttt{full} cannot remove vanishes on the initial state by the symmetry argument above and stays small as the solution departs from it; the 80--410x is not a general figure. On a flow that is not zonal about such an axis, for instance the barotropic jet of \citet{Galewsky2004} once its instability has developed, the symmetry argument no longer guarantees the cancellation of $R_c$ (measured below, Table~\ref{tab:galewsky}: the gain over \texttt{off} drops to 38x / 22x / 18x by the maximum over the run at C32/C48/C64). Mass is conserved to $1.5\times10^{-12}$ or better (C16--C96); all
+runs finite; wall time 53--245 s per run on 12 CPU threads (snapy sha, command and norms in \texttt{results/snapy/w2/README.md}). \hyp\ (from the \#357 discussion, untested here): the
+second-order behaviour of \texttt{full} comes from the local torque it shares with the testbed scheme, not
 from the cubic ghost rule, since \texttt{transport} with the same ghosts keeps order 2.3--2.4.
-A C64 row (same runs, \texttt{OMP\_NUM\_THREADS=16}, 16{,}567 steps, 249--391 s) extends the ladder:
+A C64 row (same runs, \texttt{OMP\_NUM\_THREADS=16}, 16{,}567 steps, 249--391 s; the \texttt{closure} C64 row, run separately, 482 s) extends the ladder:
 $L^\infty$ \texttt{off} $2.476\times10^{-4}$, \texttt{transport} $2.062\times10^{-4}$, \texttt{full}
 $1.398\times10^{-4}$, i.e.\ C48$\to$C64 orders 2.59 / 2.48 / 2.15 ($L^2$ 2.76 / 2.43 / 2.03), so \texttt{full}
-stays near second order while \texttt{off} and \texttt{transport} climb towards 2.5; \texttt{full}'s error is 0.56 of
-\texttt{off}'s at C64 and its AAM gain over \texttt{off} grows to 540x by end value (281x by per-step maximum;
+stays near second order while \texttt{off} and \texttt{transport} reach 2.59 and 2.48; \texttt{full}'s error is 0.56 of
+\texttt{off}'s at C64 and its AAM gain over \texttt{off} grows to 540x by end value (281x by the maximum over the run;
 end drift $+6.5\times10^{-8}$), \texttt{transport} stays at 1.9x (\measured).
+A C96 row for \texttt{off} and \texttt{full} (16 threads, 24952 steps, 614 and 1155 s) answers whether the lower order of \texttt{full} closes the gap: C64$\to$C96 orders are 2.54 / 2.08 ($L^\infty$, \texttt{off} / \texttt{full}) and 2.61 / 2.02 ($L^2$), \texttt{full}'s error at C96 is $6.012\times10^{-5}$ ($L^\infty$) and $2.564\times10^{-5}$ ($L^2$), i.e.\ 0.68 and 0.97 of \texttt{off}'s ($8.842\times10^{-5}$, $2.657\times10^{-5}$), so \texttt{full} is still below \texttt{off} in both norms at C96, but the gap is closing: in $L^2$ the two have nearly met, and an extrapolation from the C64$\to$C96 slopes alone (two resolutions, not an asymptotic statement) would put the crossing at about C100 in $L^2$ and about C220 in $L^\infty$; its AAM gain over \texttt{off} is 775x by end value and 410x by the maximum over the run (end drift $+1.3\times10^{-8}$) (\measured).
 With the global closure of \#365 on top (\texttt{conserve-axial-momentum-closure: true}, same runs): the absolute AAM
-drift is at round-off, $2.4\times10^{-13}$ / $5.0\times10^{-13}$ / $7.5\times10^{-13}$ / $1.0\times10^{-12}$ by per-step maximum at
-C16/C32/C48/C64, and the $\phi$ error is within 0.4\% ($L^\infty$) and 1.0\% ($L^2$) of \texttt{full}'s ($L^\infty$ $2.098\times10^{-3}$ /
+drift is at round-off, $2.4\times10^{-13}$ / $5.0\times10^{-13}$ / $7.5\times10^{-13}$ / $1.0\times10^{-12}$ by the maximum over the run at
+C16/C32/C48/C64 (of the size of the mass round-off $\delta M/M$ of each run, Table~\ref{tab:w2}), and the $\phi$ error is within 0.4\% ($L^\infty$) and 1.01\% ($L^2$) of \texttt{full}'s ($L^\infty$ $2.098\times10^{-3}$ /
 $6.097\times10^{-4}$ / $2.599\times10^{-4}$ / $1.399\times10^{-4}$, at C64 within 0.04\% and 0.01\%; C48$\to$C64 orders 2.15 / 2.03, the same as
 \texttt{full}'s), so the uniform solid-body increment costs no accuracy on this flow
 (\measured; the C64 closure row was run on 2026-12-03 from a fresh CPU build of the same snapy commit, see the results README).
+\begin{figure*}[t]\centering\includegraphics[width=0.95\linewidth]{figures/fig_galewsky}
+\caption{Galewsky jet at C64 on snapy main \texttt{cbf86830} (\texttt{results/snapy/galewsky/*\_C64.json}, sampled every 100 steps): (a) rms departure of $\phi$ from its zonal mean, per $gh_0$, for the four modes (they differ by 5--20\,\% at day 20, since the modes change the flow once the instability has developed; \texttt{full} and \texttt{full+closure} coincide); (b) magnitude of the relative AAM change on a log scale. \texttt{off} and \texttt{transport} drift monotonically, \texttt{full} stays 18 times lower by the maximum over the run, and \texttt{full} with the global closure stays at round-off.}
+\label{fig:galewsky}\end{figure*}
+
+\begin{deluxetable*}{lrrrrrrr}
+\tablecaption{Galewsky jet to 20 days on snapy \texttt{cbf86830} (\texttt{results/snapy/galewsky/summary.txt}): rms departure of $\phi$ from its zonal mean at day 20 (per $gh_0$), absolute-AAM drift as a fraction of the initial AAM at the end of the run and as the maximum over the run (sampled every step), mass change, and wall time on 16 CPU threads. \texttt{transport}, \texttt{full} and \texttt{full+closure} use \texttt{interp\_order} 4; \texttt{off} the default 2.\label{tab:galewsky}}
+\tablehead{\colhead{mode} & \colhead{C} & \colhead{steps} & \colhead{asym, 20 d} & \colhead{$\delta\mathcal L/\mathcal L_0$ end} & \colhead{$\delta\mathcal L/\mathcal L_0$ max} & \colhead{$\delta M/M$} & \colhead{wall (s)}}
+\startdata
+off & 32 & 5514 & $6.21\times10^{-3}$ & $-9.757\times10^{-4}$ & $9.757\times10^{-4}$ & $-2.4\times10^{-13}$ & 94\\
+off & 48 & 8347 & $5.95\times10^{-3}$ & $-2.721\times10^{-4}$ & $2.721\times10^{-4}$ & $-3.8\times10^{-13}$ & 232\\
+off & 64 & 11342 & $6.32\times10^{-3}$ & $-8.883\times10^{-5}$ & $8.883\times10^{-5}$ & $-5.2\times10^{-13}$ & 233\\
+transport & 32 & 5481 & $5.53\times10^{-3}$ & $-8.900\times10^{-4}$ & $8.900\times10^{-4}$ & $-2.4\times10^{-13}$ & 160\\
+transport & 48 & 8339 & $6.68\times10^{-3}$ & $-2.524\times10^{-4}$ & $2.524\times10^{-4}$ & $-3.8\times10^{-13}$ & 258\\
+transport & 64 & 11343 & $7.22\times10^{-3}$ & $-8.548\times10^{-5}$ & $8.548\times10^{-5}$ & $-5.2\times10^{-13}$ & 200\\
+full & 32 & 5475 & $5.67\times10^{-3}$ & $+1.182\times10^{-5}$ & $2.576\times10^{-5}$ & $-2.4\times10^{-13}$ & 141\\
+full & 48 & 8338 & $6.22\times10^{-3}$ & $+9.098\times10^{-6}$ & $1.233\times10^{-5}$ & $-3.8\times10^{-13}$ & 275\\
+full & 64 & 11381 & $7.60\times10^{-3}$ & $+3.147\times10^{-6}$ & $5.053\times10^{-6}$ & $-5.2\times10^{-13}$ & 328\\
+full+closure & 32 & 5475 & $5.67\times10^{-3}$ & $-2.426\times10^{-13}$ & $2.426\times10^{-13}$ & $-2.4\times10^{-13}$ & 221\\
+full+closure & 48 & 8338 & $6.22\times10^{-3}$ & $-3.752\times10^{-13}$ & $3.752\times10^{-13}$ & $-3.8\times10^{-13}$ & 204\\
+full+closure & 64 & 11381 & $7.60\times10^{-3}$ & $-5.187\times10^{-13}$ & $5.187\times10^{-13}$ & $-5.2\times10^{-13}$ & 290\\
+\enddata
+\end{deluxetable*}
+
+\paragraph{Galewsky jet (CPU).}\measured\ (\texttt{galewsky\_aam.py} in \texttt{scripts/snapy/}, \texttt{results/snapy/galewsky/}; Table~\ref{tab:galewsky}, Figure~\ref{fig:galewsky}): the barotropic jet of \citet{Galewsky2004} on the W2 deck and snapy commit above (balanced zonal jet, $u_{\max}=80$~m\,s$^{-1}$ between $\pi/7$ and $\pi/2-\pi/7$, $gh_0=9.80616\times10^4$~m$^2$\,s$^{-2}$ at the south pole, where the gradient-wind integral starts, so the global-mean depth is 9.84~km rather than the 10~km mean of \citet{Galewsky2004} (a 1.6\,\% difference that does not enter the AAM comparison), the standard height bump of 120~m at $\lambda=0$, $\phi=\pi/4$), run to 20~d at C32/C48/C64 with the four modes. The flow leaves the zonal state as the instability develops: the rms departure of $\phi$ from its area-weighted zonal mean in $1^\circ$ latitude bins, per $gh_0$ (at $t=0$ it is the bump plus the bin discretisation of the jet, $7.1$--$7.4\times10^{-4}$), rises past $10^{-2}$ by day 3.9 at C32 and day 4.3 at C48 (maximum $1.1\times10^{-2}$) and reaches $9.0$--$9.4\times10^{-3}$ at C64, and is $5.5\times10^{-3}$--$7.6\times10^{-3}$ at day 20 in every run, while the bump makes the flow non-zonal from $t=0$, so the symmetry argument above, which needs an exactly zonal momentum field, does not apply at any $t>0$ and no longer guarantees the cancellation of $R_c$; the instability's non-zonal part is at $10^{-2}$ of $gh_0$ by day 4 (the discrete $R_c$ itself is not evaluated in these runs; the drift of \texttt{full} is its only measure here). That drift is no longer at the $10^{-7}$--$10^{-5}$ of W2: by the maximum over the run it is $2.58\times10^{-5}$ / $1.23\times10^{-5}$ / $5.05\times10^{-6}$ at C32/C48/C64 against \texttt{off}'s $9.76\times10^{-4}$ / $2.72\times10^{-4}$ / $8.88\times10^{-5}$, i.e.\ \texttt{off}/\texttt{full} = 38x / 22x / 18x by the maximum and 83x / 30x / 28x by end value. The gain survives without the symmetry, but it is smaller than on W2 (80--410x) and it shrinks with resolution, because \texttt{off}'s drift, which keeps one sign, falls 3.6x and 3.1x between successive resolutions while \texttt{full}'s maximum falls 2.1x and 2.4x (\hyp\ as a trend: \texttt{full}'s drift changes sign three times in every run, by days 1.4/6.1/10.9 at C32, 1.1/3.4/6.3 at C48 and 1.4/3.2/6.6 at C64 (the first 100-step samples after the crossings), so its maximum and end value depend on cancellation and these ratios are not convergence orders); whether the ratio keeps shrinking beyond C64 is open (Section~\ref{sec:open}). \texttt{transport} cuts the drift only 1.0--1.1x, as on W2. The global closure keeps the drift at round-off ($2.4\times10^{-13}$--$5.2\times10^{-13}$ by the maximum over the run, the mass round-off of each run) with the same departure from zonal symmetry as \texttt{full} to the printed digits, so on this flow too the solid-body increment costs nothing measurable in the height field. Wall times are 94--328~s per run on 16 threads.

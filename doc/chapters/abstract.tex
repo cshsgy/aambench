@@ -1,16 +1,15 @@
 \begin{abstract}
 Axial angular momentum (AAM) is exactly conserved by the rotating primitive equations, yet finite-volume models on
-the cubed sphere drift in it. We separate the question into what any linear Coriolis operator can do and what a
-particular scheme does. A pinning lemma shows that a work-free Coriolis operator that closes the AAM budget exactly
-against the scheme's own mass flux has its force on solid-body rotation fixed by the grid and the flux alone, and on
-the gnomonic cubed sphere that force is wrong by an $O(1)$, non-convergent defect in the cell row along every panel
-seam: the panel-local flux stencils are not linear-exact across the kinked seam. We measure the defect's structure
-(a couple across each seam with net force and first moment of the order of such a couple, $O(h^2)$, and no net torque on the polar axis) with a
-standalone numpy testbed, and show that a compact re-weighting of the seam-face velocity with bounded weights lowers the defect by one to two orders of magnitude at the resolutions tested, that a regularised linear-exact flux with near-convex weights makes it first-order convergent for $N=8$--$64$ when the constraint weight grows as $N^2$, at a time-step cost under 12\,\%, but that exact removal is achieved only at the coarsest resolution and otherwise the solves leave residuals and need sign-alternating weights with a time-step penalty of one to two orders of magnitude; these experiments do not demonstrate all three properties together with second-order seam accuracy, nor do they establish that no compact flux map can. We then write the integrated AAM budget of snapy's three modes as three identities in the
-terms $R_c=\langle\bm m,\bm e\rangle_V$, the dissipative transport $D$ and the advective-form error $T$, reproduce them
-to round-off with a dissipative mass flux, and verify snapy's own closure figures on CPU and CUDA. On the Williamson-2
-flow to 62 days the flux-form variant with the local torque keeps the AAM drift 130--540 times below the default while
-its height error stays below the default's at every resolution, at a lower order of convergence; the global closure
-removes the remaining drift to round-off at no measurable accuracy cost, with a kinetic-energy change equal to the
-change of the bound $\mathcal L^2/2I$. Every measured number in the document points at a script and a pinned revision; numbers from colleagues' checks are marked as quoted.
+the cubed sphere drift in it. A work-free Coriolis operator that closes the AAM budget against the scheme's
+mass flux has its force on solid-body rotation fixed by the grid and flux alone. On the gnomonic cubed sphere this
+force has an $O(1)$, non-convergent defect along every seam, mostly a couple across it with no net polar-axis torque, because panel-local flux stencils are not linear-exact across the kink. Compact, bounded re-weighting
+of the seam-face velocity lowers the defect ten- to hundredfold; a regularised linear-exact
+flux makes it first-order convergent for $N=8$--$64$ (constraint weight growing as $N^2$) at under 12\,\% time-step
+cost; exact removal succeeded only at the coarsest resolution and is open for compact flux maps.
+We write snapy's three AAM budgets as exact identities, reproduce them to round-off and verify
+snapy's closure figures on CPU and CUDA. On 62-day Williamson-2 runs, flux-form transport with a local torque keeps
+the maximum over the run of the AAM drift 80--410 times below the default's, with height error 0.29 rising to 0.68
+of the default's in $L_\infty$ (0.22--0.97 in $L_2$) at C16--C96 (partly interpolation order). On the Galewsky jet, without that symmetry, the 20-day maximum drift at C32--C64 is 18--38 times below the default's, shrinking with resolution. A global closure removes the drift
+to round-off at no measurable cost, changing kinetic energy per stage by the bound's change
+$\mathcal L^2/2I$ on the relative AAM (check quoted from \#365).
 \end{abstract}

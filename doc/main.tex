@@ -4,11 +4,19 @@
 \usepackage{booktabs,graphicx,siunitx}
 \usepackage[authoryear,round]{natbib}
 \usepackage{hyperref}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
+% deluxetable* emulation for this article build; the AAS build in doc/aas uses the real environment
+\newenvironment{deluxetable*}[1]{\begin{table*}[t]\centering\small\def\dtcols{#1}}{\end{table*}}
+\newcommand{\tablecaption}[1]{\caption{#1}}
+\newcommand{\tablehead}[1]{\def\dthead{#1}}
+\newcommand{\colhead}[1]{#1}
+\newcommand{\tabletypesize}[1]{#1}
+\def\startdata{\begingroup\edef\dtbegin{\noexpand\begin{tabular}{\dtcols}}\dtbegin\toprule\dthead\\\midrule}
+\def\enddata{\bottomrule\end{tabular}\endgroup}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}{Lemma}\newtheorem{claim}{Claim}
 \newcommand{\derived}{\textbf{[derived]}}\newcommand{\measured}{\textbf{[measured]}}
 \newcommand{\hyp}{\textbf{[hypothesis]}}
 \title{aambench: axial angular momentum on the cubed sphere}
-\author{Sihe Chen, Cheng Li, Jiheng Hu, Zoey Hu, Linfeng Li, Isaac Malsky, Tianhao (TBD), Xinyue Wang, Xi Zhang, Jiachen (TBD); affiliations in doc/aas/main.tex}
+\author{Sihe Chen, Cheng Li, Jiheng Hu, Zoey Hu, Linfeng Li, Isaac Malsky,\\ Tianhao (TBD), Xinyue Wang, Xi Zhang, Jiachen (TBD);\\ affiliations in doc/aas/main.tex}
 \date{\today}
 \begin{document}\maketitle
 \input{chapters/abstract}
@@ -21,6 +29,7 @@
 \input{chapters/04_budget}
 \input{chapters/05_energy}
 \input{chapters/06_open}
+\input{chapters/contributions}
 \bibliographystyle{plainnat}
 \bibliography{refs}
 \end{document}
